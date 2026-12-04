@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Accueil · Atelier</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<!--entete-->
+<main id="contenu">
+  <h1>Bienvenue dans Atelier</h1>
+  <p id="maj"></p>
+  <p>Heure actuelle : <span id="horloge"></span></p>
+  <div class="carte"><h2>Vos projets</h2><p>Retrouvez vos projets et invitez votre équipe.</p><a href="/projets/1">En savoir plus</a></div>
+  <div class="carte-bis"><h2>Raccourcis</h2>
+    <a class="btn btn-primaire" href="/projets/nouveau">Créer un projet</a>
+    <a href="/logout">Se déconnecter</a>
+    <a href="/projets/supprimer/3">Supprimer le projet 3</a>
+    <a href="/redirection">Lien qui redirige</a>
+    <a href="/application">Application</a>
+    <a href="/focus">Clavier</a>
+  </div>
+</main>
+<!--pied-->
+<script>
+  const d = new Date();
+  document.getElementById('maj').textContent = 'Mis à jour le ' + d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+    + ' à ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const tic = () => { const t = new Date(); document.getElementById('horloge').textContent = t.toLocaleTimeString('fr-FR') + '.' + t.getMilliseconds(); };
+  tic(); setInterval(tic, 300);
+</script>
+</body>
+</html>

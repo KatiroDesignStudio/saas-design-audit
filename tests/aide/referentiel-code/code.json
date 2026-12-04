@@ -1,0 +1,442 @@
+{
+  "version": 1,
+  "domaine": "code",
+  "description": "Référentiel de test du mode code, figé pour les tests (indépendant du référentiel réel).",
+  "regles": [
+    {
+      "id": "CODE-TAUX-RELIE",
+      "domaine": "code",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "pourcent",
+        "sens": "moins-est-pire",
+        "conseil": 89.9,
+        "mineur": 69.9,
+        "majeur": 39.9,
+        "bloquant": null,
+        "categories": {
+          "typo": {
+            "unite": "pourcent",
+            "sens": "moins-est-pire",
+            "conseil": 89.9,
+            "mineur": 74.9,
+            "majeur": 49.9,
+            "bloquant": null
+          },
+          "espacement": {
+            "unite": "pourcent",
+            "sens": "moins-est-pire",
+            "conseil": 89.9,
+            "mineur": 74.9,
+            "majeur": 49.9,
+            "bloquant": null
+          }
+        }
+      },
+      "graviteMax": "majeur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test CODE-TAUX-RELIE",
+        "valeur": "Reliées à une variable : couleurs {valeur.couleur} %, typographie {valeur.typo} %, espacements {valeur.espacement} %",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COULEURS-EN-DUR",
+      "domaine": "code",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 6,
+        "majeur": 31,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test CODE-COULEURS-EN-DUR",
+        "valeur": "{valeur.total} couleurs écrites en dur, dont {valeur.ui} dans les composants de base",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "CODE-VALEURS-RECONNUES",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 11,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test CODE-VALEURS-RECONNUES",
+        "valeur": "{occurrences} valeurs écrites en dur alors qu'une variable existe",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "CODE-TOKEN-ORPHELIN",
+      "domaine": "code",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 2,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Une variable utilisée sans définition dans le dépôt.",
+          "2": "La variable non définie sert une couleur ou un fond."
+        }
+      },
+      "graviteMax": "majeur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test CODE-TOKEN-ORPHELIN",
+        "valeur": "{occurrences} variables utilisées sans définition",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "CODE-THEME-SOMBRE",
+      "domaine": "code",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "pourcent",
+        "sens": "moins-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 99.9,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test CODE-THEME-SOMBRE",
+        "valeur": "{valeur} % des couleurs du thème clair redéfinies dans le thème sombre",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COMPOSANTS-DIVERS",
+      "domaine": "code",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 2,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Deux implémentations d'un même composant (bouton ou champ), ou un taux d'usage du composant de base entre 60 et 90 %.",
+          "2": "Trois implémentations ou plus, ou un taux d'usage sous 60 %."
+        }
+      },
+      "graviteMax": "majeur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test CODE-COMPOSANTS-DIVERS",
+        "valeur": "{valeur.implementations} versions du bouton ou du champ, composant de base utilisé à {valeur.taux} %",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COMPOSANTS-RECOPIES",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "groupes",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 4,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "juge": {
+        "agent": "muda",
+        "entree": "Deux extraits de code de 60 lignes au plus, avec leur fichier et leurs numéros de lignes.",
+        "questions": [
+          {
+            "id": "Q1",
+            "texte": "Ces deux extraits rendent-ils le même composant ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          },
+          {
+            "id": "Q2",
+            "texte": "Leurs différences se limitent-elles aux textes, aux données affichées ou aux noms des propriétés ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          }
+        ],
+        "decisives": [
+          "Q1"
+        ],
+        "verdict": [
+          {
+            "si": {
+              "Q1": "OUI"
+            },
+            "gravite": "mineur"
+          }
+        ]
+      },
+      "lecteur": {
+        "titre": "Test CODE-COMPOSANTS-RECOPIES",
+        "valeur": "{valeur} groupes de composants recopiés",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "CODE-STYLES-INLINE",
+      "domaine": "code",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 11,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test CODE-STYLES-INLINE",
+        "valeur": "{occurrences} styles écrits en ligne",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COUT-COULEUR-PRINCIPALE",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "fichiers",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 4,
+        "majeur": 11,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test CODE-COUT-COULEUR-PRINCIPALE",
+        "valeur": "Changer la couleur principale : {valeur.fichiers} fichiers à modifier ({valeur.sites} endroits).",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COUT-POLICE",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "fichiers",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 4,
+        "majeur": 11,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test CODE-COUT-POLICE",
+        "valeur": "Changer la police : {valeur.fichiers} fichiers à modifier ({valeur.sites} endroits).",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COUT-ARRONDI-BOUTONS",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "fichiers",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 4,
+        "majeur": 11,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test CODE-COUT-ARRONDI-BOUTONS",
+        "valeur": "Changer l'arrondi des boutons : {valeur.fichiers} fichiers à modifier ({valeur.sites} endroits).",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COUT-MODE-SOMBRE",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "fichiers",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 4,
+        "majeur": 11,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test CODE-COUT-MODE-SOMBRE",
+        "valeur": "Ajouter ou compléter un mode sombre : {valeur.fichiers} fichiers à modifier ({valeur.sites} endroits).",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COUT-FOCUS",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "fichiers",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 4,
+        "majeur": 11,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test CODE-COUT-FOCUS",
+        "valeur": "Revoir l'état de focus : {valeur.fichiers} fichiers à modifier ({valeur.sites} endroits).",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    }
+  ]
+}

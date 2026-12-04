@@ -1,0 +1,17 @@
+{
+  "description": "saas-design-audit : les agents du plugin ne lisent que leur dossier d'audit et n'écrivent que leur fichier de réponses, et dans .audit/ seuls audit.json et web/pages.json s'écrivent à la main, à leur format.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(mcp__.*|Write|Edit|Read)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/filtre.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

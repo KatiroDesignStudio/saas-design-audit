@@ -1,0 +1,547 @@
+{
+  "version": 1,
+  "domaine": "code",
+  "regles": [
+    {
+      "id": "CODE-TAUX-RELIE",
+      "domaine": "code",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "pourcent",
+        "sens": "moins-est-pire",
+        "conseil": 89.9,
+        "mineur": 69.9,
+        "majeur": 39.9,
+        "bloquant": null,
+        "categories": {
+          "typo": {
+            "unite": "pourcent",
+            "sens": "moins-est-pire",
+            "conseil": 89.9,
+            "mineur": 74.9,
+            "majeur": 49.9,
+            "bloquant": null
+          },
+          "espacement": {
+            "unite": "pourcent",
+            "sens": "moins-est-pire",
+            "conseil": 89.9,
+            "mineur": 74.9,
+            "majeur": 49.9,
+            "bloquant": null
+          }
+        }
+      },
+      "graviteMax": "majeur",
+      "mesure": "Par catégorie (couleur, typographie, espacement, rayon, ombre), le script compte les occurrences reliées à une variable de rôle, à une échelle, ou écrites en dur ; une occurrence est une déclaration de style, une paire d'objet de style ou une classe utilitaire. Taux couleur = rôle divisé par total ; taux des autres = rôle plus échelle, divisé par total. La valeur est un objet {couleur, typo, espacement, rayon, ombre} ; valeurSeuil vaut couleur, et seuils.categories s'applique à typo et espacement ; la gravité retenue est la plus haute. Aucune variable de rôle définie (palette utilitaire seule) : mineur, présenté comme un choix d'architecture.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Une part des styles n'est pas reliée aux variables de design",
+        "valeur": "Reliées à une variable : couleurs {valeur.couleur} %, typographie {valeur.typo} %, espacements {valeur.espacement} %",
+        "pourquoi": "Chaque valeur qui ne passe pas par une variable devra être retrouvée et changée à la main le jour où la charte évolue.",
+        "queFaire": "Remplacez les valeurs écrites en dur par les variables de design (tokens) existantes, en commençant par les couleurs."
+      },
+      "sources": [
+        {
+          "nom": "stylelint-declaration-strict-value",
+          "url": "https://github.com/AndyOGo/stylelint-declaration-strict-value"
+        },
+        {
+          "nom": "shadcn/ui, thèmes",
+          "url": "https://ui.shadcn.com/docs/theming"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Fichiers de démonstration ou de tests restés dans le dépôt. Valeurs volontairement uniques (illustration, graphique)."
+    },
+    {
+      "id": "CODE-COULEURS-EN-DUR",
+      "domaine": "code",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 6,
+        "majeur": 31,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est une couleur écrite en dur dans un contexte de style (déclaration, objet de style, chaîne de classes, gabarit de style en JavaScript) : hexadécimal, rgb(), hsl(), oklch(), couleur nommée hors transparent, currentColor et inherit, classe arbitraire de couleur. Jamais dans un href, un id ou url(#…). La valeur est un objet {total, ui, distinctes} ; valeurSeuil vaut total ; ui compte le dossier components/ui à part.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des couleurs sont écrites en dur dans le code",
+        "valeur": "{valeur.total} couleurs écrites en dur, dont {valeur.ui} dans les composants de base",
+        "pourquoi": "Une couleur écrite en dur ne suit pas la charte quand elle change et échappe au mode sombre.",
+        "queFaire": "Remplacez chaque couleur en dur par la variable de couleur qui porte le même rôle."
+      },
+      "sources": [
+        {
+          "nom": "stylelint, color-no-hex",
+          "url": "https://stylelint.io/user-guide/rules/color-no-hex"
+        },
+        {
+          "nom": "stylelint-declaration-strict-value",
+          "url": "https://github.com/AndyOGo/stylelint-declaration-strict-value"
+        },
+        {
+          "nom": "eslint-plugin-tailwindcss",
+          "url": "https://github.com/francoismassart/eslint-plugin-tailwindcss"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Couleurs de marques tierces (logos de paiement), fichiers de configuration qui définissent justement les variables."
+    },
+    {
+      "id": "CODE-VALEURS-RECONNUES",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 11,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est un littéral égal à la valeur d'une variable définie : même couleur en sRGB 8 bits (écart CIEDE2000 inférieur à 0,5) ou même longueur en pixels (rem multiplié par la base). La preuve cite la variable : « #2563EB à la ligne 42 vaut --primary ».",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des valeurs recopient une variable existante",
+        "valeur": "{occurrences} valeurs écrites en dur alors qu'une variable existe",
+        "pourquoi": "Une valeur recopiée au lieu de la variable restera figée quand la variable changera.",
+        "queFaire": "Remplacez chaque valeur relevée par la variable indiquée dans l'exemple."
+      },
+      "sources": [
+        {
+          "nom": "stylelint-declaration-strict-value",
+          "url": "https://github.com/AndyOGo/stylelint-declaration-strict-value"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Valeur identique par hasard mais de rôle différent (un gris de texte égal à un gris de bordure)."
+    },
+    {
+      "id": "CODE-TOKEN-ORPHELIN",
+      "domaine": "code",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 2,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Une variable utilisée sans définition dans le dépôt.",
+          "2": "La variable non définie sert une couleur ou un fond."
+        }
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est un appel var(--x) sans valeur de repli dont aucune définition --x n'existe dans le dépôt ni dans une chaîne JavaScript (setProperty, littéral '--x'). Exclus : --tw-*, --radix-* et les variables des paquets reconnus du package.json. valeurSeuil vaut 2 si une variable touchée sert une couleur ou un fond.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des variables sont utilisées sans être définies",
+        "valeur": "{occurrences} variables utilisées sans définition",
+        "pourquoi": "Une variable sans définition casse le style sans aucun message, souvent sur un seul écran que personne ne regarde.",
+        "queFaire": "Définissez chaque variable relevée, ou remplacez-la par une variable existante."
+      },
+      "sources": [
+        {
+          "nom": "knip, détection de code inutilisé",
+          "url": "https://knip.dev"
+        },
+        {
+          "nom": "shadcn/ui, thèmes",
+          "url": "https://ui.shadcn.com/docs/theming"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Variables posées au moment de l'exécution par une bibliothèque non reconnue, à ajouter à la liste des paquets."
+    },
+    {
+      "id": "CODE-THEME-SOMBRE",
+      "domaine": "code",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "pourcent",
+        "sens": "moins-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 99.9,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Applicable si un mode sombre existe (darkMode, @custom-variant dark, classe .dark, [data-theme=dark], prefers-color-scheme: dark, next-themes) ; sinon non applicable. La valeur est la part des variables de couleur du thème clair redéfinies dans le thème sombre, en pourcentage ; les preuves listent les variables manquantes.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Le mode sombre ne redéfinit pas toutes les couleurs",
+        "valeur": "{valeur} % des couleurs du thème clair redéfinies dans le thème sombre",
+        "pourquoi": "Une couleur oubliée dans le thème sombre donne du texte illisible ou un bloc blanc au milieu d'un écran sombre.",
+        "queFaire": "Ajoutez au thème sombre chaque variable de couleur listée dans les exemples."
+      },
+      "sources": [
+        {
+          "nom": "shadcn/ui, thèmes",
+          "url": "https://ui.shadcn.com/docs/theming"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Variables de couleur qui ne changent pas volontairement d'un thème à l'autre (couleur de marque), définies une seule fois."
+    },
+    {
+      "id": "CODE-COMPOSANTS-DIVERS",
+      "domaine": "code",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 2,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Deux implémentations d'un même composant (bouton ou champ), ou un taux d'usage du composant de base entre 60 et 90 %.",
+          "2": "Trois implémentations ou plus, ou un taux d'usage sous 60 %."
+        }
+      },
+      "graviteMax": "majeur",
+      "mesure": "Pour le bouton et le champ texte, une implémentation est un composant exporté nommé *Button, *Btn, *Input ou *Field qui rend une balise native et pas le composant de base (ui/button, ui/input, sinon le plus importé). Taux d'usage = balises du composant de base et de ses enveloppes, divisé par ce même nombre plus les balises natives hors implémentations. La valeur est un objet {implementations, taux} ; valeurSeuil porte le niveau.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Plusieurs versions du même composant coexistent dans le code",
+        "valeur": "{valeur.implementations} versions du bouton ou du champ, composant de base utilisé à {valeur.taux} %",
+        "pourquoi": "Quand le même composant existe en plusieurs versions, une correction faite dans l'une n'atteint pas les autres.",
+        "queFaire": "Faites passer chaque bouton et chaque champ par le composant de base, puis supprimez les autres versions."
+      },
+      "sources": [
+        {
+          "nom": "shadcn/ui, components.json",
+          "url": "https://ui.shadcn.com/docs/components-json"
+        },
+        {
+          "nom": "jscpd, détection de code recopié",
+          "url": "https://github.com/kucherenko/jscpd"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Enveloppes légitimes du composant de base (bouton de chargement) que le script n'a pas reliées."
+    },
+    {
+      "id": "CODE-COMPOSANTS-RECOPIES",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "groupes",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 4,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Le script calcule une signature de structure par composant (balises en ordre de parcours, noms des propriétés, textes et expressions remplacés). Doublon : même signature dans deux fichiers, 40 jetons au moins ; candidat : ressemblance des trigrammes de 0,8 ou plus. Dossier components/ui exclu, 10 paires au plus. Muda confirme chaque paire ; la valeur est le nombre de groupes confirmés, et la gravité de la règle suit les seuils.",
+      "juge": {
+        "agent": "muda",
+        "entree": "Deux extraits de code de 60 lignes au plus, avec pour chacun le fichier, les numéros de lignes et le nom du composant ou de la fonction qui l'englobe (composant).",
+        "questions": [
+          {
+            "id": "Q1",
+            "texte": "Ces deux extraits rendent-ils le même composant (même structure pour le même usage) ? Des textes, libellés, données affichées ou noms de variables différents ne comptent pas comme une différence.",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          }
+        ],
+        "decisives": [
+          "Q1"
+        ],
+        "verdict": [
+          {
+            "si": {
+              "Q1": "OUI"
+            },
+            "gravite": "mineur"
+          }
+        ]
+      },
+      "lecteur": {
+        "titre": "Des composants sont recopiés au lieu d'être partagés",
+        "valeur": "{valeur} groupes de composants recopiés",
+        "pourquoi": "Un composant recopié devra être corrigé autant de fois qu'il a de copies, et les copies finissent par diverger.",
+        "queFaire": "Gardez une seule version de chaque groupe, rendez-la paramétrable, et remplacez les copies par celle-ci."
+      },
+      "sources": [
+        {
+          "nom": "jscpd, détection de code recopié",
+          "url": "https://github.com/kucherenko/jscpd"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Structures courtes et banales (une liste, une carte simple) qui se ressemblent sans être un même composant."
+    },
+    {
+      "id": "CODE-STYLES-INLINE",
+      "domaine": "code",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 11,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un attribut de style en ligne (style={{…}}, style=\"…\", :style) dont toutes les valeurs sont littérales. Les styles calculés au moment de l'exécution sont comptés à part et jamais relevés.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des styles sont écrits directement dans les composants",
+        "valeur": "{occurrences} styles écrits en ligne",
+        "pourquoi": "Un style écrit en ligne échappe aux variables et aux thèmes, et se retrouve difficilement.",
+        "queFaire": "Déplacez ces styles dans des classes ou des variables partagées."
+      },
+      "sources": [
+        {
+          "nom": "eslint-plugin-tailwindcss",
+          "url": "https://github.com/francoismassart/eslint-plugin-tailwindcss"
+        },
+        {
+          "nom": "stylelint-declaration-strict-value",
+          "url": "https://github.com/AndyOGo/stylelint-declaration-strict-value"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Positions et dimensions calculées par une bibliothèque d'animation ou de glisser-déposer."
+    },
+    {
+      "id": "CODE-COUT-COULEUR-PRINCIPALE",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "fichiers",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 4,
+        "majeur": 11,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Référence, dans l'ordre : --primary, colors.primary de la configuration, --color-primary de @theme, sinon la couleur du bouton principal mesurée par le mode web. Un site est une définition de la référence, un littéral à un écart CIEDE2000 de 2 ou moins, ou une classe de palette ou arbitraire de valeur proche ; un fichier compte s'il contient au moins un site. La valeur est un objet {fichiers, sites, topologie, tousFichiers} ; valeurSeuil vaut fichiers. Référence introuvable (topologie inconnue) : statut indéterminé, jamais de devinette. Estimation par lecture du texte, sans compilation.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Changer la couleur principale demande de modifier beaucoup de fichiers",
+        "valeur": "Changer la couleur principale : {valeur.fichiers} fichiers à modifier ({valeur.sites} endroits).",
+        "pourquoi": "Tant que la couleur principale est répétée dans de nombreux fichiers, la changer prend des jours et laisse des oublis.",
+        "queFaire": "Définissez la couleur principale dans une seule variable et faites-y référence partout."
+      },
+      "sources": [
+        {
+          "nom": "shadcn/ui, thèmes",
+          "url": "https://ui.shadcn.com/docs/theming"
+        },
+        {
+          "nom": "stylelint-declaration-strict-value",
+          "url": "https://github.com/AndyOGo/stylelint-declaration-strict-value"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Fichiers générés ou copiés d'une bibliothèque, à exclure du périmètre. Valeurs voisines utilisées pour un autre rôle que la référence."
+    },
+    {
+      "id": "CODE-COUT-POLICE",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "fichiers",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 4,
+        "majeur": 11,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Sites : chaque déclaration de police (fontFamily de la configuration, --font-*, @font-face, lien vers un service de polices, next/font), chaque font-family littérale hors variable, chaque classe font-[…], chaque fontFamily d'objet de style. Polices monospace et d'icônes exclues ; un fichier compte s'il contient au moins un site. La valeur est un objet {fichiers, sites, topologie, tousFichiers} ; valeurSeuil vaut fichiers. Référence introuvable (topologie inconnue) : statut indéterminé, jamais de devinette. Estimation par lecture du texte, sans compilation.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Changer la police demande de modifier beaucoup de fichiers",
+        "valeur": "Changer la police : {valeur.fichiers} fichiers à modifier ({valeur.sites} endroits).",
+        "pourquoi": "Une police déclarée à de nombreux endroits rend le moindre changement de charte long et risqué.",
+        "queFaire": "Déclarez la police une seule fois dans une variable et faites-y référence partout."
+      },
+      "sources": [
+        {
+          "nom": "MDN, font-family",
+          "url": "https://developer.mozilla.org/fr/docs/Web/CSS/font-family"
+        },
+        {
+          "nom": "stylelint-declaration-strict-value",
+          "url": "https://github.com/AndyOGo/stylelint-declaration-strict-value"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Fichiers générés ou copiés d'une bibliothèque, à exclure du périmètre. Valeurs voisines utilisées pour un autre rôle que la référence."
+    },
+    {
+      "id": "CODE-COUT-ARRONDI-BOUTONS",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "fichiers",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 4,
+        "majeur": 11,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Référence : le composant bouton de base (ui/button, sinon le plus importé). Sites : la définition de la variable d'arrondi si le bouton passe par elle, sinon le fichier du bouton ; plus chaque instance qui surcharge l'arrondi, chaque bouton natif avec une classe rounded-*, chaque règle de style sur button ou [class*=btn] avec border-radius. La valeur est un objet {fichiers, sites, topologie, tousFichiers} ; valeurSeuil vaut fichiers. Référence introuvable (topologie inconnue) : statut indéterminé, jamais de devinette. Estimation par lecture du texte, sans compilation.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Changer l'arrondi des boutons demande de modifier beaucoup de fichiers",
+        "valeur": "Changer l'arrondi des boutons : {valeur.fichiers} fichiers à modifier ({valeur.sites} endroits).",
+        "pourquoi": "Quand l'arrondi des boutons est surchargé à de nombreux endroits, les changer tous devient une chasse au trésor.",
+        "queFaire": "Faites porter l'arrondi par le composant bouton de base et retirez les surcharges."
+      },
+      "sources": [
+        {
+          "nom": "shadcn/ui, components.json",
+          "url": "https://ui.shadcn.com/docs/components-json"
+        },
+        {
+          "nom": "shadcn/ui, thèmes",
+          "url": "https://ui.shadcn.com/docs/theming"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Fichiers générés ou copiés d'une bibliothèque, à exclure du périmètre. Valeurs voisines utilisées pour un autre rôle que la référence."
+    },
+    {
+      "id": "CODE-COUT-MODE-SOMBRE",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "fichiers",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 4,
+        "majeur": 11,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Sites : chaque fichier qui contient un littéral de couleur ou une classe de palette sans variante dark: du même préfixe dans la même chaîne de classes ; plus 1 pour le jeu de variables sombres s'il n'existe pas, plus 1 pour la configuration du mode sombre si elle manque. La valeur est un objet {fichiers, sites, topologie, tousFichiers} ; valeurSeuil vaut fichiers. Référence introuvable (topologie inconnue) : statut indéterminé, jamais de devinette. Estimation par lecture du texte, sans compilation.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Ajouter ou compléter un mode sombre demande de modifier beaucoup de fichiers",
+        "valeur": "Ajouter ou compléter un mode sombre : {valeur.fichiers} fichiers à modifier ({valeur.sites} endroits).",
+        "pourquoi": "Chaque couleur qui ne passe pas par une variable devra être reprise à la main pour fonctionner en mode sombre.",
+        "queFaire": "Faites passer toutes les couleurs par des variables, puis redéfinissez ces variables pour le mode sombre."
+      },
+      "sources": [
+        {
+          "nom": "shadcn/ui, thèmes",
+          "url": "https://ui.shadcn.com/docs/theming"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Fichiers générés ou copiés d'une bibliothèque, à exclure du périmètre. Valeurs voisines utilisées pour un autre rôle que la référence."
+    },
+    {
+      "id": "CODE-COUT-FOCUS",
+      "domaine": "code",
+      "mode": "deduit",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "fichiers",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 4,
+        "majeur": 11,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Sites : chaque fichier qui écrit ou réécrit le focus (:focus, :focus-visible, focus:*, focus-visible:* pour ring, outline, border, shadow). Les suppressions de contour sans remplaçant sont comptées à part pour la partie accessibilité, jamais relevées ici. La valeur est un objet {fichiers, sites, topologie, tousFichiers} ; valeurSeuil vaut fichiers. Référence introuvable (topologie inconnue) : statut indéterminé, jamais de devinette. Estimation par lecture du texte, sans compilation.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Revoir l'état de focus demande de modifier beaucoup de fichiers",
+        "valeur": "Revoir l'état de focus : {valeur.fichiers} fichiers à modifier ({valeur.sites} endroits).",
+        "pourquoi": "Un focus redéfini dans de nombreux fichiers rend difficile de le rendre visible et cohérent partout.",
+        "queFaire": "Définissez un style de focus commun dans un seul fichier et retirez les variantes locales."
+      },
+      "sources": [
+        {
+          "nom": "shadcn/ui, thèmes",
+          "url": "https://ui.shadcn.com/docs/theming"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Fichiers générés ou copiés d'une bibliothèque, à exclure du périmètre. Valeurs voisines utilisées pour un autre rôle que la référence."
+    }
+  ]
+}

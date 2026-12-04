@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "agent": "jidoka",
+  "reponses": [
+    {
+      "candidat": "ERG-HIER-REGARD:P001:desktop:1",
+      "regle": "ERG-HIER-REGARD",
+      "reponses": {
+        "Q1": "NON",
+        "Q2": "NON"
+      }
+    },
+    {
+      "candidat": "ERG-HIER-REGARD:P002:desktop:1",
+      "regle": "ERG-HIER-REGARD",
+      "reponses": {
+        "Q1": "OUI",
+        "Q2": "OUI"
+      }
+    },
+    {
+      "candidat": "ERG-HIER-REGARD:P003:desktop:1",
+      "regle": "ERG-HIER-REGARD",
+      "reponses": {
+        "Q1": "OUI",
+        "Q2": "ABSENTE"
+      },
+      "note": "titre lisible malgré le flou"
+    },
+    {
+      "candidat": "ERG-SIGN-ICONE-CONVENTION:P004:desktop:1",
+      "regle": "ERG-SIGN-ICONE-CONVENTION",
+      "reponses": {
+        "Q1": "engrenage"
+      }
+    },
+    {
+      "candidat": "COH-VARIANTES-INCOHERENTES:P001:desktop:1",
+      "regle": "COH-VARIANTES-INCOHERENTES",
+      "reponses": {
+        "Q1": "OUI",
+        "Q2": "NON"
+      }
+    },
+    {
+      "candidat": "LIENS:1",
+      "regle": "LIENS",
+      "reponses": {
+        "Q1": "NON"
+      }
+    },
+    {
+      "candidat": "LIENS:2",
+      "regle": "LIENS",
+      "reponses": {
+        "Q1": "OUI"
+      }
+    },
+    {
+      "candidat": "LIENS:3",
+      "regle": "LIENS",
+      "reponses": {
+        "Q1": "NON"
+      }
+    },
+    {
+      "candidat": "LIENS:4",
+      "regle": "LIENS",
+      "reponses": {
+        "Q1": "NON"
+      }
+    }
+  ]
+}

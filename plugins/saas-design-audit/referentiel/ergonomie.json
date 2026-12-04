@@ -1,0 +1,1237 @@
+{
+  "version": 1,
+  "domaine": "ergonomie",
+  "regles": [
+    {
+      "id": "ERG-ACTION-OCCULTEE",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "geometrie",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": 2,
+        "niveaux": {
+          "1": "Un bouton ou un lien visible à l'arrivée est couvert par un élément fixe (bandeau, widget, bulle de discussion).",
+          "2": "L'action principale de la vue est couverte par un élément fixe."
+        }
+      },
+      "graviteMax": "bloquant",
+      "mesure": "À l'arrivée sur la page, après masquage du bandeau de cookies reconnu, le script teste le point central de chaque bouton et lien du premier écran : l'élément trouvé à cet endroit doit être le contrôle ou l'un de ses descendants. Une occurrence est un contrôle couvert ; valeurSeuil vaut 2 si l'action principale est couverte, 1 sinon.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Un élément fixe couvre une action",
+        "valeur": "{occurrences} actions couvertes, sur {pages} pages",
+        "pourquoi": "Un bouton caché sous un bandeau ou une bulle de discussion ne peut pas être cliqué : le parcours s'arrête là.",
+        "queFaire": "Déplacez l'élément fixe ou réservez-lui une place pour qu'il ne recouvre plus aucune action."
+      },
+      "sources": [
+        {
+          "nom": "Google Search Central, interstitiels intrusifs",
+          "url": "https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials"
+        },
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Menu ouvert volontairement au chargement. Bandeau de cookies d'un outil non reconnu, compté par ERG-CTRL-OVERLAY."
+    },
+    {
+      "id": "ERG-ACTION-PRIMAIRE-UNIQUE",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "actions",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 2,
+        "majeur": 4,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Pour chaque vue, le script compte les boutons au style d'action principale (fond plein de la couleur d'accent, le plus contrasté). La valeur est le plus grand compte relevé sur une vue ; les boutons répétés dans une liste comptent pour un.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Trop d'actions mises en avant sur un même écran",
+        "valeur": "Jusqu'à {valeur} actions principales sur un même écran",
+        "pourquoi": "Quand plusieurs boutons réclament l'attention en même temps, plus aucun ne ressort.",
+        "queFaire": "Gardez une seule action principale par écran et passez les autres en style secondaire."
+      },
+      "sources": [
+        {
+          "nom": "GOV.UK Design System, bouton",
+          "url": "https://design-system.service.gov.uk/components/button/"
+        },
+        {
+          "nom": "Nielsen Norman Group, hiérarchie visuelle",
+          "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Pages de tarifs qui proposent une action par offre, dans des cartes séparées."
+    },
+    {
+      "id": "ERG-ACTION-DOMINANCE",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "vues",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Pour chaque vue, le script compare l'action principale aux actions secondaires visibles : surface multipliée par le contraste avec le fond. Une occurrence est une vue où une action secondaire dépasse l'action principale.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Une action secondaire se voit plus que la principale",
+        "valeur": "{valeur} écrans où une action secondaire domine",
+        "pourquoi": "Si l'action secondaire attire plus l'œil que la principale, on clique sur la mauvaise.",
+        "queFaire": "Atténuez l'action secondaire (contour ou texte seul) pour que l'action principale reste la plus visible."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, hiérarchie visuelle",
+          "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/"
+        },
+        {
+          "nom": "GOV.UK Design System, bouton",
+          "url": "https://design-system.service.gov.uk/components/button/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Bannière promotionnelle qui n'est pas une action du parcours."
+    },
+    {
+      "id": "ERG-ETAT-DESTRUCTIF-IDENT",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "geometrie",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un bouton destructeur (libellé du groupe suppression du lexique des synonymes) qui a le style de l'action principale, ou dont le bord est à moins de 8 pixels d'un bouton d'action principale.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Une action destructrice ressemble à l'action principale",
+        "valeur": "{occurrences} boutons de suppression mal distingués, sur {pages} pages",
+        "pourquoi": "Un bouton « Supprimer » stylé comme l'action principale, ou collé à elle, se clique par erreur.",
+        "queFaire": "Donnez aux actions destructrices un style à part et éloignez-les de l'action principale."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, dialogues de confirmation",
+          "url": "https://www.nngroup.com/articles/confirmation-dialog/"
+        },
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Fenêtre de confirmation de suppression, où la suppression est justement l'action principale."
+    },
+    {
+      "id": "ERG-HIER-REGARD",
+      "domaine": "ergonomie",
+      "mode": "juge",
+      "stabilite": "pixels",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": null,
+      "graviteMax": "mineur",
+      "mesure": "Le script fournit à Muri le premier écran de la vue bureau (1440 sur 900 pixels), flouté (rayon 8 pixels) et réduit à 720 pixels de large, avec au plus 6 cadres qui ne se chevauchent pas : T (titre principal), P (action principale), puis 1 à 4, les quatre autres éléments les plus saillants, pris dans cet ordre : images de plus de 10 % de l'écran et blocs de fond contrasté de plus de 5 %, boutons à fond plein, puis textes du plus lourd au plus léger (taille, multipliée par 1,5 en gras). Le contexte décrit chaque cadre posé. Page sans titre principal ni action principale : non applicable.",
+      "juge": {
+        "agent": "muri",
+        "entree": "Premier écran flouté et réduit, avec les cadres T (titre principal), P (action principale) et 1 à 4 (les quatre autres éléments les plus saillants, que les questions comparent à T et à P) ; le contexte décrit chaque cadre posé.",
+        "questions": [
+          {
+            "id": "QT0",
+            "texte": "Un cadre T (titre principal) figure-t-il sur l'image ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          },
+          {
+            "id": "QP0",
+            "texte": "Un cadre P (action principale) figure-t-il sur l'image ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          },
+          {
+            "id": "QT1",
+            "texte": "Sur l'image floue, lequel se détache le plus du fond : le cadre T (titre principal) ou le cadre 1 ? Répondez SANS_OBJET si l'un des deux cadres n'existe pas.",
+            "reponses": [
+              "T",
+              "AUTRE",
+              "EGAL",
+              "SANS_OBJET"
+            ]
+          },
+          {
+            "id": "QT2",
+            "texte": "Sur l'image floue, lequel se détache le plus du fond : le cadre T (titre principal) ou le cadre 2 ? Répondez SANS_OBJET si l'un des deux cadres n'existe pas.",
+            "reponses": [
+              "T",
+              "AUTRE",
+              "EGAL",
+              "SANS_OBJET"
+            ]
+          },
+          {
+            "id": "QT3",
+            "texte": "Sur l'image floue, lequel se détache le plus du fond : le cadre T (titre principal) ou le cadre 3 ? Répondez SANS_OBJET si l'un des deux cadres n'existe pas.",
+            "reponses": [
+              "T",
+              "AUTRE",
+              "EGAL",
+              "SANS_OBJET"
+            ]
+          },
+          {
+            "id": "QT4",
+            "texte": "Sur l'image floue, lequel se détache le plus du fond : le cadre T (titre principal) ou le cadre 4 ? Répondez SANS_OBJET si l'un des deux cadres n'existe pas.",
+            "reponses": [
+              "T",
+              "AUTRE",
+              "EGAL",
+              "SANS_OBJET"
+            ]
+          },
+          {
+            "id": "QP1",
+            "texte": "Sur l'image floue, lequel se détache le plus du fond : le cadre P (action principale) ou le cadre 1 ? Répondez SANS_OBJET si l'un des deux cadres n'existe pas.",
+            "reponses": [
+              "P",
+              "AUTRE",
+              "EGAL",
+              "SANS_OBJET"
+            ]
+          },
+          {
+            "id": "QP2",
+            "texte": "Sur l'image floue, lequel se détache le plus du fond : le cadre P (action principale) ou le cadre 2 ? Répondez SANS_OBJET si l'un des deux cadres n'existe pas.",
+            "reponses": [
+              "P",
+              "AUTRE",
+              "EGAL",
+              "SANS_OBJET"
+            ]
+          },
+          {
+            "id": "QP3",
+            "texte": "Sur l'image floue, lequel se détache le plus du fond : le cadre P (action principale) ou le cadre 3 ? Répondez SANS_OBJET si l'un des deux cadres n'existe pas.",
+            "reponses": [
+              "P",
+              "AUTRE",
+              "EGAL",
+              "SANS_OBJET"
+            ]
+          },
+          {
+            "id": "QP4",
+            "texte": "Sur l'image floue, lequel se détache le plus du fond : le cadre P (action principale) ou le cadre 4 ? Répondez SANS_OBJET si l'un des deux cadres n'existe pas.",
+            "reponses": [
+              "P",
+              "AUTRE",
+              "EGAL",
+              "SANS_OBJET"
+            ]
+          }
+        ],
+        "decisives": [
+          "QT0",
+          "QP0"
+        ],
+        "verdict": [
+          {
+            "si": {
+              "compte": [
+                {
+                  "questions": [
+                    "QT1",
+                    "QT2",
+                    "QT3",
+                    "QT4"
+                  ],
+                  "reponses": [
+                    "AUTRE",
+                    "EGAL"
+                  ],
+                  "min": 3
+                },
+                {
+                  "questions": [
+                    "QP1",
+                    "QP2",
+                    "QP3",
+                    "QP4"
+                  ],
+                  "reponses": [
+                    "AUTRE",
+                    "EGAL"
+                  ],
+                  "min": 3
+                }
+              ]
+            },
+            "gravite": "mineur"
+          },
+          {
+            "si": {
+              "QP0": "NON",
+              "compte": {
+                "questions": [
+                  "QT1",
+                  "QT2",
+                  "QT3",
+                  "QT4"
+                ],
+                "reponses": [
+                  "AUTRE",
+                  "EGAL"
+                ],
+                "min": 3
+              }
+            },
+            "gravite": "mineur"
+          },
+          {
+            "si": {
+              "QT0": "NON",
+              "compte": {
+                "questions": [
+                  "QP1",
+                  "QP2",
+                  "QP3",
+                  "QP4"
+                ],
+                "reponses": [
+                  "AUTRE",
+                  "EGAL"
+                ],
+                "min": 3
+              }
+            },
+            "gravite": "mineur"
+          }
+        ]
+      },
+      "lecteur": {
+        "titre": "Au premier regard, rien ne ressort",
+        "valeur": "{occurrences} écrans où ni le titre ni l'action principale ne ressortent",
+        "pourquoi": "Quand ni le titre ni l'action principale ne se détachent, on ne sait pas en un coup d'œil où l'on est ni quoi faire.",
+        "queFaire": "Renforcez le titre et l'action principale (taille, contraste, espace autour) ou atténuez les blocs qui les concurrencent."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, hiérarchie visuelle",
+          "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/"
+        },
+        {
+          "nom": "Laws of UX, Jon Yablonski",
+          "url": "https://lawsofux.com/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Pages dont le contenu principal est une image (galerie, éditeur visuel), où l'image doit dominer."
+    },
+    {
+      "id": "ERG-H1-PRESENT",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "pages",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est une page sans titre de niveau 1 (balise h1 ou rôle heading de niveau 1) visible, ou avec plusieurs. La valeur est le nombre de pages touchées.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des pages n'ont pas un titre principal unique",
+        "valeur": "{valeur} pages sur {pagesTotal} sans titre principal unique",
+        "pourquoi": "Sans titre principal, ou avec plusieurs, l'écran n'a pas de repère et un lecteur d'écran ne peut pas annoncer le sujet de la page.",
+        "queFaire": "Donnez à chaque page un seul titre de niveau 1 qui dit ce qu'elle contient."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 9.1",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#9.1"
+        },
+        {
+          "nom": "WCAG 2.2, 1.3.1 Information et relations",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+        },
+        {
+          "nom": "W3C WAI, tutoriel sur les titres",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/headings/"
+        }
+      ],
+      "rgaa": [
+        "9.1"
+      ],
+      "wcag": [
+        "1.3.1"
+      ],
+      "fauxPositifs": "Titre de niveau 1 présent mais masqué visuellement pour les lecteurs d'écran, que le script compte comme présent."
+    },
+    {
+      "id": "ERG-TITRES-ORDRE",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script lit les titres dans l'ordre du document. Une occurrence est un titre dont le niveau dépasse de plus de un celui du titre précédent (un niveau 2 suivi d'un niveau 4).",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des niveaux de titres sont sautés",
+        "valeur": "{occurrences} sauts de niveau de titre, sur {pages} pages",
+        "pourquoi": "Des niveaux sautés rendent la structure confuse pour qui navigue de titre en titre avec un lecteur d'écran.",
+        "queFaire": "Renumérotez les titres pour que chaque niveau suive le précédent sans en sauter."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 9.1",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#9.1"
+        },
+        {
+          "nom": "WCAG 2.2, technique G141",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G141"
+        },
+        {
+          "nom": "W3C WAI, tutoriel sur les titres",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/headings/"
+        }
+      ],
+      "rgaa": [
+        "9.1"
+      ],
+      "wcag": [
+        "1.3.1"
+      ],
+      "fauxPositifs": "Titres de composants tiers intégrés dans la page."
+    },
+    {
+      "id": "ERG-TITRES-TAILLE",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un titre plus petit (taille calculée), ou de même taille et de même graisse, qu'un titre de niveau inférieur sur la même page, ou qu'un texte courant.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des titres ne sont pas plus grands que ce qu'ils introduisent",
+        "valeur": "{occurrences} titres trop petits pour leur niveau, sur {pages} pages",
+        "pourquoi": "Un titre de section plus petit que son sous-titre, ou pareil au texte, brouille l'ordre de lecture.",
+        "queFaire": "Associez une taille à chaque niveau de titre, décroissante du niveau 1 au niveau 4."
+      },
+      "sources": [
+        {
+          "nom": "W3C WAI, tutoriel sur les titres",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/headings/"
+        },
+        {
+          "nom": "Nielsen Norman Group, hiérarchie visuelle",
+          "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Titres en petites capitales ou surtitres volontairement petits au dessus d'un grand titre."
+    },
+    {
+      "id": "ERG-TEXTE-CORPS",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "pixels",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 0.01,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script calcule la taille médiane, pondérée par le nombre de caractères, du texte courant (paragraphes, cellules, éléments de liste) en vue bureau. Le plancher vaut 14 pixels pour un produit b2b ou interne, 16 pour un produit grand public ou un site avec application. La valeur est un objet {mediane, plancher} ; valeurSeuil vaut plancher moins médiane.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Le texte courant est petit",
+        "valeur": "Texte courant à {valeur.mediane} pixels pour {valeur.plancher} attendus",
+        "pourquoi": "Un texte courant trop petit fatigue la lecture, surtout pour les personnes qui voient moins bien.",
+        "queFaire": "Portez la taille du texte courant au plancher indiqué et ajustez l'échelle des autres tailles."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        },
+        {
+          "nom": "WCAG 2.2, 1.4.4 Redimensionnement du texte",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Tableaux de données denses, où une taille plus petite est un choix assumé."
+    },
+    {
+      "id": "ERG-TEXTE-MIN",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Plus de 5 % des caractères sous 12 pixels en vue mobile, ou un contrôle (bouton, lien, champ) dont le texte est sous 12 pixels."
+        }
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script calcule la part des caractères visibles dont la taille est inférieure à 12 pixels en vue mobile, et cherche les contrôles dont le texte est sous 12 pixels. La valeur est un objet {part, controles} ; valeurSeuil porte le niveau. Mentions légales du pied de page exclues.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Une part du texte est très petite",
+        "valeur": "{valeur.part} % du texte sous 12 pixels, {valeur.controles} contrôles concernés",
+        "pourquoi": "Un texte sous 12 pixels se lit mal sur téléphone, et un bouton au texte minuscule se manque.",
+        "queFaire": "Remontez à 12 pixels au moins les textes relevés, en commençant par les boutons et les liens."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        },
+        {
+          "nom": "Apple, Human Interface Guidelines, typographie",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/typography"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Exposants, mentions de copyright et légendes de graphiques."
+    },
+    {
+      "id": "ERG-TEXTE-LIGNE-LONGUEUR",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "geometrie",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "caracteres",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 81,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Pour chaque bloc de texte courant d'au moins 3 lignes en vue bureau, le script divise le nombre de caractères par le nombre de lignes rendues. La valeur est le plus grand résultat ; une occurrence est un bloc qui dépasse 80 caractères par ligne.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des lignes de texte sont trop longues",
+        "valeur": "Jusqu'à {valeur} caractères par ligne",
+        "pourquoi": "Au delà de 80 caractères par ligne, l'œil peine à retrouver le début de la ligne suivante.",
+        "queFaire": "Limitez la largeur des blocs de texte pour rester sous 80 caractères par ligne."
+      },
+      "sources": [
+        {
+          "nom": "Baymard Institute, longueur de ligne",
+          "url": "https://baymard.com/blog/line-length-readability"
+        },
+        {
+          "nom": "WCAG 2.2, 1.4.8 Présentation visuelle",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html"
+        }
+      ],
+      "rgaa": null,
+      "wcag": [
+        "1.4.8"
+      ],
+      "fauxPositifs": "Tableaux, blocs de code et textes d'une seule phrase."
+    },
+    {
+      "id": "ERG-TEXTE-INTERLIGNE",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "rapport",
+        "sens": "moins-est-pire",
+        "conseil": null,
+        "mineur": 1.29,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Pour chaque bloc de texte courant de plus de 2 lignes, le script divise la hauteur de ligne calculée par la taille de police. La valeur est le plus petit rapport relevé ; une occurrence est un bloc sous 1,3.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des lignes de texte sont trop serrées",
+        "valeur": "Interligne de {valeur} fois la taille du texte",
+        "pourquoi": "Des lignes trop serrées se chevauchent à l'œil et ralentissent la lecture.",
+        "queFaire": "Portez l'interligne du texte courant à 1,4 ou 1,5 fois la taille du texte."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 1.4.8 Présentation visuelle",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html"
+        },
+        {
+          "nom": "Baymard Institute, longueur de ligne",
+          "url": "https://baymard.com/blog/line-length-readability"
+        }
+      ],
+      "rgaa": null,
+      "wcag": [
+        "1.4.8"
+      ],
+      "fauxPositifs": "Titres sur plusieurs lignes, où un interligne serré est courant et lisible."
+    },
+    {
+      "id": "ERG-FRM-LIBELLE-VISIBLE",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 2,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Seul un champ de recherche n'a pas de libellé visible.",
+          "2": "Au moins un autre champ n'a que son texte indicatif (placeholder) comme libellé."
+        }
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est un champ de saisie visible sans libellé visible associé (balise label, texte dans le même groupe), dont seul le texte indicatif décrit le contenu attendu. valeurSeuil vaut 1 si seuls des champs de recherche sont touchés, 2 sinon.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des champs n'ont pas de libellé visible",
+        "valeur": "{occurrences} champs sans libellé visible, sur {pages} pages",
+        "pourquoi": "Le texte indicatif disparaît dès qu'on tape : on oublie ce qu'il fallait saisir et on ne peut plus vérifier.",
+        "queFaire": "Ajoutez un libellé visible au dessus de chaque champ et gardez le texte indicatif pour un exemple."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, placeholders dans les formulaires",
+          "url": "https://www.nngroup.com/articles/form-design-placeholders/"
+        },
+        {
+          "nom": "WCAG 2.2, 3.3.2 Étiquettes ou instructions",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+        }
+      ],
+      "rgaa": null,
+      "wcag": [
+        "3.3.2"
+      ],
+      "fauxPositifs": "Champ de recherche accompagné d'une loupe et d'un bouton explicite, déjà abaissé au niveau 1."
+    },
+    {
+      "id": "ERG-FRM-OBLIGATOIRE",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "formulaires",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un formulaire dont au moins un champ est obligatoire (attribut required ou aria-required) sans marque visible : astérisque expliqué, mention « obligatoire », ou mention « facultatif » sur les autres champs.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Les champs obligatoires ne sont pas signalés",
+        "valeur": "{valeur} formulaires sans marque des champs obligatoires",
+        "pourquoi": "Sans marque visible, on découvre qu'un champ était obligatoire seulement au moment d'envoyer.",
+        "queFaire": "Signalez les champs obligatoires, ou les facultatifs, de la même façon dans tous les formulaires."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 3.3.2 Étiquettes ou instructions",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+        },
+        {
+          "nom": "Nielsen Norman Group, conception des formulaires web",
+          "url": "https://www.nngroup.com/articles/web-form-design/"
+        }
+      ],
+      "rgaa": [
+        "11.10"
+      ],
+      "wcag": [
+        "3.3.2"
+      ],
+      "fauxPositifs": "Formulaire d'un seul champ (recherche, inscription à une lettre), dont le caractère obligatoire va de soi."
+    },
+    {
+      "id": "ERG-FRM-TYPE-AUTOCOMPLETE",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un champ dont le libellé désigne une donnée personnelle de la liste HTML (nom, courriel, téléphone, adresse, code postal) sans attribut autocomplete pertinent, ou avec un type de champ inadapté (texte pour un courriel ou un téléphone).",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des champs ne permettent pas le remplissage automatique",
+        "valeur": "{occurrences} champs sans remplissage automatique, sur {pages} pages",
+        "pourquoi": "Sans la bonne indication, le navigateur ne peut pas préremplir et le téléphone n'affiche pas le bon clavier.",
+        "queFaire": "Ajoutez à chaque champ personnel le bon type et la bonne valeur d'autocomplétion."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 1.3.5 Identifier la finalité de la saisie",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html"
+        },
+        {
+          "nom": "RGAA 4.1.2, critère 11.13",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.13"
+        }
+      ],
+      "rgaa": [
+        "11.13"
+      ],
+      "wcag": [
+        "1.3.5"
+      ],
+      "fauxPositifs": "Champs qui concernent une autre personne que l'utilisateur (contact d'un client), où le préremplissage serait faux."
+    },
+    {
+      "id": "ERG-FRM-MOBILE-16",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "En vue mobile, une occurrence est un champ de saisie (input, select, textarea) dont la taille de police calculée est inférieure à 16 pixels.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Sur iPhone, l'écran zoome à chaque champ",
+        "valeur": "{occurrences} champs sous 16 pixels en vue mobile, sur {pages} pages",
+        "pourquoi": "Sous 16 pixels, Safari sur iPhone agrandit la page à chaque champ touché, et il faut dézoomer pour continuer.",
+        "queFaire": "Portez la taille du texte des champs à 16 pixels en vue mobile."
+      },
+      "sources": [
+        {
+          "nom": "Apple, Human Interface Guidelines, typographie",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/typography"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Champs non modifiables (lecture seule), qui ne reçoivent pas le focus."
+    },
+    {
+      "id": "ERG-FRM-PROXIMITE",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "geometrie",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Pour chaque libellé placé au dessus de son champ, le script compare la distance libellé et champ à la distance entre ce libellé et le champ précédent. Une occurrence est un libellé au moins aussi proche du champ précédent que du sien.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des libellés sont plus près du mauvais champ",
+        "valeur": "{occurrences} libellés mal placés, sur {pages} pages",
+        "pourquoi": "Un libellé plus proche du champ d'avant que du sien fait remplir le mauvais champ.",
+        "queFaire": "Rapprochez chaque libellé de son champ et augmentez l'espace entre deux groupes."
+      },
+      "sources": [
+        {
+          "nom": "Laws of UX, Jon Yablonski",
+          "url": "https://lawsofux.com/"
+        },
+        {
+          "nom": "Nielsen Norman Group, conception des formulaires web",
+          "url": "https://www.nngroup.com/articles/web-form-design/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Libellés placés à gauche de leur champ, non concernés."
+    },
+    {
+      "id": "ERG-FRM-SOUMISSION",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "geometrie",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "formulaires",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un formulaire de plus d'un champ sans bouton d'envoi visible (bouton de type submit, ou bouton placé dans le formulaire). Les formulaires à envoi automatique d'un seul champ (filtres, recherche) sont exclus.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des formulaires n'ont pas de bouton d'envoi",
+        "valeur": "{valeur} formulaires sans bouton d'envoi visible",
+        "pourquoi": "Sans bouton d'envoi visible, on ne sait pas comment valider ce qu'on vient de saisir.",
+        "queFaire": "Ajoutez à chaque formulaire un bouton d'envoi visible, nommé par l'action."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, conception des formulaires web",
+          "url": "https://www.nngroup.com/articles/web-form-design/"
+        },
+        {
+          "nom": "GOV.UK Design System, bouton",
+          "url": "https://design-system.service.gov.uk/components/button/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Formulaires qui enregistrent automatiquement chaque modification et le disent."
+    },
+    {
+      "id": "ERG-NAV-ACTIF",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 2,
+        "bloquant": null,
+        "niveaux": {
+          "1": "L'entrée active est signalée, mais seulement par la couleur (contraste inférieur à 3:1 avec les autres entrées) ou sans aria-current.",
+          "2": "Une navigation de 4 liens ou plus ne distingue pas l'entrée de la page courante."
+        }
+      },
+      "graviteMax": "majeur",
+      "mesure": "Pour chaque page, le script trouve l'entrée de navigation qui pointe vers l'adresse courante et compare ses styles à ceux des autres entrées. La valeur est un objet {pages} ; valeurSeuil vaut 2 si aucune différence visible n'existe, 1 si la différence est faible ou non annoncée.",
+      "juge": null,
+      "lecteur": {
+        "titre": "La navigation ne montre pas où l'on est",
+        "valeur": "Repère absent ou faible sur {valeur.pages} pages sur {pagesTotal}",
+        "pourquoi": "Sans repère sur l'entrée active, on ne sait pas dans quelle partie du produit on se trouve.",
+        "queFaire": "Distinguez l'entrée active par plus qu'une couleur (fond, trait, graisse) et ajoutez aria-current=\"page\"."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 2.4.8 Emplacement",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/location.html"
+        },
+        {
+          "nom": "WCAG 2.2, 1.4.1 Utilisation de la couleur",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+        },
+        {
+          "nom": "Système de design de l'État (DSFR)",
+          "url": "https://www.systeme-de-design.gouv.fr/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": [
+        "2.4.8",
+        "1.4.1"
+      ],
+      "fauxPositifs": "Pages qui ne figurent pas dans la navigation (détail d'un élément), pour lesquelles aucune entrée n'est active."
+    },
+    {
+      "id": "ERG-NAV-ACCUEIL",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "pages",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est une page dont le logo de l'en-tête n'est pas un lien vers l'accueil de l'espace (racine du site, ou tableau de bord une fois connecté).",
+      "juge": null,
+      "lecteur": {
+        "titre": "Le logo ne ramène pas à l'accueil",
+        "valeur": "{valeur} pages sur {pagesTotal} où le logo ne mène pas à l'accueil",
+        "pourquoi": "Cliquer sur le logo pour revenir à l'accueil est un réflexe ; s'il ne marche pas, on se sent coincé.",
+        "queFaire": "Faites du logo un lien vers l'accueil sur toutes les pages."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        },
+        {
+          "nom": "Bastien et Scapin, critères ergonomiques, Inria 1993",
+          "url": "https://inria.hal.science/inria-00070012"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Parcours fermés (paiement) où quitter la page est volontairement découragé."
+    },
+    {
+      "id": "ERG-NAV-AIDE",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": 1,
+        "mineur": 2,
+        "majeur": null,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Aucun accès à l'aide ou au contact, sans connexion.",
+          "2": "Aucun accès à l'aide ou au contact dans l'espace connecté."
+        }
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est une page sans lien ni bouton vers l'aide, le contact ou le support (libellés du groupe aide ou contact du lexique, ou widget de discussion reconnu). valeurSeuil vaut 2 si l'audit se fait avec un compte de test, 1 sinon.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Aucun accès à l'aide ou au contact",
+        "valeur": "{valeur} pages sur {pagesTotal} sans accès à l'aide",
+        "pourquoi": "Bloqué, l'utilisateur doit trouver de l'aide au même endroit sur chaque page, sinon il abandonne.",
+        "queFaire": "Placez un lien vers l'aide ou le contact au même endroit sur toutes les pages."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 3.2.6 Aide cohérente",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html"
+        },
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": [
+        "3.2.6"
+      ],
+      "fauxPositifs": "Widget d'aide chargé après le délai de capture."
+    },
+    {
+      "id": "ERG-CTRL-OVERLAY",
+      "domaine": "ergonomie",
+      "mode": "mesure",
+      "stabilite": "geometrie",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "pourcent",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 30.1,
+        "majeur": 50.1,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "À l'arrivée, bandeaux compris, le script mesure la part du premier écran couverte par des éléments fixes ou flottants (bandeau de cookies, bulle de discussion, bannière). La valeur est la plus grande part relevée, en pourcentage, vue mobile ou bureau.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des bandeaux couvrent une grande part de l'écran à l'arrivée",
+        "valeur": "Jusqu'à {valeur} % du premier écran couvert",
+        "pourquoi": "Quand bandeaux et fenêtres couvrent l'écran dès l'arrivée, il faut les fermer avant de voir le produit.",
+        "queFaire": "Réduisez la taille des bandeaux et regroupez-les pour libérer le premier écran."
+      },
+      "sources": [
+        {
+          "nom": "Google Search Central, interstitiels intrusifs",
+          "url": "https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Bandeaux imposés par la loi dont la taille est dictée par l'outil de consentement, à régler dans cet outil."
+    },
+    {
+      "id": "ERG-ETAT-VIDE",
+      "domaine": "ergonomie",
+      "mode": "juge",
+      "stabilite": "pixels",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": null,
+      "graviteMax": "majeur",
+      "mesure": "Le script repère les zones vides (tableau sans ligne, liste sans élément, texte « aucun », « vide », « no results »), réunit celles qui se touchent (tableau vide et message juste dessous) et fournit un recadrage de chaque bloc entier : étendu à tout texte qu'il couperait, avec une marge réduite pour ne montrer aucun texte voisin en partie. Il vérifie aussi lui-même Q3 (bouton ou lien dans le cadre). Règle conditionnelle : sans état vide visible, elle sort en non observé.",
+      "juge": {
+        "agent": "muri",
+        "entree": "Recadrage du bloc d'état vide entier (tableau vide et message qui le suit réunis), avec une marge, sans texte coupé.",
+        "questions": [
+          {
+            "id": "Q1",
+            "texte": "La zone contient-elle un texte autre que des en-têtes de colonnes ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          },
+          {
+            "id": "Q2",
+            "texte": "Un texte nomme-t-il ce qui manque (par exemple « Aucun projet ») ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          },
+          {
+            "id": "Q3",
+            "texte": "Un bouton ou un lien est-il visible dans le cadre ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          }
+        ],
+        "decisives": [
+          "Q1",
+          "Q2",
+          "Q3"
+        ],
+        "verifieesParScript": [
+          "Q3"
+        ],
+        "verdict": [
+          {
+            "si": {
+              "Q1": "NON"
+            },
+            "gravite": "majeur"
+          },
+          {
+            "si": {
+              "Q2": "NON"
+            },
+            "gravite": "mineur"
+          },
+          {
+            "si": {
+              "Q3": "NON"
+            },
+            "gravite": "mineur"
+          }
+        ]
+      },
+      "lecteur": {
+        "titre": "Des listes vides n'expliquent rien",
+        "valeur": "{occurrences} zones vides sans explication ni suite, sur {pages} pages",
+        "pourquoi": "Une liste vide sans texte ni bouton laisse croire à une panne et ne dit pas comment commencer.",
+        "queFaire": "Dans chaque zone vide, dites ce qui manque et proposez le bouton qui permet de le créer."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, états vides",
+          "url": "https://www.nngroup.com/articles/empty-state-interface-design/"
+        },
+        {
+          "nom": "Carbon Design System, états vides",
+          "url": "https://carbondesignsystem.com/patterns/empty-states-pattern/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Résultats de filtre vides où le filtre actif est rappelé juste au dessus."
+    },
+    {
+      "id": "ERG-SIGN-ICONE-CONVENTION",
+      "domaine": "ergonomie",
+      "mode": "juge",
+      "stabilite": "pixels",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": null,
+      "graviteMax": "mineur",
+      "mesure": "Le script recadre chaque contrôle sans texte visible ni infobulle au survol, à 48 sur 48 pixels agrandi deux fois. Muri reconnaît l'icône dans la liste fermée des icônes conventionnelles ; les cinq dernières entrées (cloche, crayon, corbeille, plus, trois points) sont une extension à confirmer aux essais.",
+      "juge": {
+        "agent": "muri",
+        "entree": "Icône seule recadrée et agrandie, sans le texte qui l'entoure.",
+        "questions": [
+          {
+            "id": "Q1",
+            "texte": "Cette icône est-elle : loupe, croix, trois traits horizontaux, panier, maison, flèche gauche, engrenage, cloche, crayon, corbeille, plus, trois points, ou autre chose ?",
+            "reponses": [
+              "LOUPE",
+              "CROIX",
+              "MENU",
+              "PANIER",
+              "MAISON",
+              "FLECHE_GAUCHE",
+              "ENGRENAGE",
+              "CLOCHE",
+              "CRAYON",
+              "CORBEILLE",
+              "PLUS",
+              "TROIS_POINTS",
+              "AUTRE"
+            ]
+          }
+        ],
+        "decisives": [
+          "Q1"
+        ],
+        "verdict": [
+          {
+            "si": {
+              "Q1": "AUTRE"
+            },
+            "gravite": "mineur"
+          }
+        ]
+      },
+      "lecteur": {
+        "titre": "Des icônes seules ne se comprennent pas",
+        "valeur": "{occurrences} icônes sans libellé hors des conventions, sur {pages} pages",
+        "pourquoi": "Une icône sans libellé ni infobulle, hors des quelques formes connues de tous, oblige à cliquer pour deviner.",
+        "queFaire": "Ajoutez un libellé visible à côté de ces icônes, ou au moins une infobulle."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, utilisabilité des icônes",
+          "url": "https://www.nngroup.com/articles/icon-usability/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Logos de réseaux sociaux et de services connus (reconnus par leur marque)."
+    }
+  ]
+}

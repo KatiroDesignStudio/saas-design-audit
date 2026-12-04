@@ -1,0 +1,761 @@
+{
+  "version": 1,
+  "domaine": "accessibilite",
+  "regles": [
+    {
+      "id": "RGAA-3.2",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Pour chaque texte visible, le script calcule le rapport de contraste entre la couleur du texte et la couleur de fond effective (fonds composés compris). Une occurrence est un texte sous 4,5:1, ou sous 3:1 pour un grand texte (24 pixels, ou 18,66 pixels en gras). Fond non calculable (image, dégradé) : à vérifier, jamais un écart.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des textes sont trop pâles sur leur fond",
+        "valeur": "{occurrences} textes trop peu contrastés, sur {pages} pages",
+        "pourquoi": "Un texte trop pâle sur son fond devient illisible pour beaucoup de personnes, et pour tout le monde en plein soleil.",
+        "queFaire": "Foncez le texte ou éclaircissez le fond jusqu'au rapport attendu indiqué pour chaque exemple."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 3.2",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.2"
+        },
+        {
+          "nom": "WCAG 2.2, 1.4.3 Contraste minimum",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+        }
+      ],
+      "rgaa": [
+        "3.2"
+      ],
+      "wcag": [
+        "1.4.3"
+      ],
+      "fauxPositifs": "Textes désactivés, logos et textes décoratifs, exemptés. Textes sur image ou dégradé, rangés en à vérifier."
+    },
+    {
+      "id": "RGAA-6.2",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est un lien ou un bouton visible dont le nom accessible calculé est vide (icône seule sans texte de remplacement, sans aria-label ni title).",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des boutons ou des liens sont muets pour un lecteur d'écran",
+        "valeur": "{occurrences} boutons ou liens sans nom, sur {pages} pages",
+        "pourquoi": "Un bouton sans nom est annoncé « bouton » sans plus : une personne aveugle ne sait pas à quoi il sert.",
+        "queFaire": "Donnez à chaque bouton ou lien un nom, par un texte visible ou un aria-label qui dit l'action."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 6.2",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#6.2"
+        },
+        {
+          "nom": "RGAA 4.1.2, critère 11.9",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.9"
+        },
+        {
+          "nom": "WCAG 2.2, 4.1.2 Nom, rôle et valeur",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+        }
+      ],
+      "rgaa": [
+        "6.2",
+        "11.9"
+      ],
+      "wcag": [
+        "4.1.2",
+        "2.4.4"
+      ],
+      "fauxPositifs": "Éléments masqués aux aides techniques (aria-hidden) mais encore visibles à l'écran, à vérifier."
+    },
+    {
+      "id": "RGAA-11.1",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est un champ de saisie visible (input hors hidden, select, textarea, rôle textbox, combobox, listbox) dont le nom accessible calculé est vide.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des champs n'ont pas de nom pour un lecteur d'écran",
+        "valeur": "{occurrences} champs sans nom, sur {pages} pages",
+        "pourquoi": "Un champ sans nom est annoncé « zone de saisie » sans plus : on ne sait pas quoi y écrire.",
+        "queFaire": "Reliez chaque champ à son libellé (label for) ou donnez-lui un aria-label."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 11.1",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.1"
+        },
+        {
+          "nom": "WCAG 2.2, 3.3.2 Étiquettes ou instructions",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+        },
+        {
+          "nom": "WCAG 2.2, 4.1.2 Nom, rôle et valeur",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+        }
+      ],
+      "rgaa": [
+        "11.1"
+      ],
+      "wcag": [
+        "1.3.1",
+        "4.1.2",
+        "3.3.2"
+      ],
+      "fauxPositifs": "Champs de bibliothèques tierces (sélecteur de date) dont le nom est posé après interaction."
+    },
+    {
+      "id": "RGAA-11.5",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 2,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Un groupe de cases à cocher n'est pas regroupé avec sa question.",
+          "2": "Un groupe de boutons radio n'est pas regroupé avec sa question."
+        }
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est un ensemble d'au moins deux boutons radio de même nom, ou de cases à cocher liées, qui n'est pas dans un fieldset avec legend ni dans un rôle group ou radiogroup nommé. valeurSeuil vaut 2 si un groupe de radios est touché, 1 sinon.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des groupes de choix n'annoncent pas leur question",
+        "valeur": "{occurrences} groupes de choix sans question annoncée, sur {pages} pages",
+        "pourquoi": "Sans regroupement, un lecteur d'écran annonce « Oui » ou « Non » sans dire à quelle question on répond.",
+        "queFaire": "Regroupez chaque ensemble de choix et donnez au groupe le texte de la question."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 11.5",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.5"
+        },
+        {
+          "nom": "RGAA 4.1.2, critère 11.6",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.6"
+        },
+        {
+          "nom": "WCAG 2.2, 1.3.1 Information et relations",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+        },
+        {
+          "nom": "WCAG 2.2, technique H71",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H71"
+        }
+      ],
+      "rgaa": [
+        "11.5",
+        "11.6"
+      ],
+      "wcag": [
+        "1.3.1"
+      ],
+      "fauxPositifs": "Cases à cocher indépendantes placées côte à côte (accepter les conditions, recevoir la lettre)."
+    },
+    {
+      "id": "RGAA-1.1",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est une image porteuse d'information (img sans attribut alt, rôle img sans nom, svg avec rôle img sans titre) visible et de plus de 16 pixels. Les images avec alt vide sont comptées comme décoratives et ne sont pas relevées ici.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des images n'ont pas de texte de remplacement",
+        "valeur": "{occurrences} images sans texte de remplacement, sur {pages} pages",
+        "pourquoi": "Sans texte de remplacement, une personne aveugle ne sait pas ce que montre l'image, ni si elle compte.",
+        "queFaire": "Ajoutez à chaque image un texte de remplacement, ou un texte vide si elle est décorative."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 1.1",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.1"
+        },
+        {
+          "nom": "WCAG 2.2, 1.1.1 Contenu non textuel",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+        }
+      ],
+      "rgaa": [
+        "1.1"
+      ],
+      "wcag": [
+        "1.1.1"
+      ],
+      "fauxPositifs": "Images décoratives dont l'attribut alt manque au lieu d'être vide : l'écart reste vrai, la correction est un alt vide."
+    },
+    {
+      "id": "RGAA-1.3",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est une image dont le texte de remplacement est un nom de fichier (extension d'image), un mot vide de sens (« image », « photo », « logo » seul, « img »), ou répète exactement le texte voisin dans le même lien.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des textes de remplacement n'apportent rien",
+        "valeur": "{occurrences} textes de remplacement inutiles, sur {pages} pages",
+        "pourquoi": "Un lecteur d'écran qui lit « IMG_2041.jpg » ou « image » fait perdre du temps sans rien apprendre.",
+        "queFaire": "Réécrivez chaque texte de remplacement pour dire ce que l'image apporte, ou videz-le si elle est décorative."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 1.3",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.3"
+        },
+        {
+          "nom": "WCAG 2.2, 1.1.1 Contenu non textuel",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+        }
+      ],
+      "rgaa": [
+        "1.3"
+      ],
+      "wcag": [
+        "1.1.1"
+      ],
+      "fauxPositifs": "Le mot « logo » suivi du nom de la marque, qui est pertinent."
+    },
+    {
+      "id": "RGAA-8.3",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "pages",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est une page dont l'élément html n'a pas d'attribut lang, ou un attribut lang vide ou invalide (hors code de langue reconnu).",
+      "juge": null,
+      "lecteur": {
+        "titre": "La langue des pages n'est pas déclarée",
+        "valeur": "{valeur} pages sur {pagesTotal} sans langue déclarée",
+        "pourquoi": "Sans langue déclarée, un lecteur d'écran lit le texte avec le mauvais accent et devient incompréhensible.",
+        "queFaire": "Déclarez la langue de chaque page sur la balise racine du code, par exemple lang=\"fr\"."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 8.3",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.3"
+        },
+        {
+          "nom": "WCAG 2.2, 3.1.1 Langue de la page",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html"
+        }
+      ],
+      "rgaa": [
+        "8.3"
+      ],
+      "wcag": [
+        "3.1.1"
+      ],
+      "fauxPositifs": "Aucun connu."
+    },
+    {
+      "id": "RGAA-2.1",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un cadre (iframe ou frame) visible sans attribut title, ou avec un title vide.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des cadres intégrés n'ont pas de titre",
+        "valeur": "{occurrences} cadres sans titre, sur {pages} pages",
+        "pourquoi": "Un cadre sans titre est annoncé sans dire ce qu'il contient (vidéo, carte, paiement).",
+        "queFaire": "Ajoutez à chaque cadre un attribut title qui dit ce qu'il contient."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 2.1",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#2.1"
+        },
+        {
+          "nom": "WCAG 2.2, 4.1.2 Nom, rôle et valeur",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+        }
+      ],
+      "rgaa": [
+        "2.1"
+      ],
+      "wcag": [
+        "4.1.2"
+      ],
+      "fauxPositifs": "Cadres techniques invisibles (mesure d'audience), déjà exclus quand ils ne sont pas visibles."
+    },
+    {
+      "id": "RGAA-10.7",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "pixels",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Le script parcourt la page à la touche Tab et compare, pour chaque élément atteint, la capture avec et sans focus. Une occurrence est un élément dont la différence de pixels est nulle.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Au clavier, on ne voit pas où est le focus",
+        "valeur": "{occurrences} éléments sans focus visible, sur {pages} pages",
+        "pourquoi": "Sans indicateur de focus, une personne qui navigue au clavier ne sait pas où elle se trouve dans la page.",
+        "queFaire": "Donnez à chaque élément interactif un contour de focus visible et contrasté."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 10.7",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.7"
+        },
+        {
+          "nom": "WCAG 2.2, 2.4.7 Visibilité du focus",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+        }
+      ],
+      "rgaa": [
+        "10.7"
+      ],
+      "wcag": [
+        "2.4.7"
+      ],
+      "fauxPositifs": "Éléments dont le focus est rendu par un changement en dehors de la zone capturée."
+    },
+    {
+      "id": "RGAA-12.8",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un élément visible portant un attribut tabindex strictement positif.",
+      "juge": null,
+      "lecteur": {
+        "titre": "L'ordre de tabulation est forcé",
+        "valeur": "{occurrences} éléments à l'ordre de tabulation forcé, sur {pages} pages",
+        "pourquoi": "Un ordre de tabulation forcé fait sauter le focus d'un bout à l'autre de la page, ce qui désoriente.",
+        "queFaire": "Retirez les valeurs de tabindex positives et rangez les éléments dans le bon ordre dans le code."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 12.8",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.8"
+        },
+        {
+          "nom": "WCAG 2.2, 2.4.3 Parcours du focus",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
+        }
+      ],
+      "rgaa": [
+        "12.8"
+      ],
+      "wcag": [
+        "2.4.3"
+      ],
+      "fauxPositifs": "Aucun connu."
+    },
+    {
+      "id": "RGAA-12.9",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Le script parcourt la page à la touche Tab puis Maj+Tab. Une occurrence est un cycle de focus sans sortie, hors fenêtres modales qui retiennent volontairement le focus. Constat probable, toujours à vérifier à la main.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Le clavier reste probablement bloqué dans une zone",
+        "valeur": "{occurrences} pièges au clavier probables, à vérifier, sur {pages} pages",
+        "pourquoi": "Si le focus ne peut plus sortir d'une zone, une personne qui navigue au clavier ne peut plus utiliser la page.",
+        "queFaire": "Vérifiez au clavier chaque zone signalée et faites en sorte que Tab et Maj+Tab permettent d'en sortir."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 12.9",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.9"
+        },
+        {
+          "nom": "WCAG 2.2, 2.1.2 Pas de piège au clavier",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html"
+        }
+      ],
+      "rgaa": [
+        "12.9"
+      ],
+      "wcag": [
+        "2.1.2"
+      ],
+      "fauxPositifs": "Lecteurs vidéo et éditeurs riches qui gardent le focus et proposent une touche de sortie (Échap)."
+    },
+    {
+      "id": "RGAA-12.7",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "pages",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est une page dont aucun des trois premiers éléments atteints à la touche Tab n'est un lien interne vers le contenu principal (ancre vers main ou vers un élément existant).",
+      "juge": null,
+      "lecteur": {
+        "titre": "Pas de lien pour aller directement au contenu",
+        "valeur": "{valeur} pages sur {pagesTotal} sans lien d'évitement",
+        "pourquoi": "Sans lien d'évitement, il faut traverser tout le menu à chaque page avant d'atteindre le contenu.",
+        "queFaire": "Ajoutez en tête de page un lien « Aller au contenu », visible au focus."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 12.7",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.7"
+        },
+        {
+          "nom": "WCAG 2.2, 2.4.1 Contourner des blocs",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html"
+        }
+      ],
+      "rgaa": [
+        "12.7"
+      ],
+      "wcag": [
+        "2.4.1"
+      ],
+      "fauxPositifs": "Pages sans navigation répétée (connexion, page isolée)."
+    },
+    {
+      "id": "RGAA-10.11",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "geometrie",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "pages",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "À 320 pixels de large, une occurrence est une page qui présente un défilement horizontal (largeur du document supérieure à la fenêtre) ou un contenu tronqué. Tableaux de données, cartes et éditeurs sont exclus.",
+      "juge": null,
+      "lecteur": {
+        "titre": "À 320 pixels de large, la page déborde",
+        "valeur": "{valeur} pages sur {pagesTotal} qui débordent à 320 pixels",
+        "pourquoi": "Sur un petit écran ou avec un fort zoom, il faut faire défiler chaque ligne de gauche à droite pour lire.",
+        "queFaire": "Faites passer les blocs les uns sous les autres sous 320 pixels de large, sans largeur fixe."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 10.11",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.11"
+        },
+        {
+          "nom": "WCAG 2.2, 1.4.10 Redistribution",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+        }
+      ],
+      "rgaa": [
+        "10.11"
+      ],
+      "wcag": [
+        "1.4.10"
+      ],
+      "fauxPositifs": "Contenus qui demandent deux dimensions (tableaux, cartes, diagrammes), exclus."
+    },
+    {
+      "id": "RGAA-10.4",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "pages",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est une page dont la balise meta viewport contient user-scalable=no ou une valeur maximum-scale inférieure à 2.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Le zoom est bloqué sur mobile",
+        "valeur": "{valeur} pages sur {pagesTotal} qui bloquent le zoom",
+        "pourquoi": "Quand le zoom est bloqué, les personnes qui voient mal ne peuvent pas agrandir le texte sur leur téléphone.",
+        "queFaire": "Retirez user-scalable=no et maximum-scale de la balise viewport."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 10.4",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.4"
+        },
+        {
+          "nom": "WCAG 2.2, 1.4.4 Redimensionnement du texte",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+        }
+      ],
+      "rgaa": [
+        "10.4"
+      ],
+      "wcag": [
+        "1.4.4"
+      ],
+      "fauxPositifs": "Aucun connu."
+    },
+    {
+      "id": "RGAA-10.6",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un lien placé dans un paragraphe, non souligné et sans autre marque que la couleur, dont le contraste avec le texte qui l'entoure est inférieur à 3:1.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des liens ne se distinguent que par la couleur",
+        "valeur": "{occurrences} liens reconnaissables à la couleur seule, sur {pages} pages",
+        "pourquoi": "Un lien qui ne se distingue que par une couleur proche du texte passe inaperçu, surtout pour les personnes qui perçoivent mal les couleurs.",
+        "queFaire": "Soulignez les liens placés dans un texte, ou renforcez nettement leur différence avec le texte."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 10.6",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.6"
+        },
+        {
+          "nom": "WCAG 2.2, 1.4.1 Utilisation de la couleur",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+        }
+      ],
+      "rgaa": [
+        "10.6"
+      ],
+      "wcag": [
+        "1.4.1"
+      ],
+      "fauxPositifs": "Liens soulignés seulement au survol et au focus, avec un contraste de 3:1 ou plus : non relevés."
+    },
+    {
+      "id": "WCAG-2.5.8",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "geometrie",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "En vue mobile, une occurrence est une cible cliquable de moins de 24 sur 24 pixels, sauf exceptions calculées : cercle de 24 pixels autour du centre sans autre cible, lien dans une phrase, taille fixée par le navigateur.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des cibles sont trop petites pour le doigt",
+        "valeur": "{occurrences} cibles trop petites, sur {pages} pages",
+        "pourquoi": "Une cible plus petite que 24 pixels se rate facilement au doigt, surtout en mouvement ou avec un tremblement.",
+        "queFaire": "Agrandissez la zone cliquable des cibles relevées à 24 pixels au moins, ou espacez-les."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 2.5.8 Taille de la cible (minimum)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+        }
+      ],
+      "rgaa": null,
+      "wcag": [
+        "2.5.8"
+      ],
+      "fauxPositifs": "Cibles en double d'une autre plus grande qui fait la même chose (exception d'équivalent), non calculée."
+    },
+    {
+      "id": "ERG-FRM-ERREUR-STRUCTURE",
+      "domaine": "accessibilite",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est un message d'erreur visible qui n'est ni relié à son champ (aria-describedby, aria-errormessage, avec aria-invalid) ni placé dans une zone annoncée (role alert ou status, aria-live). Règle conditionnelle : sans message d'erreur visible, elle sort en non observé.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des erreurs ne sont pas annoncées aux lecteurs d'écran",
+        "valeur": "{occurrences} messages d'erreur non reliés ni annoncés, sur {pages} pages",
+        "pourquoi": "Une erreur qui n'est ni reliée au champ ni annoncée reste invisible pour une personne aveugle, qui ne comprend pas pourquoi l'envoi échoue.",
+        "queFaire": "Reliez chaque message à son champ et marquez le champ en erreur, ou placez le message dans une zone annoncée."
+      },
+      "sources": [
+        {
+          "nom": "RGAA 4.1.2, critère 11.10",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.10"
+        },
+        {
+          "nom": "WCAG 2.2, 3.3.1 Identification des erreurs",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
+        },
+        {
+          "nom": "WCAG 2.2, 4.1.3 Messages d'état",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+        }
+      ],
+      "rgaa": [
+        "11.10"
+      ],
+      "wcag": [
+        "3.3.1",
+        "4.1.3"
+      ],
+      "fauxPositifs": "Messages de services tiers (paiement) dont la structure échappe au produit."
+    }
+  ]
+}

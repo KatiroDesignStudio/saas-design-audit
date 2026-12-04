@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "source": "extrait de test",
+  "entrees": [
+    {
+      "outil": "OneTrust",
+      "selecteurs": [
+        "#onetrust-banner-sdk",
+        "#onetrust-consent-sdk"
+      ],
+      "confirme": true
+    },
+    {
+      "outil": "Didomi",
+      "selecteurs": [
+        "#didomi-host",
+        "#didomi-notice"
+      ],
+      "confirme": true
+    }
+  ]
+}

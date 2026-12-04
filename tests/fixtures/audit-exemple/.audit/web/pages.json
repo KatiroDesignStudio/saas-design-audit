@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "origine": "https://app.exemple.test",
+  "pages": [
+    {
+      "id": "P001",
+      "url": "https://app.exemple.test/",
+      "gabarit": "/",
+      "titre": "Accueil",
+      "retenue": true
+    },
+    {
+      "id": "P002",
+      "url": "https://app.exemple.test/projets",
+      "gabarit": "/projets",
+      "titre": "Projets",
+      "retenue": true
+    },
+    {
+      "id": "P003",
+      "url": "https://app.exemple.test/projets/12",
+      "gabarit": "/projets/:id",
+      "titre": "Fiche projet",
+      "retenue": true
+    },
+    {
+      "id": "P004",
+      "url": "https://app.exemple.test/reglages",
+      "gabarit": "/reglages",
+      "titre": "Réglages",
+      "retenue": true
+    },
+    {
+      "id": "P005",
+      "url": "https://app.exemple.test/projets/new",
+      "gabarit": "/projets/new",
+      "titre": "Nouveau projet",
+      "retenue": false
+    }
+  ]
+}

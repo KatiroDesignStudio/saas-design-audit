@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "domaine": "code",
+  "regles": [
+    {
+      "id": "CODE-COUT-COULEUR-PRINCIPALE", "domaine": "code", "mode": "deduit", "stabilite": "texte",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "fichiers", "sens": "plus-est-pire", "conseil": null, "mineur": 4, "majeur": 11, "bloquant": null },
+      "graviteMax": "majeur", "juge": null,
+      "lecteur": {
+        "titre": "Changer la couleur principale",
+        "valeur": "{valeur.fichiers} fichiers à modifier ({valeur.sites} endroits)",
+        "pourquoi": "Plus la couleur est recopiée, plus un changement de marque coûte cher.",
+        "queFaire": "Faites passer chaque usage par un token de rôle."
+      },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COUT-POLICE", "domaine": "code", "mode": "deduit", "stabilite": "texte",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "fichiers", "sens": "plus-est-pire", "conseil": null, "mineur": 4, "majeur": 11, "bloquant": null },
+      "graviteMax": "majeur", "juge": null,
+      "lecteur": { "titre": "Changer la police", "valeur": "{valeur.fichiers} fichier à modifier ({valeur.sites} endroit)", "pourquoi": null, "queFaire": null },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COUT-ARRONDI-BOUTONS", "domaine": "code", "mode": "deduit", "stabilite": "texte",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "fichiers", "sens": "plus-est-pire", "conseil": null, "mineur": 4, "majeur": 11, "bloquant": null },
+      "graviteMax": "majeur", "juge": null,
+      "lecteur": { "titre": "Changer l'arrondi des boutons", "valeur": "{valeur.fichiers} fichiers à modifier ({valeur.sites} endroits)", "pourquoi": null, "queFaire": null },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COUT-MODE-SOMBRE", "domaine": "code", "mode": "deduit", "stabilite": "texte",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "fichiers", "sens": "plus-est-pire", "conseil": null, "mineur": 4, "majeur": 11, "bloquant": null },
+      "graviteMax": "majeur", "juge": null,
+      "lecteur": { "titre": "Ajouter un mode sombre", "valeur": "{valeur.fichiers} fichiers à modifier ({valeur.sites} endroits)", "pourquoi": null, "queFaire": null },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COUT-FOCUS", "domaine": "code", "mode": "deduit", "stabilite": "texte",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "fichiers", "sens": "plus-est-pire", "conseil": null, "mineur": 4, "majeur": 11, "bloquant": null },
+      "graviteMax": "majeur", "juge": null,
+      "lecteur": { "titre": "Revoir l'état de focus", "valeur": "{valeur.fichiers} fichiers à modifier ({valeur.sites} endroits)", "pourquoi": null, "queFaire": null },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    },
+    {
+      "id": "CODE-COULEURS-EN-DUR", "domaine": "code", "mode": "mesure", "stabilite": "texte",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "occurrences", "sens": "plus-est-pire", "conseil": null, "mineur": 6, "majeur": 31, "bloquant": null },
+      "graviteMax": "majeur", "juge": null,
+      "lecteur": {
+        "titre": "Des couleurs sont écrites en dur dans le code",
+        "valeur": "{valeur} couleurs écrites en dur",
+        "pourquoi": "Une couleur en dur échappe au thème et au mode sombre.",
+        "queFaire": "Remplacez chaque valeur par le token de rôle correspondant."
+      },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    },
+    {
+      "id": "CODE-STYLES-INLINE", "domaine": "code", "mode": "mesure", "stabilite": "texte",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "occurrences", "sens": "plus-est-pire", "conseil": null, "mineur": 11, "majeur": null, "bloquant": null },
+      "graviteMax": "mineur", "juge": null,
+      "lecteur": { "titre": "Des styles sont posés directement sur les éléments", "valeur": "{valeur} styles en ligne", "pourquoi": null, "queFaire": null },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    }
+  ]
+}

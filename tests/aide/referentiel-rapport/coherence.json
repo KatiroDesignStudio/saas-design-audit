@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "domaine": "coherence",
+  "regles": [
+    {
+      "id": "COH-COULEURS-PROCHES", "domaine": "coherence", "mode": "deduit", "stabilite": "styles",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "groupes", "sens": "plus-est-pire", "conseil": null, "mineur": 1, "majeur": 5, "bloquant": null },
+      "graviteMax": "mineur", "juge": null,
+      "lecteur": {
+        "titre": "Des couleurs presque identiques coexistent",
+        "valeur": "{valeur} paires de couleurs presque pareilles",
+        "pourquoi": "Deux valeurs pour une même intention : l'interface paraît bricolée et chaque écran se corrige à la main.",
+        "queFaire": "Gardez une seule valeur par paire et remplacez l'autre partout."
+      },
+      "sources": [{ "nom": "CIEDE2000, Sharma et al. 2005", "url": "https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/" }],
+      "rgaa": null, "wcag": null, "fauxPositifs": "Dégradés et ombres."
+    },
+    {
+      "id": "COH-ECHELLE-TYPO", "domaine": "coherence", "mode": "mesure", "stabilite": "styles",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "tailles", "sens": "plus-est-pire", "conseil": null, "mineur": 10, "majeur": null, "bloquant": null },
+      "graviteMax": "mineur", "juge": null,
+      "lecteur": {
+        "titre": "Trop de tailles de texte différentes",
+        "valeur": "{valeur} tailles de texte distinctes",
+        "pourquoi": "La hiérarchie se brouille quand chaque écran invente sa taille.",
+        "queFaire": "Ramenez les tailles à une échelle courte et nommée."
+      },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    },
+    {
+      "id": "COH-ECHELLE-ESPACEMENT", "domaine": "coherence", "mode": "mesure", "stabilite": "geometrie",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "valeurs", "sens": "plus-est-pire", "conseil": null, "mineur": 1, "majeur": 6, "bloquant": null },
+      "graviteMax": "mineur", "juge": null,
+      "lecteur": {
+        "titre": "Des espacements sortent de toute base",
+        "valeur": "{valeur} valeurs d'espacement hors de la base",
+        "pourquoi": "Un rythme irrégulier fait « flotter » les écrans.",
+        "queFaire": "Arrondissez ces valeurs à la base de 4 px la plus proche."
+      },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    }
+  ]
+}

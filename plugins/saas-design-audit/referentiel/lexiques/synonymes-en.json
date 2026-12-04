@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "source": "docs/recherche/recherche-redaction.md, annexe B",
+  "entrees": [
+    {
+      "id": "EN-01",
+      "membres": [
+        "delete",
+        "remove",
+        "erase",
+        "discard",
+        "trash"
+      ],
+      "note": "[distinct possible] remove from list vs delete",
+      "distinctPossible": true,
+      "theme": "suppression"
+    },
+    {
+      "id": "EN-02",
+      "membres": [
+        "save",
+        "store",
+        "keep",
+        "apply"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-03",
+      "membres": [
+        "cancel",
+        "dismiss",
+        "abort",
+        "discard"
+      ],
+      "note": "« Close » is distinct",
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-04",
+      "membres": [
+        "sign in",
+        "log in",
+        "login",
+        "sign-in",
+        "log-in",
+        "authenticate"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": "connexion"
+    },
+    {
+      "id": "EN-05",
+      "membres": [
+        "sign out",
+        "log out",
+        "logout",
+        "sign off",
+        "exit"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": "connexion"
+    },
+    {
+      "id": "EN-06",
+      "membres": [
+        "sign up",
+        "register",
+        "create account",
+        "join",
+        "get started"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": "connexion"
+    },
+    {
+      "id": "EN-07",
+      "membres": [
+        "email",
+        "e-mail",
+        "mail",
+        "email address"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-08",
+      "membres": [
+        "username",
+        "user name",
+        "login",
+        "user id",
+        "handle",
+        "account name"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-09",
+      "membres": [
+        "password",
+        "passcode",
+        "pin",
+        "passphrase"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "EN-10",
+      "membres": [
+        "cart",
+        "basket",
+        "bag",
+        "trolley",
+        "order"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "EN-11",
+      "membres": [
+        "checkout",
+        "pay",
+        "place order",
+        "buy now",
+        "purchase",
+        "complete order"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": "achat"
+    },
+    {
+      "id": "EN-12",
+      "membres": [
+        "account",
+        "profile",
+        "my account",
+        "settings"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-13",
+      "membres": [
+        "settings",
+        "preferences",
+        "options",
+        "configuration",
+        "config"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-14",
+      "membres": [
+        "search",
+        "find",
+        "look up",
+        "browse"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-15",
+      "membres": [
+        "download",
+        "export",
+        "save as",
+        "get"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-16",
+      "membres": [
+        "upload",
+        "import",
+        "attach",
+        "add file",
+        "browse files"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-17",
+      "membres": [
+        "edit",
+        "modify",
+        "change",
+        "update",
+        "amend"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-18",
+      "membres": [
+        "add",
+        "create",
+        "new",
+        "insert",
+        "append"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-19",
+      "membres": [
+        "view",
+        "show",
+        "display",
+        "see",
+        "open",
+        "details"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-20",
+      "membres": [
+        "hide",
+        "collapse",
+        "conceal",
+        "minimise",
+        "minimize"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-21",
+      "membres": [
+        "submit",
+        "send",
+        "confirm",
+        "apply",
+        "done",
+        "go",
+        "ok"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-22",
+      "membres": [
+        "back",
+        "previous",
+        "return",
+        "go back",
+        "prev"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-23",
+      "membres": [
+        "next",
+        "continue",
+        "proceed",
+        "forward"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-24",
+      "membres": [
+        "help",
+        "support",
+        "assistance",
+        "faq",
+        "customer service"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-25",
+      "membres": [
+        "contact us",
+        "get in touch",
+        "contact",
+        "reach out",
+        "talk to us"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-26",
+      "membres": [
+        "home",
+        "homepage",
+        "dashboard",
+        "overview",
+        "main page"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-27",
+      "membres": [
+        "about",
+        "about us",
+        "our story",
+        "company",
+        "who we are"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-28",
+      "membres": [
+        "terms",
+        "terms of service",
+        "terms of use",
+        "terms and conditions",
+        "t&cs"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-29",
+      "membres": [
+        "privacy",
+        "privacy policy",
+        "privacy notice",
+        "data protection"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-30",
+      "membres": [
+        "refresh",
+        "reload",
+        "update",
+        "sync",
+        "retry"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-31",
+      "membres": [
+        "reset",
+        "restore",
+        "revert",
+        "default",
+        "clear"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-32",
+      "membres": [
+        "filter",
+        "refine",
+        "narrow"
+      ],
+      "note": "« Sort » is distinct",
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-33",
+      "membres": [
+        "share",
+        "forward",
+        "invite"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-34",
+      "membres": [
+        "notifications",
+        "alerts",
+        "updates",
+        "reminders"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-35",
+      "membres": [
+        "subscription",
+        "plan",
+        "membership",
+        "package",
+        "tier"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-36",
+      "membres": [
+        "pricing",
+        "prices",
+        "plans",
+        "rates",
+        "fees",
+        "cost"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-37",
+      "membres": [
+        "invoice",
+        "receipt",
+        "bill",
+        "statement"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "EN-38",
+      "membres": [
+        "user",
+        "member",
+        "customer",
+        "account holder",
+        "person"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "EN-39",
+      "membres": [
+        "error",
+        "failure",
+        "problem",
+        "issue",
+        "fault",
+        "oops"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "EN-40",
+      "membres": [
+        "optional",
+        "not required",
+        "if any"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    }
+  ]
+}

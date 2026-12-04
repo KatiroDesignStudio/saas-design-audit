@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "aJuger": {
+    "code/a-juger/LIENS.json": "07700633",
+    "web/a-juger/COH-VARIANTES-INCOHERENTES.json": "ac9f69dc",
+    "web/a-juger/ERG-HIER-REGARD.json": "ce37933d",
+    "web/a-juger/ERG-SIGN-ICONE-CONVENTION.json": "55cc78dd"
+  },
+  "verdicts": [
+    {
+      "candidat": "COH-VARIANTES-INCOHERENTES:P001:desktop:1",
+      "regle": "COH-VARIANTES-INCOHERENTES",
+      "verdict": "ecart",
+      "gravite": "mineur",
+      "desaccords": [],
+      "accord": {
+        "Q1": "OUI"
+      }
+    },
+    {
+      "candidat": "COH-VARIANTES-INCOHERENTES:P003:desktop:2",
+      "regle": "COH-VARIANTES-INCOHERENTES",
+      "verdict": "non-repondu",
+      "gravite": null,
+      "desaccords": []
+    },
+    {
+      "candidat": "ERG-HIER-REGARD:P001:desktop:1",
+      "regle": "ERG-HIER-REGARD",
+      "verdict": "ecart",
+      "gravite": "mineur",
+      "desaccords": [],
+      "accord": {
+        "Q1": "NON",
+        "Q2": "NON"
+      }
+    },
+    {
+      "candidat": "ERG-HIER-REGARD:P002:desktop:1",
+      "regle": "ERG-HIER-REGARD",
+      "verdict": "sans-ecart",
+      "gravite": null,
+      "desaccords": [],
+      "accord": {
+        "Q1": "OUI",
+        "Q2": "OUI"
+      }
+    },
+    {
+      "candidat": "ERG-HIER-REGARD:P003:desktop:1",
+      "regle": "ERG-HIER-REGARD",
+      "verdict": "a-verifier",
+      "gravite": null,
+      "desaccords": [
+        "Q1"
+      ]
+    },
+    {
+      "candidat": "ERG-SIGN-ICONE-CONVENTION:P004:desktop:1",
+      "regle": "ERG-SIGN-ICONE-CONVENTION",
+      "verdict": "a-verifier",
+      "gravite": null,
+      "desaccords": [
+        "Q1"
+      ]
+    },
+    {
+      "candidat": "LIENS:1",
+      "regle": "LIENS",
+      "verdict": "sans-ecart",
+      "gravite": null,
+      "desaccords": [],
+      "accord": {
+        "Q1": "NON"
+      }
+    },
+    {
+      "candidat": "LIENS:2",
+      "regle": "LIENS",
+      "verdict": "sans-ecart",
+      "gravite": null,
+      "desaccords": [],
+      "accord": {
+        "Q1": "OUI"
+      }
+    },
+    {
+      "candidat": "LIENS:3",
+      "regle": "LIENS",
+      "verdict": "sans-ecart",
+      "gravite": null,
+      "desaccords": [],
+      "accord": {
+        "Q1": "NON"
+      }
+    },
+    {
+      "candidat": "LIENS:4",
+      "regle": "LIENS",
+      "verdict": "a-verifier",
+      "gravite": null,
+      "desaccords": [
+        "Q1"
+      ]
+    }
+  ],
+  "regles": [
+    {
+      "id": "COH-VARIANTES-INCOHERENTES",
+      "statut": "ecart",
+      "gravite": "mineur",
+      "ecarts": 1,
+      "aVerifier": 0,
+      "candidats": 2
+    },
+    {
+      "id": "ERG-HIER-REGARD",
+      "statut": "ecart",
+      "gravite": "mineur",
+      "ecarts": 1,
+      "aVerifier": 1,
+      "candidats": 3
+    },
+    {
+      "id": "ERG-SIGN-ICONE-CONVENTION",
+      "statut": "a-verifier",
+      "gravite": null,
+      "ecarts": 0,
+      "aVerifier": 1,
+      "candidats": 1
+    },
+    {
+      "id": "LIENS",
+      "statut": "a-verifier",
+      "gravite": null,
+      "ecarts": 0,
+      "aVerifier": 1,
+      "candidats": 4
+    }
+  ],
+  "sceau": "dfb2fe01"
+}

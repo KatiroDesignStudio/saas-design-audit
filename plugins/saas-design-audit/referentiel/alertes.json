@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "domaine": "alertes",
+  "regles": [
+    {
+      "id": "ALERTE-SERVICE-ROLE",
+      "domaine": "alertes",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": null,
+        "bloquant": 1
+      },
+      "graviteMax": "bloquant",
+      "mesure": "Une occurrence est un jeton JWT dont la partie centrale, décodée, porte \"role\":\"service_role\", ou une clé commençant par sb_secret_, ou une variable *SERVICE_ROLE* lue dans src/ ou préfixée VITE_, NEXT_PUBLIC_ ou PUBLIC_. Jamais la valeur du secret dans les preuves : fichier, ligne, type et longueur seulement. Non relevés : clé anon, sb_publishable_, fichiers .md, tests et .env.example.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Une clé d'administration de la base semble exposée",
+        "valeur": "{occurrences} indices relevés",
+        "pourquoi": "Cette clé contourne toutes les protections de la base de données : quiconque la lit peut lire, modifier ou effacer toutes les données.",
+        "queFaire": "Faites vérifier ce point par une personne compétente avant toute mise en ligne et, si la clé est réelle, faites-la remplacer."
+      },
+      "sources": [
+        {
+          "nom": "Supabase, clés d'accès à l'interface de programmation",
+          "url": "https://supabase.com/docs/guides/api/api-keys"
+        },
+        {
+          "nom": "GitHub, motifs de l'analyse des secrets",
+          "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/supported-secret-scanning-patterns"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Clé d'exemple ou de démonstration, valeur factice dans un fichier de documentation.",
+      "description": "une clé Supabase de type service_role semble présente dans le code envoyé au navigateur"
+    },
+    {
+      "id": "ALERTE-CLE-API",
+      "domaine": "alertes",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": null,
+        "bloquant": 1
+      },
+      "graviteMax": "bloquant",
+      "mesure": "Une occurrence est une chaîne qui commence par un préfixe de clé secrète à longueur connue (sk- suivi de 20 caractères ou plus, sk-ant-, sk_live_, rk_live_, AKIA suivi de 16 caractères, ghp_ suivi de 36 caractères, xox[baprs]-, en-tête de clé privée PEM), dans un fichier versionné ou sous src/. Jamais par entropie, jamais la valeur dans les preuves. Non relevées : pk_live_, AIza, clés publiques.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Une clé secrète d'un service semble écrite dans le code",
+        "valeur": "{occurrences} indices relevés",
+        "pourquoi": "Une clé secrète écrite dans le code peut être réutilisée par n'importe qui qui la lit, aux frais du propriétaire du compte.",
+        "queFaire": "Faites vérifier ce point par une personne compétente avant toute mise en ligne et, si la clé est réelle, faites-la révoquer puis remplacer."
+      },
+      "sources": [
+        {
+          "nom": "GitHub, motifs de l'analyse des secrets",
+          "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/supported-secret-scanning-patterns"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Valeurs factices (sk-xxxx, sk-test-placeholder) et exemples de documentation.",
+      "description": "une clé secrète d'un service externe semble écrite dans un fichier du projet"
+    },
+    {
+      "id": "ALERTE-ENV-COMMITE",
+      "domaine": "alertes",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": 2,
+        "niveaux": {
+          "1": "Un fichier .env est suivi par git.",
+          "2": "Ce fichier .env contient aussi un indice de l'une des deux alertes précédentes."
+        }
+      },
+      "graviteMax": "bloquant",
+      "mesure": "Une occurrence est un fichier .env* (hors .example, .sample, .template) rendu par git ls-files. Sans git : fichier .env* présent et .gitignore sans règle .env, signalé non vérifiable. valeurSeuil vaut 2 si le fichier contient un indice d'ALERTE-SERVICE-ROLE ou d'ALERTE-CLE-API.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Un fichier de configuration secrète semble partagé avec le code",
+        "valeur": "{occurrences} fichiers relevés",
+        "pourquoi": "Ce fichier contient souvent des mots de passe et des clés, et tout ce qui est enregistré dans l'historique reste lisible même après suppression.",
+        "queFaire": "Faites vérifier ce point par une personne compétente avant toute mise en ligne : retirer le fichier du suivi et remplacer les secrets qu'il contenait."
+      },
+      "sources": [
+        {
+          "nom": "Git, gitignore",
+          "url": "https://git-scm.com/docs/gitignore"
+        },
+        {
+          "nom": "GitHub, motifs de l'analyse des secrets",
+          "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/supported-secret-scanning-patterns"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Fichier .env ne contenant que des valeurs publiques ou factices.",
+      "description": "un fichier de variables d'environnement (.env) semble enregistré dans l'historique du projet"
+    },
+    {
+      "id": "ALERTE-RLS-ABSENTE",
+      "domaine": "alertes",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "tables",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Dans supabase/migrations/*.sql, lus dans l'ordre, une occurrence est une instruction create table sans enable row level security sur la même table, ou un create policy … using (true) hors for select. Le script ne voit pas la configuration réelle de la base.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Une table de la base semble accessible sans restriction",
+        "valeur": "{occurrences} tables relevées",
+        "pourquoi": "Sans sécurité au niveau des lignes, la clé publique de l'application peut suffire à lire ou modifier toutes les lignes de la table.",
+        "queFaire": "Faites vérifier ce point par une personne compétente avant toute mise en ligne, dans la configuration réelle de la base."
+      },
+      "sources": [
+        {
+          "nom": "Supabase, sécurité au niveau des lignes",
+          "url": "https://supabase.com/docs/guides/database/postgres/row-level-security"
+        },
+        {
+          "nom": "NVD, CVE-2025-48757",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48757"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Sécurité activée plus tard dans une migration non lue, ou directement dans la console de la base.",
+      "description": "une table de la base Supabase semble créée sans sécurité au niveau des lignes"
+    }
+  ]
+}

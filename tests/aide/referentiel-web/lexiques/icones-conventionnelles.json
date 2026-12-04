@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "source": "extrait de test",
+  "entrees": [
+    {
+      "reponse": "LOUPE",
+      "forme": "loupe",
+      "sens": "rechercher",
+      "extensionSaas": false
+    },
+    {
+      "reponse": "CROIX",
+      "forme": "croix",
+      "sens": "fermer",
+      "extensionSaas": false
+    },
+    {
+      "reponse": "MENU",
+      "forme": "trois traits horizontaux",
+      "sens": "ouvrir le menu",
+      "extensionSaas": false
+    },
+    {
+      "reponse": "PANIER",
+      "forme": "panier",
+      "sens": "panier d'achat",
+      "extensionSaas": false
+    },
+    {
+      "reponse": "MAISON",
+      "forme": "maison",
+      "sens": "accueil",
+      "extensionSaas": false
+    },
+    {
+      "reponse": "FLECHE_GAUCHE",
+      "forme": "flèche gauche",
+      "sens": "retour",
+      "extensionSaas": false
+    },
+    {
+      "reponse": "ENGRENAGE",
+      "forme": "engrenage",
+      "sens": "paramètres",
+      "extensionSaas": false
+    },
+    {
+      "reponse": "CLOCHE",
+      "forme": "cloche",
+      "sens": "notifications",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "CRAYON",
+      "forme": "crayon",
+      "sens": "modifier",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "CORBEILLE",
+      "forme": "corbeille",
+      "sens": "supprimer",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "PLUS",
+      "forme": "plus",
+      "sens": "ajouter",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "TROIS_POINTS",
+      "forme": "trois points",
+      "sens": "plus d'actions",
+      "extensionSaas": true
+    }
+  ]
+}

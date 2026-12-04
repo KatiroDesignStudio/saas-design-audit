@@ -1,0 +1,443 @@
+{
+  "version": 1,
+  "mode": "web",
+  "referentiel": "a1b2c3d4",
+  "regles": [
+    {
+      "id": "COH-COULEURS-PROCHES",
+      "statut": "ecart",
+      "gravite": "mineur",
+      "valeur": 2,
+      "seuilApplique": {
+        "mineur": 1,
+        "majeur": 5
+      },
+      "portee": {
+        "pages": 4,
+        "pagesTotal": 4,
+        "occurrences": 2
+      },
+      "preuves": [
+        {
+          "page": "P001",
+          "vue": "desktop",
+          "e": "e12",
+          "selecteur": "header a.bouton",
+          "valeur": "2563EB / 2463EA, ΔE 0,41",
+          "capture": "captures/P001-desktop-c1.png"
+        },
+        {
+          "page": "P003",
+          "vue": "desktop",
+          "e": "e40",
+          "selecteur": "aside .bord",
+          "valeur": "E5E7EB / E4E7EB, ΔE 0,30",
+          "capture": "captures/P003-desktop-c2.png"
+        }
+      ],
+      "preuvesTotal": 2,
+      "sceau": "24a64eba"
+    },
+    {
+      "id": "COH-ECHELLE-TYPO",
+      "statut": "sans-ecart",
+      "gravite": null,
+      "valeur": 7,
+      "seuilApplique": {
+        "mineur": 10
+      },
+      "portee": {
+        "pages": 4,
+        "pagesTotal": 4,
+        "occurrences": 0
+      },
+      "preuves": [],
+      "preuvesTotal": 0,
+      "sceau": "8928af42"
+    },
+    {
+      "id": "COH-ECHELLE-ESPACEMENT",
+      "statut": "ecart",
+      "gravite": "mineur",
+      "valeur": 3,
+      "seuilApplique": {
+        "mineur": 1,
+        "majeur": 6
+      },
+      "portee": {
+        "pages": 3,
+        "pagesTotal": 4,
+        "occurrences": 10
+      },
+      "preuves": [
+        {
+          "page": "P002",
+          "vue": "mobile",
+          "e": "e7",
+          "selecteur": ".carte > .pied",
+          "valeur": "marge de 13 px, base 4 px",
+          "capture": "captures/P002-mobile-e7.png"
+        }
+      ],
+      "preuvesTotal": 10,
+      "sceau": "bc29f6fe"
+    },
+    {
+      "id": "TXT-REGISTRE-TU-VOUS",
+      "statut": "ecart",
+      "gravite": "majeur",
+      "valeur": 7,
+      "seuilApplique": {
+        "majeur": 1
+      },
+      "portee": {
+        "pages": 3,
+        "pagesTotal": 4,
+        "occurrences": 7
+      },
+      "preuves": [
+        {
+          "page": "P001",
+          "vue": "desktop",
+          "e": "t1",
+          "selecteur": "main button:nth-of-type(1)",
+          "valeur": "« Crée ton premier projet »",
+          "capture": "captures/P001-desktop-t1.png"
+        },
+        {
+          "page": "P002",
+          "vue": "desktop",
+          "e": "t2",
+          "selecteur": "main button:nth-of-type(2)",
+          "valeur": "« Ajoute un membre »",
+          "capture": "captures/P002-desktop-t2.png"
+        },
+        {
+          "page": "P003",
+          "vue": "desktop",
+          "e": "t3",
+          "selecteur": "main button:nth-of-type(3)",
+          "valeur": "« Tu peux modifier ce champ »",
+          "capture": "captures/P003-desktop-t3.png"
+        },
+        {
+          "page": "P001",
+          "vue": "desktop",
+          "e": "t4",
+          "selecteur": "main button:nth-of-type(4)",
+          "valeur": "« <script>alert(\"injection\")</script> Ton espace »",
+          "capture": "../audit.json"
+        },
+        {
+          "page": "P002",
+          "vue": "desktop",
+          "e": "t5",
+          "selecteur": "main button:nth-of-type(5)",
+          "valeur": "« <img src=x onerror=alert(1)> Ta facture »",
+          "capture": null
+        },
+        {
+          "page": "P003",
+          "vue": "desktop",
+          "e": "t6",
+          "selecteur": "main button:nth-of-type(6)",
+          "valeur": "« Choisis une couleur »",
+          "capture": null
+        },
+        {
+          "page": "P001",
+          "vue": "desktop",
+          "e": "t7",
+          "selecteur": "main button:nth-of-type(7)",
+          "valeur": "« Ton profil »",
+          "capture": null
+        }
+      ],
+      "preuvesTotal": 7,
+      "sceau": "93b6f759"
+    },
+    {
+      "id": "TXT-ERREUR-CAUSE-SOLUTION",
+      "statut": "non-observe",
+      "gravite": null,
+      "valeur": null,
+      "portee": {
+        "pages": 0,
+        "pagesTotal": 4,
+        "occurrences": 0
+      },
+      "preuves": [],
+      "preuvesTotal": 0,
+      "sceau": "e8f522e1"
+    },
+    {
+      "id": "ERG-HIER-REGARD",
+      "statut": "a-juger",
+      "gravite": null,
+      "valeur": null,
+      "portee": {
+        "pages": 3,
+        "pagesTotal": 4,
+        "occurrences": 3
+      },
+      "preuves": [],
+      "preuvesTotal": 0,
+      "sceau": "12e0aaef"
+    },
+    {
+      "id": "ERG-SIGN-ICONE-CONVENTION",
+      "statut": "a-juger",
+      "gravite": null,
+      "valeur": null,
+      "portee": {
+        "pages": 1,
+        "pagesTotal": 4,
+        "occurrences": 1
+      },
+      "preuves": [],
+      "preuvesTotal": 0,
+      "sceau": "bd344c5f"
+    },
+    {
+      "id": "ERG-TEXTE-CORPS",
+      "statut": "ecart",
+      "gravite": "mineur",
+      "valeur": 13,
+      "seuilApplique": {
+        "mineur": 13
+      },
+      "portee": {
+        "pages": 2,
+        "pagesTotal": 4,
+        "occurrences": 22
+      },
+      "preuves": [
+        {
+          "page": "P003",
+          "vue": "desktop",
+          "e": "e90",
+          "selecteur": "main .meta",
+          "valeur": "corps de 13 px",
+          "capture": null
+        }
+      ],
+      "preuvesTotal": 22,
+      "sceau": "d22988e1"
+    },
+    {
+      "id": "ERG-ETAT-VIDE",
+      "statut": "non-observe",
+      "gravite": null,
+      "valeur": null,
+      "portee": {
+        "pages": 0,
+        "pagesTotal": 4,
+        "occurrences": 0
+      },
+      "preuves": [],
+      "preuvesTotal": 0,
+      "sceau": "71b24c31"
+    },
+    {
+      "id": "COH-VARIANTES-INCOHERENTES",
+      "statut": "a-juger",
+      "gravite": null,
+      "valeur": null,
+      "portee": {
+        "pages": 2,
+        "pagesTotal": 4,
+        "occurrences": 2
+      },
+      "preuves": [],
+      "preuvesTotal": 0,
+      "sceau": "2535eba8"
+    },
+    {
+      "id": "RGAA-3.2",
+      "statut": "ecart",
+      "gravite": "majeur",
+      "valeur": 8,
+      "seuilApplique": {
+        "majeur": 1
+      },
+      "portee": {
+        "pages": 4,
+        "pagesTotal": 4,
+        "occurrences": 8
+      },
+      "preuves": [
+        {
+          "page": "P001",
+          "vue": "desktop",
+          "e": "e81",
+          "selecteur": "main p.maj:nth-of-type(1)",
+          "valeur": "9AA0A6 sur FFFFFF : 2,61 pour 4,5",
+          "capture": "captures/P001-desktop-e81.png",
+          "ancres": {
+            "balise": "p",
+            "classes": "maj text-gray-400",
+            "data": {},
+            "texte": "Mis à jour…"
+          }
+        },
+        {
+          "page": "P002",
+          "vue": "desktop",
+          "e": "e82",
+          "selecteur": "main p.maj:nth-of-type(2)",
+          "valeur": "A3A8AE sur FFFFFF : 2,38 pour 4,5",
+          "capture": "captures/P002-desktop-e82.png",
+          "ancres": {
+            "balise": "p",
+            "classes": "maj text-gray-400",
+            "data": {},
+            "texte": "Mis à jour…"
+          }
+        },
+        {
+          "page": "P003",
+          "vue": "desktop",
+          "e": "e83",
+          "selecteur": "main p.maj:nth-of-type(3)",
+          "valeur": "9AA0A6 sur FFFFFF : 2,61 pour 4,5",
+          "capture": "captures/P003-desktop-e83.png",
+          "ancres": {
+            "balise": "p",
+            "classes": "maj text-gray-400",
+            "data": {},
+            "texte": "Mis à jour…"
+          }
+        },
+        {
+          "page": "P004",
+          "vue": "desktop",
+          "e": "e84",
+          "selecteur": "main p.maj:nth-of-type(4)",
+          "valeur": "A3A8AE sur FFFFFF : 2,38 pour 4,5",
+          "capture": "captures/P004-desktop-e84.png",
+          "ancres": {
+            "balise": "p",
+            "classes": "maj text-gray-400",
+            "data": {},
+            "texte": "Mis à jour…"
+          }
+        },
+        {
+          "page": "P001",
+          "vue": "desktop",
+          "e": "e85",
+          "selecteur": "main p.maj:nth-of-type(5)",
+          "valeur": "9AA0A6 sur FFFFFF : 2,61 pour 4,5",
+          "capture": "captures/P001-desktop-e85.png",
+          "ancres": {
+            "balise": "p",
+            "classes": "maj text-gray-400",
+            "data": {},
+            "texte": "Mis à jour…"
+          }
+        },
+        {
+          "page": "P002",
+          "vue": "desktop",
+          "e": "e86",
+          "selecteur": "main p.maj:nth-of-type(6)",
+          "valeur": "A3A8AE sur FFFFFF : 2,38 pour 4,5",
+          "capture": "captures/P002-desktop-e86.png",
+          "ancres": {
+            "balise": "p",
+            "classes": "maj text-gray-400",
+            "data": {},
+            "texte": "Mis à jour…"
+          }
+        },
+        {
+          "page": "P003",
+          "vue": "desktop",
+          "e": "e87",
+          "selecteur": "main p.maj:nth-of-type(7)",
+          "valeur": "9AA0A6 sur FFFFFF : 2,61 pour 4,5",
+          "capture": "captures/P003-desktop-e87.png",
+          "ancres": {
+            "balise": "p",
+            "classes": "maj text-gray-400",
+            "data": {},
+            "texte": "Mis à jour…"
+          }
+        },
+        {
+          "page": "P004",
+          "vue": "desktop",
+          "e": "e88",
+          "selecteur": "main p.maj:nth-of-type(8)",
+          "valeur": "A3A8AE sur FFFFFF : 2,38 pour 4,5",
+          "capture": "captures/P004-desktop-e88.png",
+          "ancres": {
+            "balise": "p",
+            "classes": "maj text-gray-400",
+            "data": {},
+            "texte": "Mis à jour…"
+          }
+        }
+      ],
+      "preuvesTotal": 8,
+      "sceau": "60c4359f"
+    },
+    {
+      "id": "RGAA-8.3",
+      "statut": "sans-ecart",
+      "gravite": null,
+      "valeur": 0,
+      "seuilApplique": {
+        "majeur": 1
+      },
+      "portee": {
+        "pages": 0,
+        "pagesTotal": 4,
+        "occurrences": 0
+      },
+      "preuves": [],
+      "preuvesTotal": 0,
+      "sceau": "9e81bba0"
+    },
+    {
+      "id": "RGAA-10.7",
+      "statut": "non-mesurable",
+      "gravite": null,
+      "valeur": null,
+      "portee": {
+        "pages": 0,
+        "pagesTotal": 4,
+        "occurrences": 0
+      },
+      "preuves": [],
+      "preuvesTotal": 0,
+      "sceau": "01e60e07"
+    },
+    {
+      "id": "ERG-REGLE-FUTURE",
+      "statut": "ecart",
+      "gravite": "conseil",
+      "valeur": 1,
+      "seuilApplique": {
+        "conseil": 1
+      },
+      "portee": {
+        "pages": 1,
+        "pagesTotal": 4,
+        "occurrences": 1
+      },
+      "preuves": [
+        {
+          "page": "P004",
+          "vue": "desktop",
+          "e": "e3",
+          "selecteur": "footer",
+          "valeur": "exemple"
+        }
+      ],
+      "preuvesTotal": 1,
+      "sceau": "61f76066"
+    }
+  ],
+  "sceau": "f415160a"
+}

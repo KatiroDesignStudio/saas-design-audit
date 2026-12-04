@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "domaine": "redaction",
+  "regles": [
+    {
+      "id": "TXT-REGISTRE-TU-VOUS", "domaine": "redaction", "mode": "mesure", "stabilite": "styles",
+      "actif": true, "calibre": true, "conditions": null,
+      "seuils": { "unite": "occurrences", "sens": "plus-est-pire", "conseil": null, "mineur": null, "majeur": 1, "bloquant": null },
+      "graviteMax": "majeur", "juge": null,
+      "lecteur": {
+        "titre": "Le produit tutoie ici et vouvoie là",
+        "valeur": "{occurrences} textes au tutoiement sur {pages} pages",
+        "pourquoi": "La voix de la marque se contredit d'un écran à l'autre.",
+        "queFaire": "Choisissez un registre et reprenez les textes qui s'en écartent."
+      },
+      "sources": [{ "nom": "Guide de rédaction, recherche saas-design-audit", "url": "https://www.katiro.studio/" }],
+      "rgaa": null, "wcag": null, "fauxPositifs": null
+    },
+    {
+      "id": "TXT-ERREUR-CAUSE-SOLUTION", "domaine": "redaction", "mode": "juge", "stabilite": "pixels",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": null, "graviteMax": "majeur",
+      "juge": {
+        "agent": "muri", "entree": "texte du message et recadrage",
+        "questions": [
+          { "id": "Q1", "texte": "Le message dit-il ce qui ne va pas ?", "reponses": ["OUI", "NON"] },
+          { "id": "Q2", "texte": "Dit-il comment corriger ?", "reponses": ["OUI", "NON"] }
+        ],
+        "decisives": ["Q1", "Q2"],
+        "verdict": [{ "si": { "Q1": "NON", "Q2": "NON" }, "gravite": "majeur" }, { "si": { "Q1": "NON" }, "gravite": "mineur" }, { "si": { "Q2": "NON" }, "gravite": "mineur" }]
+      },
+      "lecteur": {
+        "titre": "Un message d'erreur ne dit ni quoi ni comment corriger",
+        "valeur": "{valeur} messages",
+        "pourquoi": "L'utilisateur reste bloqué sans piste.",
+        "queFaire": "Dites ce qui ne va pas et comment le corriger, en une phrase."
+      },
+      "sources": [], "rgaa": "11.11", "wcag": "3.3.3", "fauxPositifs": null
+    }
+  ]
+}

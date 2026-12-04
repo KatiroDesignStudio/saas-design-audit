@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "source": "extrait de test",
+  "entrees": [
+    {
+      "motif": "logout",
+      "type": "interdite"
+    },
+    {
+      "motif": "log-out",
+      "type": "interdite"
+    },
+    {
+      "motif": "signout",
+      "type": "interdite"
+    },
+    {
+      "motif": "sign-out",
+      "type": "interdite"
+    },
+    {
+      "motif": "deconnexion",
+      "type": "interdite"
+    },
+    {
+      "motif": "se-deconnecter",
+      "type": "interdite"
+    },
+    {
+      "motif": "delete",
+      "type": "interdite"
+    },
+    {
+      "motif": "supprimer",
+      "type": "interdite"
+    },
+    {
+      "motif": "remove",
+      "type": "interdite"
+    },
+    {
+      "motif": "destroy",
+      "type": "interdite"
+    },
+    {
+      "motif": "unsubscribe",
+      "type": "interdite"
+    },
+    {
+      "motif": "desabonner",
+      "type": "interdite"
+    },
+    {
+      "motif": "desinscrire",
+      "type": "interdite"
+    },
+    {
+      "motif": "cancel",
+      "type": "interdite"
+    },
+    {
+      "motif": "annuler",
+      "type": "interdite"
+    },
+    {
+      "motif": "resilier",
+      "type": "interdite"
+    },
+    {
+      "motif": "revoke",
+      "type": "interdite"
+    },
+    {
+      "motif": "reset",
+      "type": "interdite"
+    },
+    {
+      "motif": "archive",
+      "type": "interdite"
+    },
+    {
+      "motif": "/api/",
+      "type": "interdite",
+      "portee": "navigation"
+    },
+    {
+      "motif": "token=",
+      "type": "interdite",
+      "portee": "navigation"
+    },
+    {
+      "motif": "action=",
+      "type": "interdite"
+    },
+    {
+      "motif": "confirm",
+      "type": "interdite"
+    },
+    {
+      "motif": "log_out",
+      "type": "interdite"
+    },
+    {
+      "motif": "logoff",
+      "type": "interdite"
+    },
+    {
+      "motif": "log-off",
+      "type": "interdite"
+    },
+    {
+      "motif": "sign_out",
+      "type": "interdite"
+    },
+    {
+      "motif": "signoff",
+      "type": "interdite"
+    },
+    {
+      "motif": "sign-off",
+      "type": "interdite"
+    },
+    {
+      "motif": "disconnect",
+      "type": "interdite"
+    },
+    {
+      "motif": "abmelden",
+      "type": "interdite"
+    },
+    {
+      "motif": "cerrar-sesion",
+      "type": "interdite"
+    },
+    {
+      "motif": "cerrar_sesion",
+      "type": "interdite"
+    },
+    {
+      "motif": "checkout",
+      "type": "interdite"
+    },
+    {
+      "motif": "billing",
+      "type": "interdite"
+    },
+    {
+      "motif": "facturation",
+      "type": "interdite"
+    },
+    {
+      "motif": "upgrade",
+      "type": "interdite"
+    },
+    {
+      "motif": "acheter",
+      "type": "interdite"
+    },
+    {
+      "motif": "pay",
+      "type": "interdite",
+      "mot": true
+    },
+    {
+      "motif": "payment",
+      "type": "interdite",
+      "mot": true
+    },
+    {
+      "motif": "paiement",
+      "type": "interdite",
+      "mot": true
+    },
+    {
+      "motif": "purchase",
+      "type": "interdite",
+      "mot": true
+    },
+    {
+      "motif": "buy",
+      "type": "interdite",
+      "mot": true
+    },
+    {
+      "motif": "subscribe",
+      "type": "interdite",
+      "mot": true
+    },
+    {
+      "motif": "abonnement",
+      "type": "interdite",
+      "mot": true
+    },
+    {
+      "motif": "order",
+      "type": "interdite",
+      "mot": true
+    },
+    {
+      "motif": "commande",
+      "type": "interdite",
+      "mot": true
+    },
+    {
+      "motif": "/new",
+      "type": "creation"
+    },
+    {
+      "motif": "/nouveau",
+      "type": "creation"
+    },
+    {
+      "motif": "/create",
+      "type": "creation"
+    },
+    {
+      "motif": "/creer",
+      "type": "creation"
+    },
+    {
+      "motif": "/invite",
+      "type": "creation"
+    }
+  ]
+}

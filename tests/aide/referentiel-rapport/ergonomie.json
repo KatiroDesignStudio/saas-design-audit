@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "domaine": "ergonomie",
+  "regles": [
+    {
+      "id": "ERG-HIER-REGARD", "domaine": "ergonomie", "mode": "juge", "stabilite": "pixels",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": null, "graviteMax": "majeur",
+      "juge": {
+        "agent": "muri", "entree": "premier écran flou, cadres numérotés",
+        "questions": [
+          { "id": "Q1", "texte": "Sur l'image floue, le titre principal se détache-t-il du fond ?", "reponses": ["OUI", "NON"] },
+          { "id": "Q2", "texte": "L'action principale se détache-t-elle du fond ?", "reponses": ["OUI", "NON", "ABSENTE"] }
+        ],
+        "decisives": ["Q1", "Q2"],
+        "verdict": [{ "si": { "Q1": "NON", "Q2": ["NON", "ABSENTE"] }, "gravite": "majeur" }]
+      },
+      "lecteur": {
+        "titre": "Au premier regard, ni le titre ni l'action principale ne ressortent",
+        "valeur": "{valeur} écrans sans point d'entrée visible",
+        "pourquoi": "Sans repère au premier coup d'œil, l'utilisateur cherche par où commencer.",
+        "queFaire": "Renforcez le contraste et la taille du titre ou de l'action principale."
+      },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    },
+    {
+      "id": "ERG-SIGN-ICONE-CONVENTION", "domaine": "ergonomie", "mode": "juge", "stabilite": "pixels",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": null, "graviteMax": "mineur",
+      "juge": {
+        "agent": "muri", "entree": "icône seule agrandie deux fois",
+        "questions": [
+          { "id": "Q1", "texte": "Cette icône est-elle :", "reponses": ["loupe", "croix", "trois traits", "engrenage", "crayon", "corbeille", "plus", "AUTRE"] }
+        ],
+        "decisives": ["Q1"],
+        "verdict": [{ "si": { "Q1": "AUTRE" }, "gravite": "mineur" }]
+      },
+      "lecteur": {
+        "titre": "Une icône seule s'écarte des conventions, sans libellé",
+        "valeur": "{valeur} icônes",
+        "pourquoi": "Une icône inconnue sans libellé oblige à deviner.",
+        "queFaire": "Ajoutez un libellé visible ou une infobulle."
+      },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    },
+    {
+      "id": "ERG-TEXTE-CORPS", "domaine": "ergonomie", "mode": "mesure", "stabilite": "styles",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "px", "sens": "moins-est-pire", "conseil": null, "mineur": 13, "majeur": null, "bloquant": null },
+      "graviteMax": "mineur", "juge": null,
+      "lecteur": {
+        "titre": "Le texte courant est trop petit",
+        "valeur": "Texte courant à {valeur} px",
+        "pourquoi": "Un corps trop petit fatigue la lecture, surtout sur une journée de travail.",
+        "queFaire": "Passez le texte courant à 14 px au moins."
+      },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    },
+    {
+      "id": "ERG-ETAT-VIDE", "domaine": "ergonomie", "mode": "juge", "stabilite": "pixels",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": null, "graviteMax": "majeur", "juge": null,
+      "lecteur": {
+        "titre": "Une liste vide ne dit ni pourquoi ni quoi faire",
+        "valeur": "{valeur} zones",
+        "pourquoi": "Un écran vide muet ressemble à une panne.",
+        "queFaire": "Dites ce qui manque et proposez la première action."
+      },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    }
+  ]
+}

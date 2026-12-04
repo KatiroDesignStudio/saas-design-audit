@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clavier · Atelier</title><link rel="stylesheet" href="/style.css">
+<style>
+  a, button, input, span { outline: none; }
+  .anneau:focus-visible { box-shadow: 0 0 0 3px #2563EB; }
+</style></head>
+<body>
+<!--entete-->
+<main id="contenu">
+  <h1>Clavier</h1>
+  <p><a href="/aide" class="sans-anneau">Lien sans indicateur de focus</a></p>
+  <p><button class="btn anneau">Bouton avec anneau</button></p>
+  <p><span tabindex="3">Ordre forcé</span></p>
+  <p><input id="a" aria-label="Premier champ du piège"> <input id="b" aria-label="Second champ du piège"></p>
+</main>
+<!--pied-->
+<script>
+  document.getElementById('b').addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); document.getElementById('a').focus(); }
+  });
+</script>
+</body>
+</html>

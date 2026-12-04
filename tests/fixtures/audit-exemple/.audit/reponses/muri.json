@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "agent": "muri",
+  "reponses": [
+    {
+      "candidat": "ERG-HIER-REGARD:P001:desktop:1",
+      "regle": "ERG-HIER-REGARD",
+      "reponses": {
+        "Q1": "NON",
+        "Q2": "NON"
+      }
+    },
+    {
+      "candidat": "ERG-HIER-REGARD:P002:desktop:1",
+      "regle": "ERG-HIER-REGARD",
+      "reponses": {
+        "Q1": "OUI",
+        "Q2": "OUI"
+      }
+    },
+    {
+      "candidat": "ERG-HIER-REGARD:P003:desktop:1",
+      "regle": "ERG-HIER-REGARD",
+      "reponses": {
+        "Q1": "NON",
+        "Q2": "ABSENTE"
+      }
+    },
+    {
+      "candidat": "ERG-SIGN-ICONE-CONVENTION:P004:desktop:1",
+      "regle": "ERG-SIGN-ICONE-CONVENTION",
+      "reponses": {
+        "Q1": "AUTRE"
+      }
+    }
+  ]
+}

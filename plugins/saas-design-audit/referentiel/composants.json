@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "domaine": "composants",
+  "regles": [
+    {
+      "id": "COH-VARIANTES-INCOHERENTES",
+      "domaine": "composants",
+      "mode": "deduit",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "groupes",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 5,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script regroupe les boutons, champs, cases et interrupteurs par signature de styles et repère les classes « presque pareilles » : une ou deux propriétés de géométrie ou de typographie diffèrent d'une classe plus fréquente du groupe (la référence ou une variante), que nomme l'étiquette de la classe sur la planche. Mura confirme chaque paire sur planche. La valeur est le nombre de paires confirmées.",
+      "juge": {
+        "agent": "mura",
+        "entree": "Planche du groupe : chaque classe à l'échelle 1:1 sous son étiquette (« T1 · référence », « T3 · presque pareille à T2 »), avec les propriétés qui diffèrent de la classe que nomme l'étiquette ; extraits de la classe presque pareille et de la classe comparée. Le contexte reprend les deux étiquettes (classe, compareeA).",
+        "questions": [
+          {
+            "id": "Q1",
+            "texte": "Ces deux spécimens jouent-ils le même rôle ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          },
+          {
+            "id": "Q2",
+            "texte": "L'un des deux est-il placé dans un contexte particulier qui justifie la différence (fond sombre, composant d'un service tiers, étape de paiement) ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          }
+        ],
+        "decisives": [
+          "Q1",
+          "Q2"
+        ],
+        "verdict": [
+          {
+            "si": {
+              "Q1": "OUI",
+              "Q2": "NON"
+            },
+            "gravite": "mineur"
+          }
+        ]
+      },
+      "lecteur": {
+        "titre": "Des composants presque pareils se côtoient",
+        "valeur": "{valeur} paires de composants presque pareils",
+        "pourquoi": "Deux versions d'un même composant, à un ou deux détails près, obligent à maintenir deux choses et brouillent l'interface.",
+        "queFaire": "Fusionnez chaque paire dans la version de référence et supprimez la variante."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        },
+        {
+          "nom": "Bastien et Scapin, critères ergonomiques, Inria 1993",
+          "url": "https://inria.hal.science/inria-00070012"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Tailles volontaires (petit, moyen, grand) d'un même composant, classées à part par le script. Composants de services tiers."
+    },
+    {
+      "id": "ERG-COH-STYLE-BOUTON",
+      "domaine": "composants",
+      "mode": "deduit",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "styles",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 2,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script repère sur chaque page le bouton d'action principale (le plus accentué) et calcule sa signature (fond, couleur du texte, arrondi, bordure, graisse). La valeur est le nombre de signatures différentes entre pages ; les tailles ne comptent pas.",
+      "juge": null,
+      "lecteur": {
+        "titre": "L'action principale change d'apparence selon les écrans",
+        "valeur": "{valeur} styles différents pour l'action principale",
+        "pourquoi": "Quand l'action principale change d'aspect, l'utilisateur ne sait plus quel bouton compte.",
+        "queFaire": "Donnez un style unique au bouton d'action principale et utilisez-le sur tous les écrans."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        },
+        {
+          "nom": "GOV.UK Design System, bouton",
+          "url": "https://design-system.service.gov.uk/components/button/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Pages de marketing intégrées au produit, avec leur propre charte. Bouton principal sur fond sombre, en couleurs inversées."
+    },
+    {
+      "id": "ERG-COH-FRM",
+      "domaine": "composants",
+      "mode": "deduit",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "conventions",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Pour chaque formulaire, le script relève trois conventions : position du libellé (au dessus, à gauche, dans le champ), ponctuation finale du libellé (« : » ou rien), marquage des champs obligatoires (astérisque, mention, rien). La valeur est le nombre de conventions qui varient entre formulaires.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Chaque formulaire suit ses propres conventions",
+        "valeur": "{valeur} conventions sur 3 varient d'un formulaire à l'autre",
+        "pourquoi": "Libellés placés ou ponctués différemment d'un formulaire à l'autre obligent à relire chaque écran.",
+        "queFaire": "Fixez une position de libellé, une ponctuation et un marquage des champs obligatoires, puis appliquez-les à tous les formulaires."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, conception des formulaires web",
+          "url": "https://www.nngroup.com/articles/web-form-design/"
+        },
+        {
+          "nom": "Bastien et Scapin, critères ergonomiques, Inria 1993",
+          "url": "https://inria.hal.science/inria-00070012"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Champ de recherche seul et formulaires de services tiers (paiement, prise de rendez-vous)."
+    },
+    {
+      "id": "ERG-COH-ENTETE",
+      "domaine": "composants",
+      "mode": "deduit",
+      "stabilite": "geometrie",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 2,
+        "bloquant": null,
+        "niveaux": {
+          "1": "L'en-tête change de position ou de hauteur de plus de 2 pixels, ou le pied de page diffère, entre pages du même espace.",
+          "2": "Les entrées de la navigation persistante (en-tête, barre latérale) ou leur ordre changent entre pages du même espace."
+        }
+      },
+      "graviteMax": "majeur",
+      "mesure": "Le script compare l'en-tête, la barre latérale et le pied de page de toutes les pages d'un même espace (connecté ou non) : position, hauteur, liste et ordre des liens. La valeur est un objet {pagesDifferentes} ; valeurSeuil porte le niveau.",
+      "juge": null,
+      "lecteur": {
+        "titre": "La navigation change d'une page à l'autre",
+        "valeur": "Navigation différente sur {valeur.pagesDifferentes} pages sur {pagesTotal}",
+        "pourquoi": "Quand la navigation persistante bouge ou change de contenu, on perd ses repères et on se trompe de lien.",
+        "queFaire": "Utilisez le même en-tête, la même barre latérale et le même pied de page sur toutes les pages d'un même espace."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 3.2.3 Navigation cohérente",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html"
+        },
+        {
+          "nom": "RGAA 4.1.2, critère 12.2",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.2"
+        },
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        }
+      ],
+      "rgaa": [
+        "12.2"
+      ],
+      "wcag": [
+        "3.2.3"
+      ],
+      "fauxPositifs": "Pages d'un parcours fermé (tunnel de paiement, assistant de démarrage) qui masquent volontairement la navigation. Entrée active mise en valeur, qui n'est pas un changement."
+    }
+  ]
+}

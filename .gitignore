@@ -1,0 +1,8 @@
+.DS_Store
+.claude/settings.local.json
+node_modules/
+essais/
+
+# Dossiers d'un audit lancé à la racine du dépôt : jamais publiés
+/.audit/
+/rapport-audit-*.html

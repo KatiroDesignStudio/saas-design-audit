@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "source": "extrait de test",
+  "entrees": [
+    {
+      "terme": "api",
+      "type": "technique"
+    },
+    {
+      "terme": "token",
+      "type": "technique"
+    },
+    {
+      "terme": "timeout",
+      "type": "technique"
+    },
+    {
+      "terme": "payload",
+      "type": "technique"
+    },
+    {
+      "terme": "null",
+      "type": "technique"
+    },
+    {
+      "terme": "undefined",
+      "type": "technique"
+    },
+    {
+      "terme": "query",
+      "type": "technique"
+    },
+    {
+      "terme": "backend",
+      "type": "technique"
+    },
+    {
+      "terme": "json",
+      "type": "technique"
+    },
+    {
+      "terme": "webhook",
+      "type": "technique"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "regle": "COH-VARIANTES-INCOHERENTES",
+  "agent": "mura",
+  "grille": {
+    "agent": "mura",
+    "entree": "planche de deux spécimens, numérotés",
+    "questions": [
+      {
+        "id": "Q1",
+        "texte": "Les deux spécimens jouent-ils le même rôle ?",
+        "reponses": [
+          "OUI",
+          "NON"
+        ]
+      },
+      {
+        "id": "Q2",
+        "texte": "La différence se voit-elle à l'œil nu ?",
+        "reponses": [
+          "OUI",
+          "NON"
+        ]
+      }
+    ],
+    "decisives": [
+      "Q1"
+    ],
+    "verdict": [
+      {
+        "si": {
+          "Q1": "OUI"
+        },
+        "gravite": "mineur"
+      }
+    ]
+  },
+  "candidats": [
+    {
+      "id": "COH-VARIANTES-INCOHERENTES:P001:desktop:1",
+      "page": "P001",
+      "vue": "desktop",
+      "images": [
+        "captures/a-juger/COH-VARIANTES-1.png"
+      ],
+      "contexte": {
+        "a": "T1",
+        "b": "T3"
+      }
+    },
+    {
+      "id": "COH-VARIANTES-INCOHERENTES:P003:desktop:2",
+      "page": "P003",
+      "vue": "desktop",
+      "images": [
+        "captures/a-juger/COH-VARIANTES-2.png"
+      ],
+      "contexte": {
+        "a": "T1",
+        "b": "T4"
+      }
+    }
+  ],
+  "sceau": "ac9f69dc"
+}

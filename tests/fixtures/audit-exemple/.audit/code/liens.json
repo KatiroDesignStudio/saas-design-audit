@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "liens": [
+    {
+      "constat": "COH-COULEURS-PROCHES",
+      "exemple": 1,
+      "niveau": "probable",
+      "ancre": "declaration",
+      "sites": [
+        {
+          "fichier": "src/index.css",
+          "ligne": 14
+        }
+      ]
+    },
+    {
+      "constat": "RGAA-3.2",
+      "exemple": 1,
+      "niveau": "certain",
+      "ancre": "data-lov-id",
+      "sites": [
+        {
+          "fichier": "src/components/Mention.tsx",
+          "ligne": 12
+        }
+      ]
+    },
+    {
+      "constat": "RGAA-3.2",
+      "exemple": 2,
+      "niveau": "candidat",
+      "ancre": "valeur",
+      "sites": [
+        {
+          "fichier": "src/components/Carte.tsx",
+          "ligne": 21
+        },
+        {
+          "fichier": "src/pages/Projets.tsx",
+          "ligne": 88
+        }
+      ]
+    },
+    {
+      "constat": "RGAA-3.2",
+      "exemple": 3,
+      "niveau": "candidat",
+      "ancre": "valeur",
+      "sites": [
+        {
+          "fichier": "src/pages/Index.tsx",
+          "ligne": 42
+        }
+      ]
+    },
+    {
+      "constat": "RGAA-3.2",
+      "exemple": 4,
+      "niveau": "candidat",
+      "ancre": "valeur",
+      "sites": [
+        {
+          "fichier": "src/pages/Index.tsx",
+          "ligne": 51
+        }
+      ]
+    }
+  ],
+  "sceau": "ea268893"
+}

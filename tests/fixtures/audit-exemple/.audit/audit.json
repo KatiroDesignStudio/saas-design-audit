@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "plugin": "0.1.0",
+  "date": "2026-12-03",
+  "site": {
+    "url": "https://app.exemple.test/",
+    "nom": "Exemple"
+  },
+  "connexion": "compte-test",
+  "compteTest": "neuf",
+  "typeProduit": "b2b",
+  "publicDeveloppeur": "non",
+  "langue": "fr-FR",
+  "pages": {
+    "mode": "choisir",
+    "liste": [],
+    "exclusions": []
+  },
+  "nomsPropres": [
+    "Exemple"
+  ],
+  "rapide": false,
+  "depot": {
+    "chemin": "../depot",
+    "front": "."
+  }
+}

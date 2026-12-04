@@ -1,0 +1,27 @@
+{
+  "description": "Chiffres comptés à la main avant le code. Gravités selon tests/aide/referentiel-code/.",
+  "pile": { "cadriciel": "vue", "tailwind": null, "shadcn": false, "couverture": "complet" },
+  "fichiers": { "comptes": 5, "atteints": 5, "tests": 0 },
+  "tokens": { "couleur": 2, "rayon": 1, "police": 0, "espacement": 1 },
+  "occurrences": {
+    "couleur": { "role": 4, "echelle": 0, "enDur": 2, "graphiques": 0 },
+    "typo": { "role": 0, "echelle": 0, "enDur": 0 },
+    "espacement": { "role": 1, "echelle": 0, "enDur": 2 },
+    "rayon": { "role": 1, "echelle": 0, "enDur": 1 },
+    "ombre": { "role": 0, "echelle": 0, "enDur": 0 }
+  },
+  "lignes": {
+    "couleurEnDur": [["src/App.vue", 26], ["src/components/AlerteBanniere.vue", 12]],
+    "espacementEnDur": [["src/App.vue", 5], ["src/components/AlerteBanniere.vue", 13]]
+  },
+  "regles": {
+    "CODE-TAUX-RELIE": { "valeurSeuil": 66.67, "statut": "ecart", "gravite": "mineur" },
+    "CODE-COULEURS-EN-DUR": { "valeurSeuil": 2, "statut": "sans-ecart", "distinctes": ["92400E", "FFFFFF"] },
+    "CODE-TOKEN-ORPHELIN": { "valeurSeuil": 2, "statut": "ecart", "gravite": "majeur", "preuves": [["src/App.vue", 29]], "noms": ["--couleur-focus"] },
+    "CODE-THEME-SOMBRE": { "statut": "non-applicable" },
+    "CODE-STYLES-INLINE": { "statiques": 1, "dynamiques": 1, "statut": "sans-ecart", "preuves": [["src/App.vue", 5]] },
+    "CODE-VALEURS-RECONNUES": { "valeurSeuil": 0, "statut": "sans-ecart" },
+    "CODE-COUT-COULEUR-PRINCIPALE": { "statut": "indetermine", "topologie": "inconnu" }
+  },
+  "lienTraduction": { "texte": "Votre essai se termine bientôt", "niveau": "probable", "ancre": "texte", "site": ["src/App.vue", 3] }
+}

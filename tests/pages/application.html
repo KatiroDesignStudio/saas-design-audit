@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><title>Application · Atelier</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<!--entete-->
+<main id="contenu"><p id="etat">Chargement…</p></main>
+<!--pied-->
+<script>
+  setTimeout(() => {
+    document.getElementById('contenu').innerHTML = '<h1>Tableau de bord</h1><div style="width:600px" class="carte">Bloc de largeur fixe qui déborde à 320 px.</div><p>Contenu chargé après coup.</p>';
+  }, 800);
+</script>
+</body>
+</html>

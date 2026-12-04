@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "domaine": "composants",
+  "regles": [
+    {
+      "id": "COH-VARIANTES-INCOHERENTES", "domaine": "composants", "mode": "deduit", "stabilite": "styles",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "variantes", "sens": "plus-est-pire", "conseil": null, "mineur": 1, "majeur": null, "bloquant": null },
+      "graviteMax": "mineur",
+      "juge": {
+        "agent": "mura", "entree": "planche de deux spécimens, numérotés",
+        "questions": [
+          { "id": "Q1", "texte": "Les deux spécimens jouent-ils le même rôle ?", "reponses": ["OUI", "NON"] },
+          { "id": "Q2", "texte": "La différence se voit-elle à l'œil nu ?", "reponses": ["OUI", "NON"] }
+        ],
+        "decisives": ["Q1"],
+        "verdict": [{ "si": { "Q1": "OUI" }, "gravite": "mineur" }]
+      },
+      "lecteur": {
+        "titre": "Des composants presque pareils font le même travail",
+        "valeur": "{valeur} variantes à fusionner",
+        "pourquoi": "Chaque variante en plus se maintient à part et dérive.",
+        "queFaire": "Fusionnez les variantes presque pareilles dans le composant de référence."
+      },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    }
+  ]
+}

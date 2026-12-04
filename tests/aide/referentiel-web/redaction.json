@@ -1,0 +1,913 @@
+{
+  "version": 1,
+  "domaine": "redaction",
+  "regles": [
+    {
+      "id": "TXT-REGISTRE-TU-VOUS",
+      "domaine": "redaction",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "textes",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 2,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Le script classe chaque texte visible en tutoiement (tu, te, toi, ton, ta, tes, impératif singulier du lexique des verbes) ou vouvoiement (vous, votre, vos, impératif pluriel). La valeur est un objet {tu, vous} ; valeurSeuil est le plus petit des deux comptes. Citations, avis clients et contenus saisis par les utilisateurs sont exclus. Règle non applicable si la langue déclarée de la page n'est pas le français.",
+      "juge": null,
+      "lecteur": {
+        "titre": "L'interface tutoie et vouvoie à la fois",
+        "valeur": "{valeur.tu} textes au tutoiement et {valeur.vous} au vouvoiement",
+        "pourquoi": "Passer du « tu » au « vous » d'un écran à l'autre fait entendre deux voix et donne une impression de produit inachevé.",
+        "queFaire": "Choisissez un registre et réécrivez dans ce registre tous les textes qui n'y sont pas."
+      },
+      "sources": [
+        {
+          "nom": "info.gouv.fr, comment s'adresser aux citoyens",
+          "url": "https://www.info.gouv.fr/marque-de-letat/comment-s-adresser-aux-citoyens"
+        },
+        {
+          "nom": "OQLF, principes de rédaction pour le Web",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25035/banque-de-depannage-linguistique/la-redaction-et-la-communication/redaction-pour-le-web/principes-de-redaction-pour-le-web"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Témoignages et citations, messages écrits par d'autres utilisateurs, textes de services tiers intégrés."
+    },
+    {
+      "id": "TXT-BOUTON-MODE",
+      "domaine": "redaction",
+      "mode": "deduit",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Les deux formes (infinitif et impératif) apparaissent chacune sur plus de 2 boutons, et la forme minoritaire représente au moins 10 % des boutons."
+        }
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script lit le premier mot de chaque bouton et le classe en infinitif ou impératif grâce au lexique des verbes, puis par la terminaison avec la liste d'exceptions. La valeur est un objet {infinitif, imperatif} ; valeurSeuil porte le niveau. Les libellés qui ne commencent pas par un verbe sont ignorés. Règle non applicable si la langue déclarée de la page n'est pas le français.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Les boutons mélangent infinitif et impératif",
+        "valeur": "{valeur.infinitif} boutons à l'infinitif et {valeur.imperatif} à l'impératif",
+        "pourquoi": "« Enregistrer » à côté de « Créez » donne l'impression d'un produit écrit par plusieurs mains.",
+        "queFaire": "Choisissez une forme pour tous les boutons, l'infinitif le plus souvent, et réécrivez les autres."
+      },
+      "sources": [
+        {
+          "nom": "OQLF, impératif ou infinitif",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/24208/la-grammaire/le-verbe/modes/imperatif/distinction-entre-limperatif-et-linfinitif"
+        },
+        {
+          "nom": "OQLF, principes de rédaction pour le Web",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25035/banque-de-depannage-linguistique/la-redaction-et-la-communication/redaction-pour-le-web/principes-de-redaction-pour-le-web"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Mots ambigus qui sont aussi des noms (« Offre », « Livre ») non présents dans le lexique. Boutons de services tiers."
+    },
+    {
+      "id": "TXT-BOUTON-PERSONNE",
+      "domaine": "redaction",
+      "mode": "deduit",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Les deux familles (« mon, ma, mes » et « votre, vos ») apparaissent chacune sur plus de 2 libellés."
+        }
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script compte les libellés de boutons, liens et entrées de navigation qui contiennent un possessif de première personne (mon, ma, mes) ou de deuxième personne du pluriel (votre, vos). La valeur est un objet {premiere, deuxieme} ; valeurSeuil porte le niveau. Règle non applicable si la langue déclarée de la page n'est pas le français.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Les libellés mélangent « mon » et « votre »",
+        "valeur": "{valeur.premiere} libellés en « mon » et {valeur.deuxieme} en « votre »",
+        "pourquoi": "« Mon compte » à côté de « Vos factures » fait changer de point de vue au milieu d'un même menu.",
+        "queFaire": "Choisissez un point de vue pour les libellés de navigation et appliquez-le partout."
+      },
+      "sources": [
+        {
+          "nom": "OQLF, principes de rédaction pour le Web",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25035/banque-de-depannage-linguistique/la-redaction-et-la-communication/redaction-pour-le-web/principes-de-redaction-pour-le-web"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Cases à cocher à la première personne (« J'accepte les conditions »), usage établi. Textes de services tiers."
+    },
+    {
+      "id": "TXT-BOUTON-GENERIQUE",
+      "domaine": "redaction",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un bouton dont le libellé normalisé (minuscules, sans accents ni ponctuation) figure dans la liste des boutons génériques du lexique. « Envoyer » est toléré dans un formulaire à zone de texte libre. La valeur est le nombre d'occurrences.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des boutons ne disent pas ce qu'ils font",
+        "valeur": "{occurrences} boutons au libellé générique, sur {pages} pages",
+        "pourquoi": "Un bouton « OK » ou « Valider » ne dit pas ce qui va se passer quand on clique.",
+        "queFaire": "Remplacez chaque libellé générique par le verbe de l'action et son objet, par exemple « Enregistrer le projet »."
+      },
+      "sources": [
+        {
+          "nom": "GOV.UK Design System, bouton",
+          "url": "https://design-system.service.gov.uk/components/button/"
+        },
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Bouton « OK » d'une simple information sans conséquence. Boutons « Oui » et « Non » qui répondent à une question écrite juste au dessus."
+    },
+    {
+      "id": "TXT-CASSE-MIXTE",
+      "domaine": "redaction",
+      "mode": "deduit",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Les deux styles (majuscule au premier mot seulement, majuscule à chaque mot) apparaissent chacun sur au moins 3 libellés."
+        }
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script classe les libellés de deux mots ou plus (boutons, liens, titres, onglets) selon la casse : majuscule au premier mot seulement, ou à chaque mot significatif. Les noms propres déclarés et les sigles sont ignorés. La valeur est un objet {phrase, chaqueMot} ; valeurSeuil porte le niveau.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Les majuscules changent d'un libellé à l'autre",
+        "valeur": "{valeur.phrase} libellés avec une majuscule au début, {valeur.chaqueMot} avec une majuscule à chaque mot",
+        "pourquoi": "Des majuscules placées tantôt d'une façon, tantôt d'une autre donnent une finition inégale.",
+        "queFaire": "Choisissez une règle de majuscules pour les libellés et appliquez-la partout."
+      },
+      "sources": [
+        {
+          "nom": "OQLF, principes de rédaction pour le Web",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25035/banque-de-depannage-linguistique/la-redaction-et-la-communication/redaction-pour-le-web/principes-de-redaction-pour-le-web"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Noms de produits, de marques ou de fonctionnalités écrits avec des majuscules par choix, à déclarer dans les noms propres."
+    },
+    {
+      "id": "TXT-CASSE-FR-PHRASE",
+      "domaine": "redaction",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": 1,
+        "mineur": 2,
+        "majeur": null,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Libellés français avec une majuscule à chaque mot, sans liste de noms propres déclarée.",
+          "2": "Libellés français avec une majuscule à chaque mot, alors que les noms propres du produit ont été déclarés."
+        }
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un libellé français de deux mots ou plus dont chaque mot significatif commence par une majuscule, hors noms propres déclarés et sigles. Le niveau vaut 2 si la liste des noms propres de l'audit n'est pas vide, 1 sinon. La valeur est le nombre d'occurrences. Règle non applicable si la langue déclarée de la page n'est pas le français.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des libellés mettent une majuscule à chaque mot",
+        "valeur": "{occurrences} libellés avec une majuscule à chaque mot, sur {pages} pages",
+        "pourquoi": "« Mes Commandes » est un calque de l'anglais : en français, seul le premier mot prend une majuscule.",
+        "queFaire": "Gardez la majuscule sur le premier mot et les noms propres seulement."
+      },
+      "sources": [
+        {
+          "nom": "OQLF, principes de rédaction pour le Web",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25035/banque-de-depannage-linguistique/la-redaction-et-la-communication/redaction-pour-le-web/principes-de-redaction-pour-le-web"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Noms de produits ou de fonctionnalités non déclarés dans les noms propres. Titres d'œuvres."
+    },
+    {
+      "id": "TXT-TYPO-ESPACE-PONCT",
+      "domaine": "redaction",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": 1,
+        "mineur": null,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "conseil",
+      "mesure": "Une occurrence est un texte français où « : ; ! ? » ou un guillemet français n'est pas précédé (ou suivi pour l'ouvrant) d'une espace. Pour le français canadien, seul « : » est vérifié. Exclus : heures (10:30), rapports (3:1), adresses web et code. Règle non applicable si la langue déclarée de la page n'est pas le français.",
+      "juge": null,
+      "lecteur": {
+        "titre": "La ponctuation française manque d'espaces",
+        "valeur": "{occurrences} textes sans espace avant la ponctuation, sur {pages} pages",
+        "pourquoi": "Une ponctuation sans espace est le signe d'une traduction rapide ou d'un oubli, et se remarque en français.",
+        "queFaire": "Ajoutez une espace insécable avant « : ; ! ? » et à l'intérieur des guillemets français."
+      },
+      "sources": [
+        {
+          "nom": "OQLF, principes de rédaction pour le Web",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25035/banque-de-depannage-linguistique/la-redaction-et-la-communication/redaction-pour-le-web/principes-de-redaction-pour-le-web"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Textes techniques (code, adresses, formats d'heure) que le script n'a pas reconnus."
+    },
+    {
+      "id": "TXT-TYPO-APOSTROPHE",
+      "domaine": "redaction",
+      "mode": "deduit",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": 1,
+        "mineur": null,
+        "majeur": null,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Deux formes d'apostrophe (droite et courbe), ou deux formes de points de suspension (trois points et caractère unique), coexistent."
+        }
+      },
+      "graviteMax": "conseil",
+      "mesure": "Le script compte les apostrophes droites et courbes, puis les points de suspension écrits en trois points ou en un caractère. Seul le mélange compte : un produit qui n'utilise qu'une forme n'est pas relevé. La valeur est un objet {droites, courbes} ; valeurSeuil porte le niveau.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Deux formes d'apostrophe se mélangent",
+        "valeur": "{valeur.droites} apostrophes droites et {valeur.courbes} courbes",
+        "pourquoi": "Le mélange de deux apostrophes ou de deux points de suspension trahit des textes écrits à des moments différents.",
+        "queFaire": "Choisissez une forme d'apostrophe et une forme de points de suspension, puis remplacez les autres."
+      },
+      "sources": [
+        {
+          "nom": "OQLF, principes de rédaction pour le Web",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25035/banque-de-depannage-linguistique/la-redaction-et-la-communication/redaction-pour-le-web/principes-de-redaction-pour-le-web"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Textes saisis par les utilisateurs et contenus de services tiers."
+    },
+    {
+      "id": "TXT-TERME-SYNONYMES",
+      "domaine": "redaction",
+      "mode": "deduit",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "groupes",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Le script cherche dans les libellés d'action et de navigation les membres d'un même groupe du lexique des synonymes : un candidat est une paire de membres différents trouvés dans le produit. Mura confirme chaque paire. La valeur est le nombre de paires confirmées ; la gravité vient de la grille.",
+      "juge": {
+        "agent": "mura",
+        "entree": "Les deux libellés, avec pour chacun la page, le type d'élément (bouton, lien, titre, menu) et le texte qui l'entoure, fournis par le script.",
+        "questions": [
+          {
+            "id": "Q1",
+            "texte": "Ces deux libellés désignent-ils la même action sur le même type d'objet ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          },
+          {
+            "id": "Q2",
+            "texte": "Sur quoi porte cette action : connexion ou déconnexion, achat ou paiement, suppression, ou autre chose ?",
+            "reponses": [
+              "CONNEXION",
+              "ACHAT",
+              "SUPPRESSION",
+              "AUTRE"
+            ]
+          }
+        ],
+        "decisives": [
+          "Q1",
+          "Q2"
+        ],
+        "verdict": [
+          {
+            "si": {
+              "Q1": "OUI",
+              "Q2": "CONNEXION"
+            },
+            "gravite": "majeur"
+          },
+          {
+            "si": {
+              "Q1": "OUI",
+              "Q2": "ACHAT"
+            },
+            "gravite": "majeur"
+          },
+          {
+            "si": {
+              "Q1": "OUI",
+              "Q2": "SUPPRESSION"
+            },
+            "gravite": "majeur"
+          },
+          {
+            "si": {
+              "Q1": "OUI"
+            },
+            "gravite": "mineur"
+          }
+        ]
+      },
+      "lecteur": {
+        "titre": "Deux mots différents pour la même action",
+        "valeur": "{valeur} paires de mots différents pour une même action",
+        "pourquoi": "« Supprimer » ici et « Effacer » là font croire à deux actions différentes, et l'on hésite au moment d'agir.",
+        "queFaire": "Gardez un seul mot par action, le plus utilisé dans le produit, et remplacez l'autre partout."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        },
+        {
+          "nom": "Bastien et Scapin, critères ergonomiques, Inria 1993",
+          "url": "https://inria.hal.science/inria-00070012"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Groupes marqués « distinct possible » dans le lexique (retirer d'une liste et supprimer, panier et commande) : la grille les écarte quand les sens diffèrent."
+    },
+    {
+      "id": "TXT-TERME-VARIANTE-ORTHO",
+      "domaine": "redaction",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "groupes",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script normalise les mots des textes visibles (minuscules, sans trait d'union ni espace) et repère ceux qui s'écrivent de plusieurs façons dans le produit (« e-mail », « email », « Email »). Une occurrence est un mot à plusieurs graphies ; la valeur est le nombre de ces mots.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Un même mot s'écrit de plusieurs façons",
+        "valeur": "{valeur} mots écrits de plusieurs façons",
+        "pourquoi": "Un mot écrit de trois façons donne une impression de négligence et complique la recherche dans l'interface.",
+        "queFaire": "Choisissez une graphie pour chaque mot et remplacez les autres partout."
+      },
+      "sources": [
+        {
+          "nom": "OQLF, principes de rédaction pour le Web",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25035/banque-de-depannage-linguistique/la-redaction-et-la-communication/redaction-pour-le-web/principes-de-redaction-pour-le-web"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Majuscule en début de phrase, qui n'est pas une autre graphie. Noms de marques écrits volontairement autrement."
+    },
+    {
+      "id": "ERG-COH-LIBELLES",
+      "domaine": "redaction",
+      "mode": "deduit",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "destinations",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script regroupe les liens de navigation par adresse de destination normalisée et relève les destinations atteintes par des libellés différents. Une occurrence est une destination à plusieurs libellés ; un lien image sans texte n'est pas compté.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Une même destination porte plusieurs noms",
+        "valeur": "{valeur} destinations nommées de plusieurs façons",
+        "pourquoi": "Quand un même écran s'appelle autrement selon le lien, on croit aller à deux endroits différents.",
+        "queFaire": "Donnez le même libellé à tous les liens qui mènent au même écran."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 3.2.4 Identification cohérente",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification.html"
+        },
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": [
+        "3.2.4"
+      ],
+      "fauxPositifs": "Lien court dans le menu et lien explicite dans un texte (« Tarifs » et « Voir nos tarifs »), formulations proches."
+    },
+    {
+      "id": "TXT-LANGUE-MELANGE",
+      "domaine": "redaction",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 2,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Des mots anglais d'interface apparaissent hors des boutons et liens (titres, libellés, messages).",
+          "2": "Des boutons ou liens d'action sont restés en anglais."
+        }
+      },
+      "graviteMax": "majeur",
+      "mesure": "Dans une page déclarée en français, le script cherche les mots de la liste d'anglais d'interface, hors anglicismes acceptés. La valeur est un objet {actions, autres} qui compte les textes touchés ; valeurSeuil vaut 2 si un bouton ou un lien est touché, 1 sinon.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des textes sont restés en anglais",
+        "valeur": "{valeur.actions} boutons ou liens et {valeur.autres} autres textes en anglais",
+        "pourquoi": "Un bouton resté en anglais dans une interface française ralentit la lecture et fait douter de la finition.",
+        "queFaire": "Traduisez chaque texte relevé, en commençant par les boutons et les liens."
+      },
+      "sources": [
+        {
+          "nom": "OQLF, principes de rédaction pour le Web",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25035/banque-de-depannage-linguistique/la-redaction-et-la-communication/redaction-pour-le-web/principes-de-redaction-pour-le-web"
+        },
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Anglicismes entrés dans l'usage, à ajouter à la liste des termes acceptés. Noms de marques et de fonctionnalités."
+    },
+    {
+      "id": "TXT-JARGON-TECHNIQUE",
+      "domaine": "redaction",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": {
+        "publicDeveloppeur": [
+          "non",
+          "en-partie"
+        ]
+      },
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": 1,
+        "mineur": 2,
+        "majeur": null,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Termes techniques visibles, pour un public en partie développeur.",
+          "2": "Termes techniques visibles, pour un public qui n'est pas développeur."
+        }
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un texte visible qui contient un terme du lexique de jargon (mot entier, sans tenir compte de la casse). Le niveau vaut 2 si le public déclaré n'est pas développeur, 1 s'il l'est en partie. Les blocs de code et la documentation technique sont exclus.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des termes techniques s'adressent à un public qui ne l'est pas",
+        "valeur": "{occurrences} textes avec un terme technique, sur {pages} pages",
+        "pourquoi": "« Token » ou « payload » ne disent rien à un public non technique et le laissent sans savoir quoi faire.",
+        "queFaire": "Remplacez chaque terme technique par le mot de l'utilisateur, ou expliquez-le en quelques mots."
+      },
+      "sources": [
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        },
+        {
+          "nom": "OQLF, principes de rédaction pour le Web",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25035/banque-de-depannage-linguistique/la-redaction-et-la-communication/redaction-pour-le-web/principes-de-redaction-pour-le-web"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Pages destinées aux développeurs (clés d'accès, intégrations), à exclure dans le périmètre."
+    },
+    {
+      "id": "TXT-LIEN-GENERIQUE",
+      "domaine": "redaction",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Une occurrence est un lien dont l'intitulé normalisé figure dans la liste des liens génériques du lexique et dont le nom accessible ne le complète pas. La valeur est le nombre d'occurrences.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des liens ne disent pas où ils mènent",
+        "valeur": "{occurrences} liens génériques, sur {pages} pages",
+        "pourquoi": "Un lien « En savoir plus » ne dit pas où il mène, surtout quand on parcourt la page en diagonale ou avec un lecteur d'écran.",
+        "queFaire": "Réécrivez chaque lien pour qu'il nomme sa destination, par exemple « Voir les tarifs »."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 2.4.4 Fonction du lien",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html"
+        },
+        {
+          "nom": "RGAA 4.1.2, critère 6.1",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#6.1"
+        }
+      ],
+      "rgaa": [
+        "6.1"
+      ],
+      "wcag": [
+        "2.4.4"
+      ],
+      "fauxPositifs": "Lien générique dont le contexte immédiat (titre de la carte qui le contient) suffit, lorsque le nom accessible ne le reprend pas."
+    },
+    {
+      "id": "TXT-LIEN-DOUBLON",
+      "domaine": "redaction",
+      "mode": "deduit",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "libelles",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script regroupe liens et boutons par intitulé normalisé et relève ceux qui mènent à des destinations différentes sur une même page. Une occurrence est un intitulé à plusieurs destinations.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Un même libellé mène à des endroits différents",
+        "valeur": "{valeur} libellés qui mènent à plusieurs destinations",
+        "pourquoi": "Deux liens identiques qui mènent ailleurs trompent l'utilisateur, qui croit retrouver le même écran.",
+        "queFaire": "Donnez à chaque lien un libellé qui distingue sa destination."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 2.4.4 Fonction du lien",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html"
+        },
+        {
+          "nom": "Nielsen Norman Group, dix heuristiques d'utilisabilité",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": [
+        "2.4.4"
+      ],
+      "fauxPositifs": "Liens « Modifier » répétés sur chaque ligne d'un tableau, quand leur nom accessible précise la ligne."
+    },
+    {
+      "id": "TXT-TITRE-PAGE-UNIQUE",
+      "domaine": "redaction",
+      "mode": "deduit",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "pages",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Le script lit le titre de chaque page (balise title). Une occurrence est une page au titre vide ou identique à celui d'au moins une autre page auditée. La valeur est le nombre de pages touchées.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Les pages portent le même titre dans le navigateur",
+        "valeur": "{valeur} pages sur {pagesTotal} au titre vide ou partagé",
+        "pourquoi": "Quand tous les onglets portent le même nom, on ne retrouve plus la bonne page, et un lecteur d'écran ne dit pas où l'on arrive.",
+        "queFaire": "Donnez à chaque page un titre propre qui commence par son contenu, puis le nom du produit."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 2.4.2 Titre de page",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html"
+        },
+        {
+          "nom": "RGAA 4.1.2, critère 8.5",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.5"
+        },
+        {
+          "nom": "RGAA 4.1.2, critère 8.6",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.6"
+        }
+      ],
+      "rgaa": [
+        "8.5",
+        "8.6"
+      ],
+      "wcag": [
+        "2.4.2"
+      ],
+      "fauxPositifs": "Pages d'un même gabarit dont le titre change avec la donnée affichée, capturées avec une donnée identique."
+    },
+    {
+      "id": "TXT-ERREUR-CODE-TECHNIQUE",
+      "domaine": "redaction",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est un texte de rôle error ou alert qui correspond à l'une des expressions de la recherche : code d'erreur numérique, code HTTP 4xx ou 5xx près du mot erreur, valeur hexadécimale, undefined, null, NaN, [object Object], nom d'exception, ERR_, identifiant unique, début d'objet JSON. Règle conditionnelle : sans message d'erreur visible, elle sort en non observé.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des messages d'erreur montrent un code technique",
+        "valeur": "{occurrences} messages d'erreur avec un code technique, sur {pages} pages",
+        "pourquoi": "Un message comme « Error 500 » ou « undefined » n'aide pas l'utilisateur et l'inquiète.",
+        "queFaire": "Remplacez le code par une phrase qui dit ce qui s'est passé et quoi faire ; gardez le code en référence pour le support seulement."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 3.3.1 Identification des erreurs",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
+        },
+        {
+          "nom": "Nielsen Norman Group, messages d'erreur",
+          "url": "https://www.nngroup.com/articles/error-message-guidelines/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": [
+        "3.3.1"
+      ],
+      "fauxPositifs": "Référence volontaire à transmettre au support, accompagnée d'une phrase de solution. Mot « Error » dans le titre d'une page introuvable."
+    },
+    {
+      "id": "TXT-ERREUR-GENERIQUE",
+      "domaine": "redaction",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 2,
+        "bloquant": null,
+        "niveaux": {
+          "1": "Message d'erreur générique accompagné d'un bouton « Réessayer » ou d'un contact.",
+          "2": "Message d'erreur générique seul."
+        }
+      },
+      "graviteMax": "majeur",
+      "mesure": "Une occurrence est un texte de rôle error ou alert de 6 mots au plus, égal à une phrase d'erreur générique du lexique ou la contenant, après normalisation. Le niveau vaut 1 si un bouton « Réessayer » ou un contact est visible dans le même bloc, 2 sinon. Règle conditionnelle : sans message d'erreur visible, elle sort en non observé.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des messages d'erreur ne disent rien de l'erreur",
+        "valeur": "{occurrences} messages d'erreur génériques, sur {pages} pages",
+        "pourquoi": "« Une erreur est survenue » laisse l'utilisateur dans une impasse : il ne sait ni ce qui s'est passé ni quoi faire.",
+        "queFaire": "Écrivez pour chaque cas ce qui s'est passé et ce que l'utilisateur peut faire ensuite."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 3.3.1 Identification des erreurs",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
+        },
+        {
+          "nom": "WCAG 2.2, 3.3.3 Suggestion après une erreur",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html"
+        },
+        {
+          "nom": "Nielsen Norman Group, messages d'erreur",
+          "url": "https://www.nngroup.com/articles/error-message-guidelines/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": [
+        "3.3.1",
+        "3.3.3"
+      ],
+      "fauxPositifs": "Message de dernier recours d'une panne imprévue, déjà abaissé au niveau 1 quand il propose de réessayer."
+    },
+    {
+      "id": "TXT-ERREUR-CAUSE-SOLUTION",
+      "domaine": "redaction",
+      "mode": "juge",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": null,
+      "graviteMax": "majeur",
+      "mesure": "Le script fournit à Muri chaque message d'erreur visible avec le nom du champ ou de l'action, et un recadrage. Muri répond à la grille ; le verdict suit la grille. Règle conditionnelle : sans message d'erreur visible, elle sort en non observé.",
+      "juge": {
+        "agent": "muri",
+        "entree": "Texte exact du message fourni par le script (pas lu sur l'image), nom du champ ou de l'action concernés, recadrage du champ et du message.",
+        "questions": [
+          {
+            "id": "Q1",
+            "texte": "Le message dit-il ce qui ne va pas, au-delà de « erreur », « invalide » ou « incorrect » seuls ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          },
+          {
+            "id": "Q2",
+            "texte": "Le message contient-il un verbe de correction (saisir, choisir, vérifier, réessayer), un exemple, un format ou une plage de valeurs ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          },
+          {
+            "id": "Q3",
+            "texte": "Le message nomme-t-il le champ ou l'action concernés ?",
+            "reponses": [
+              "OUI",
+              "NON"
+            ]
+          }
+        ],
+        "decisives": [
+          "Q1",
+          "Q2"
+        ],
+        "casFixes": [
+          {
+            "texte": "Ce champ est obligatoire",
+            "reponses": {
+              "Q1": "OUI",
+              "Q2": "OUI"
+            }
+          },
+          {
+            "texte": "Identifiant ou mot de passe incorrect",
+            "reponses": {
+              "Q1": "OUI"
+            }
+          }
+        ],
+        "verdict": [
+          {
+            "si": {
+              "Q1": "NON",
+              "Q2": "NON"
+            },
+            "gravite": "majeur"
+          },
+          {
+            "si": {
+              "Q1": "NON"
+            },
+            "gravite": "mineur"
+          },
+          {
+            "si": {
+              "Q2": "NON"
+            },
+            "gravite": "mineur"
+          }
+        ]
+      },
+      "lecteur": {
+        "titre": "Des messages d'erreur ne disent pas comment corriger",
+        "valeur": "{occurrences} messages d'erreur incomplets, sur {pages} pages",
+        "pourquoi": "Un message qui ne dit ni ce qui ne va pas ni comment corriger oblige à deviner, puis à recommencer.",
+        "queFaire": "Pour chaque message, dites ce qui ne va pas et ce qu'il faut saisir ou faire, avec un exemple si besoin."
+      },
+      "sources": [
+        {
+          "nom": "WCAG 2.2, 3.3.1 Identification des erreurs",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
+        },
+        {
+          "nom": "WCAG 2.2, 3.3.3 Suggestion après une erreur",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html"
+        },
+        {
+          "nom": "RGAA 4.1.2, critère 11.11",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.11"
+        },
+        {
+          "nom": "Nielsen Norman Group, messages d'erreur",
+          "url": "https://www.nngroup.com/articles/error-message-guidelines/"
+        }
+      ],
+      "rgaa": [
+        "11.11"
+      ],
+      "wcag": [
+        "3.3.1",
+        "3.3.3"
+      ],
+      "fauxPositifs": "Messages de plateformes tierces (paiement). Erreurs de serveur dont la seule solution est « Réessayez plus tard », qui répondent OUI à Q2."
+    }
+  ]
+}

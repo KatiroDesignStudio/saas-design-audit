@@ -1,0 +1,442 @@
+{
+  "version": 1,
+  "source": "docs/recherche/recherche-redaction.md, annexe B.3 ; mots vides : docs/table-ronde/dev-web.md",
+  "entrees": [
+    {
+      "terme": "login",
+      "type": "interface"
+    },
+    {
+      "terme": "logout",
+      "type": "interface"
+    },
+    {
+      "terme": "sign in",
+      "type": "interface"
+    },
+    {
+      "terme": "sign up",
+      "type": "interface"
+    },
+    {
+      "terme": "submit",
+      "type": "interface"
+    },
+    {
+      "terme": "cancel",
+      "type": "interface"
+    },
+    {
+      "terme": "save",
+      "type": "interface"
+    },
+    {
+      "terme": "delete",
+      "type": "interface"
+    },
+    {
+      "terme": "edit",
+      "type": "interface"
+    },
+    {
+      "terme": "settings",
+      "type": "interface"
+    },
+    {
+      "terme": "search",
+      "type": "interface"
+    },
+    {
+      "terme": "home",
+      "type": "interface"
+    },
+    {
+      "terme": "back",
+      "type": "interface"
+    },
+    {
+      "terme": "next",
+      "type": "interface"
+    },
+    {
+      "terme": "previous",
+      "type": "interface"
+    },
+    {
+      "terme": "help",
+      "type": "interface"
+    },
+    {
+      "terme": "contact",
+      "type": "interface"
+    },
+    {
+      "terme": "about",
+      "type": "interface"
+    },
+    {
+      "terme": "profile",
+      "type": "interface"
+    },
+    {
+      "terme": "account",
+      "type": "interface"
+    },
+    {
+      "terme": "password",
+      "type": "interface"
+    },
+    {
+      "terme": "username",
+      "type": "interface"
+    },
+    {
+      "terme": "email",
+      "type": "interface"
+    },
+    {
+      "terme": "upload",
+      "type": "interface"
+    },
+    {
+      "terme": "download",
+      "type": "interface"
+    },
+    {
+      "terme": "share",
+      "type": "interface"
+    },
+    {
+      "terme": "send",
+      "type": "interface"
+    },
+    {
+      "terme": "close",
+      "type": "interface"
+    },
+    {
+      "terme": "open",
+      "type": "interface"
+    },
+    {
+      "terme": "apply",
+      "type": "interface"
+    },
+    {
+      "terme": "filter",
+      "type": "interface"
+    },
+    {
+      "terme": "sort",
+      "type": "interface"
+    },
+    {
+      "terme": "loading",
+      "type": "interface"
+    },
+    {
+      "terme": "error",
+      "type": "interface"
+    },
+    {
+      "terme": "success",
+      "type": "interface"
+    },
+    {
+      "terme": "warning",
+      "type": "interface"
+    },
+    {
+      "terme": "yes",
+      "type": "interface"
+    },
+    {
+      "terme": "no",
+      "type": "interface"
+    },
+    {
+      "terme": "more",
+      "type": "interface"
+    },
+    {
+      "terme": "less",
+      "type": "interface"
+    },
+    {
+      "terme": "view",
+      "type": "interface"
+    },
+    {
+      "terme": "show",
+      "type": "interface"
+    },
+    {
+      "terme": "hide",
+      "type": "interface"
+    },
+    {
+      "terme": "add",
+      "type": "interface"
+    },
+    {
+      "terme": "remove",
+      "type": "interface"
+    },
+    {
+      "terme": "update",
+      "type": "interface"
+    },
+    {
+      "terme": "continue",
+      "type": "interface"
+    },
+    {
+      "terme": "finish",
+      "type": "interface"
+    },
+    {
+      "terme": "start",
+      "type": "interface"
+    },
+    {
+      "terme": "stop",
+      "type": "interface"
+    },
+    {
+      "terme": "play",
+      "type": "interface"
+    },
+    {
+      "terme": "pause",
+      "type": "interface"
+    },
+    {
+      "terme": "copy",
+      "type": "interface"
+    },
+    {
+      "terme": "paste",
+      "type": "interface"
+    },
+    {
+      "terme": "undo",
+      "type": "interface"
+    },
+    {
+      "terme": "redo",
+      "type": "interface"
+    },
+    {
+      "terme": "print",
+      "type": "interface"
+    },
+    {
+      "terme": "export",
+      "type": "interface"
+    },
+    {
+      "terme": "import",
+      "type": "interface"
+    },
+    {
+      "terme": "refresh",
+      "type": "interface"
+    },
+    {
+      "terme": "reset",
+      "type": "interface"
+    },
+    {
+      "terme": "clear",
+      "type": "interface"
+    },
+    {
+      "terme": "select",
+      "type": "interface"
+    },
+    {
+      "terme": "all",
+      "type": "interface"
+    },
+    {
+      "terme": "none",
+      "type": "interface"
+    },
+    {
+      "terme": "today",
+      "type": "interface"
+    },
+    {
+      "terme": "new",
+      "type": "interface"
+    },
+    {
+      "terme": "free",
+      "type": "interface"
+    },
+    {
+      "terme": "e-mail",
+      "type": "accepte"
+    },
+    {
+      "terme": "newsletter",
+      "type": "accepte"
+    },
+    {
+      "terme": "cookies",
+      "type": "accepte"
+    },
+    {
+      "terme": "wifi",
+      "type": "accepte"
+    },
+    {
+      "terme": "wi-fi",
+      "type": "accepte"
+    },
+    {
+      "terme": "pop-up",
+      "type": "accepte"
+    },
+    {
+      "terme": "chat",
+      "type": "accepte"
+    },
+    {
+      "terme": "live",
+      "type": "accepte"
+    },
+    {
+      "terme": "podcast",
+      "type": "accepte"
+    },
+    {
+      "terme": "hashtag",
+      "type": "accepte"
+    },
+    {
+      "terme": "streaming",
+      "type": "accepte"
+    },
+    {
+      "terme": "start-up",
+      "type": "accepte"
+    },
+    {
+      "terme": "check-in",
+      "type": "accepte"
+    },
+    {
+      "terme": "dashboard",
+      "type": "accepte"
+    },
+    {
+      "terme": "menu",
+      "type": "accepte"
+    },
+    {
+      "terme": "ok",
+      "type": "accepte"
+    },
+    {
+      "terme": "premium",
+      "type": "accepte"
+    },
+    {
+      "terme": "pro",
+      "type": "accepte"
+    },
+    {
+      "terme": "beta",
+      "type": "accepte"
+    },
+    {
+      "terme": "qr code",
+      "type": "accepte"
+    },
+    {
+      "terme": "pdf",
+      "type": "accepte"
+    },
+    {
+      "terme": "blog",
+      "type": "accepte"
+    },
+    {
+      "terme": "site",
+      "type": "accepte"
+    },
+    {
+      "terme": "web",
+      "type": "accepte"
+    },
+    {
+      "terme": "app",
+      "type": "accepte"
+    },
+    {
+      "terme": "online",
+      "type": "accepte"
+    },
+    {
+      "terme": "offline",
+      "type": "accepte"
+    },
+    {
+      "terme": "the",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "and",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "your",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "to",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "of",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "for",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "with",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "please",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "click",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "sign",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "log",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "up",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "in",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "out",
+      "type": "mot-vide"
+    }
+  ]
+}

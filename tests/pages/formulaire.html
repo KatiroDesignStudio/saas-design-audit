@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nouveau contact · Atelier</title><link rel="stylesheet" href="/style.css">
+<style> form { display: grid; gap: 8px; max-width: 480px; } input { font-size: 14px; padding: 8px; border: 1px solid #D1D5DB; border-radius: 6px; } .loin { margin-bottom: 40px; } </style></head>
+<body>
+<!--entete-->
+<main id="contenu">
+  <h1>Nouveau contact</h1>
+  <form id="f1" action="/envoyer">
+    <label for="nom">Nom :</label>
+    <input id="nom" name="nom" required aria-invalid="true" aria-describedby="err-nom">
+    <div class="erreur" id="err-nom" role="alert">Erreur</div>
+    <input id="courriel" name="email" type="text" placeholder="Votre e-mail" aria-invalid="true" aria-describedby="err-courriel">
+    <p id="err-courriel">Adresse incomplète : saisissez une adresse au format nom@exemple.fr.</p>
+    <label for="tel" class="sr-only">Téléphone</label>
+    <input id="tel" name="tel" type="tel" autocomplete="tel">
+    <label for="ville" class="loin">Ville *</label>
+    <input id="ville" name="ville" autocomplete="adress-level2" required>
+    <p>Préférence de contact</p>
+    <span><input type="radio" name="pref" id="r1"><label for="r1">Courriel</label></span>
+    <span><input type="radio" name="pref" id="r2"><label for="r2">Téléphone</label></span>
+    <button type="submit" class="btn btn-primaire">Valider</button>
+  </form>
+  <form id="f2" action="/inscription">
+    <label for="prenom">Prénom</label>
+    <input id="prenom" name="prenom">
+  </form>
+  <p class="code">Error 500 : undefined</p>
+</main>
+<!--pied-->
+</body>
+</html>

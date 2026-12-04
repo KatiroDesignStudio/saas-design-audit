@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "regle": "ERG-HIER-REGARD",
+  "agent": "muri",
+  "grille": {
+    "agent": "muri",
+    "entree": "premier écran flou, cadres numérotés",
+    "questions": [
+      {
+        "id": "Q1",
+        "texte": "Sur l'image floue, le titre principal se détache-t-il du fond ?",
+        "reponses": [
+          "OUI",
+          "NON"
+        ]
+      },
+      {
+        "id": "Q2",
+        "texte": "L'action principale se détache-t-elle du fond ?",
+        "reponses": [
+          "OUI",
+          "NON",
+          "ABSENTE"
+        ]
+      }
+    ],
+    "decisives": [
+      "Q1",
+      "Q2"
+    ],
+    "verdict": [
+      {
+        "si": {
+          "Q1": "NON",
+          "Q2": [
+            "NON",
+            "ABSENTE"
+          ]
+        },
+        "gravite": "majeur"
+      }
+    ]
+  },
+  "candidats": [
+    {
+      "id": "ERG-HIER-REGARD:P001:desktop:1",
+      "page": "P001",
+      "vue": "desktop",
+      "images": [
+        "captures/a-juger/ERG-HIER-REGARD-P001-desktop.png"
+      ],
+      "contexte": {
+        "cadres": {
+          "A": "titre principal",
+          "B": "bouton « Créer un projet »"
+        }
+      }
+    },
+    {
+      "id": "ERG-HIER-REGARD:P002:desktop:1",
+      "page": "P002",
+      "vue": "desktop",
+      "images": [
+        "captures/a-juger/ERG-HIER-REGARD-P002-desktop.png"
+      ],
+      "contexte": {
+        "cadres": {
+          "A": "titre principal",
+          "B": "bouton « Créer un projet »"
+        }
+      }
+    },
+    {
+      "id": "ERG-HIER-REGARD:P003:desktop:1",
+      "page": "P003",
+      "vue": "desktop",
+      "images": [
+        "captures/a-juger/ERG-HIER-REGARD-P003-desktop.png"
+      ],
+      "contexte": {
+        "cadres": {
+          "A": "titre principal",
+          "B": "bouton « Créer un projet »"
+        }
+      }
+    }
+  ],
+  "sceau": "ce37933d"
+}

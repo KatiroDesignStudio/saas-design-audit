@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "regle": "ERG-SIGN-ICONE-CONVENTION",
+  "agent": "muri",
+  "grille": {
+    "agent": "muri",
+    "entree": "icône seule agrandie deux fois",
+    "questions": [
+      {
+        "id": "Q1",
+        "texte": "Cette icône est-elle :",
+        "reponses": [
+          "loupe",
+          "croix",
+          "trois traits",
+          "engrenage",
+          "crayon",
+          "corbeille",
+          "plus",
+          "AUTRE"
+        ]
+      }
+    ],
+    "decisives": [
+      "Q1"
+    ],
+    "verdict": [
+      {
+        "si": {
+          "Q1": "AUTRE"
+        },
+        "gravite": "mineur"
+      }
+    ]
+  },
+  "candidats": [
+    {
+      "id": "ERG-SIGN-ICONE-CONVENTION:P004:desktop:1",
+      "page": "P004",
+      "vue": "desktop",
+      "images": [
+        "captures/a-juger/ERG-SIGN-ICONE-P004-desktop.png"
+      ],
+      "contexte": {}
+    }
+  ],
+  "sceau": "55cc78dd"
+}

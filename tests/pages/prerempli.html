@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Profil · Atelier</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main id="contenu">
+  <h1>Profil</h1>
+  <form action="/profil">
+    <label for="nom">Nom</label>
+    <input id="nom" name="nom" value="valeur-secrete-champ" placeholder="Votre nom">
+    <label>Biographie <textarea name="bio" placeholder="Quelques mots">valeur-secrete-zone</textarea></label>
+    <label for="pays">Pays</label>
+    <select id="pays" name="pays"><option>valeur-secrete-option</option><option selected>valeur-secrete-choisie</option></select>
+    <input type="submit" value="Enregistrer">
+  </form>
+  <div hidden><textarea>valeur-secrete-cachee</textarea></div>
+</main>
+</body>
+</html>

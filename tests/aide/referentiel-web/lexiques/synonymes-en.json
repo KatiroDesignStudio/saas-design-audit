@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "source": "extrait de test",
+  "entrees": [
+    {
+      "id": "EN-01",
+      "membres": [
+        "delete",
+        "remove",
+        "erase",
+        "discard",
+        "trash"
+      ],
+      "note": "[distinct possible] remove from list vs delete",
+      "distinctPossible": true,
+      "theme": "suppression"
+    },
+    {
+      "id": "EN-02",
+      "membres": [
+        "save",
+        "store",
+        "keep",
+        "apply"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    }
+  ]
+}

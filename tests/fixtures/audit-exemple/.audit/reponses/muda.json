@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "agent": "muda",
+  "reponses": [
+    {
+      "candidat": "LIENS:1",
+      "regle": "LIENS",
+      "reponses": {
+        "Q1": "NON"
+      }
+    },
+    {
+      "candidat": "LIENS:2",
+      "regle": "LIENS",
+      "reponses": {
+        "Q1": "OUI"
+      }
+    },
+    {
+      "candidat": "LIENS:3",
+      "regle": "LIENS",
+      "reponses": {
+        "Q1": "NON"
+      }
+    },
+    {
+      "candidat": "LIENS:4",
+      "regle": "LIENS",
+      "reponses": {
+        "Q1": "OUI"
+      }
+    }
+  ]
+}

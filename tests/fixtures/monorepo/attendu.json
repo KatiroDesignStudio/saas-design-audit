@@ -1,0 +1,11 @@
+{
+  "description": "Chiffres comptés à la main avant le code.",
+  "sansFront": { "code": 1, "refus": "front-requis", "candidats": ["apps/admin", "apps/web"] },
+  "avecFront": {
+    "front": "apps/web",
+    "fichiers": { "comptes": 4, "atteints": 4, "tests": 0 },
+    "lus": ["apps/web/index.html", "apps/web/src/main.tsx", "packages/ui/src/Bouton.tsx", "packages/ui/src/index.ts"],
+    "jamaisLus": ["apps/admin/src/main.js", "packages/outils/src/index.ts"],
+    "occurrences": { "couleur": { "role": 0, "echelle": 0, "enDur": 1, "graphiques": 0 } }
+  }
+}

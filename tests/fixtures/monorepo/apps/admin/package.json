@@ -1,0 +1,7 @@
+{
+  "name": "@mono/admin",
+  "private": true,
+  "dependencies": {
+    "vue": "^3.4.0"
+  }
+}

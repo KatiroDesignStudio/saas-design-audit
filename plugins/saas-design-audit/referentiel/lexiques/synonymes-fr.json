@@ -1,0 +1,822 @@
+{
+  "version": 1,
+  "source": "docs/recherche/recherche-redaction.md, annexe B",
+  "entrees": [
+    {
+      "id": "FR-01",
+      "membres": [
+        "supprimer",
+        "effacer",
+        "détruire",
+        "éliminer",
+        "enlever"
+      ],
+      "note": "[distinct possible] avec « retirer » (retirer d'une liste)",
+      "distinctPossible": true,
+      "theme": "suppression"
+    },
+    {
+      "id": "FR-02",
+      "membres": [
+        "enregistrer",
+        "sauvegarder",
+        "sauvegarde",
+        "mémoriser"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-03",
+      "membres": [
+        "annuler",
+        "abandonner",
+        "renoncer"
+      ],
+      "note": "« Fermer » est distinct",
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-04",
+      "membres": [
+        "se connecter",
+        "connexion",
+        "login",
+        "s'identifier",
+        "identifiez-vous",
+        "ouvrir une session",
+        "authentification"
+      ],
+      "note": "forme nominale et verbale à traiter à part",
+      "distinctPossible": false,
+      "theme": "connexion"
+    },
+    {
+      "id": "FR-05",
+      "membres": [
+        "se déconnecter",
+        "déconnexion",
+        "logout",
+        "fermer la session",
+        "quitter"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": "connexion"
+    },
+    {
+      "id": "FR-06",
+      "membres": [
+        "s'inscrire",
+        "inscription",
+        "créer un compte",
+        "créer mon compte",
+        "s'enregistrer",
+        "register",
+        "ouvrir un compte"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": "connexion"
+    },
+    {
+      "id": "FR-07",
+      "membres": [
+        "mot de passe",
+        "mdp",
+        "code secret",
+        "password",
+        "passe"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-08",
+      "membres": [
+        "identifiant",
+        "login",
+        "nom d'utilisateur",
+        "pseudo",
+        "utilisateur"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-09",
+      "membres": [
+        "e-mail",
+        "email",
+        "courriel",
+        "mail",
+        "adresse mail",
+        "adresse électronique",
+        "adresse e-mail"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-10",
+      "membres": [
+        "panier",
+        "caddie",
+        "sac",
+        "cabas",
+        "commande"
+      ],
+      "note": "[distinct possible] « Panier » avant validation, « Commande » après",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "FR-11",
+      "membres": [
+        "commander",
+        "acheter",
+        "passer commande",
+        "valider la commande",
+        "payer",
+        "régler"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": "achat"
+    },
+    {
+      "id": "FR-12",
+      "membres": [
+        "compte",
+        "profil",
+        "espace personnel",
+        "mon espace",
+        "mon compte",
+        "espace client",
+        "espace membre"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-13",
+      "membres": [
+        "paramètres",
+        "réglages",
+        "préférences",
+        "options",
+        "configuration",
+        "paramétrage"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-14",
+      "membres": [
+        "rechercher",
+        "chercher",
+        "recherche",
+        "trouver",
+        "search"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-15",
+      "membres": [
+        "télécharger",
+        "downloader",
+        "récupérer"
+      ],
+      "note": "sens : recevoir un fichier",
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-16",
+      "membres": [
+        "téléverser",
+        "importer",
+        "uploader",
+        "charger",
+        "joindre",
+        "ajouter un fichier",
+        "envoyer un fichier"
+      ],
+      "note": "sens : envoyer un fichier",
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-17",
+      "membres": [
+        "modifier",
+        "éditer",
+        "changer",
+        "mettre à jour",
+        "corriger"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-18",
+      "membres": [
+        "ajouter",
+        "créer",
+        "nouveau",
+        "nouvelle",
+        "insérer"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "FR-19",
+      "membres": [
+        "afficher",
+        "voir",
+        "visualiser",
+        "consulter",
+        "montrer"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-20",
+      "membres": [
+        "masquer",
+        "cacher",
+        "réduire",
+        "replier"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-21",
+      "membres": [
+        "envoyer",
+        "soumettre",
+        "transmettre",
+        "poster"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-22",
+      "membres": [
+        "valider",
+        "confirmer",
+        "approuver",
+        "accepter"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "FR-23",
+      "membres": [
+        "retour",
+        "précédent",
+        "revenir",
+        "page précédente",
+        "back"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-24",
+      "membres": [
+        "suivant",
+        "continuer",
+        "poursuivre",
+        "étape suivante",
+        "next"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-25",
+      "membres": [
+        "fermer",
+        "quitter",
+        "sortir",
+        "clore",
+        "close"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-26",
+      "membres": [
+        "accueil",
+        "page d'accueil",
+        "home",
+        "page principale"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-27",
+      "membres": [
+        "tableau de bord",
+        "dashboard",
+        "vue d'ensemble",
+        "synthèse"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-28",
+      "membres": [
+        "aide",
+        "assistance",
+        "support",
+        "faq",
+        "centre d'aide",
+        "besoin d'aide",
+        "sav"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-29",
+      "membres": [
+        "contact",
+        "nous contacter",
+        "contactez-nous",
+        "nous écrire",
+        "contacter"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-30",
+      "membres": [
+        "à propos",
+        "qui sommes-nous",
+        "notre histoire",
+        "présentation",
+        "l'entreprise"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-31",
+      "membres": [
+        "mentions légales",
+        "cgu",
+        "conditions d'utilisation",
+        "conditions générales",
+        "cgv"
+      ],
+      "note": "[distinct possible] documents juridiques différents",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "FR-32",
+      "membres": [
+        "confidentialité",
+        "politique de confidentialité",
+        "données personnelles",
+        "vie privée"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "FR-33",
+      "membres": [
+        "notifications",
+        "alertes",
+        "avis",
+        "rappels"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-34",
+      "membres": [
+        "messagerie",
+        "messages",
+        "boîte de réception",
+        "inbox",
+        "courrier"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-35",
+      "membres": [
+        "historique",
+        "activité",
+        "journal",
+        "journal d'activité",
+        "logs"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-36",
+      "membres": [
+        "facture",
+        "reçu",
+        "justificatif",
+        "justificatif de paiement"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "FR-37",
+      "membres": [
+        "abonnement",
+        "forfait",
+        "offre",
+        "formule",
+        "plan",
+        "souscription"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-38",
+      "membres": [
+        "tarifs",
+        "prix",
+        "tarification",
+        "coût",
+        "offres"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-39",
+      "membres": [
+        "utilisateur",
+        "membre",
+        "client",
+        "abonné",
+        "adhérent",
+        "personne"
+      ],
+      "note": "[distinct possible] selon le rôle",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "FR-40",
+      "membres": [
+        "équipe",
+        "collaborateurs",
+        "membres",
+        "utilisateurs",
+        "groupe"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-41",
+      "membres": [
+        "résilier",
+        "se désabonner",
+        "désabonnement",
+        "annuler l'abonnement",
+        "mettre fin"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": "suppression"
+    },
+    {
+      "id": "FR-42",
+      "membres": [
+        "supprimer le compte",
+        "fermer le compte",
+        "clôturer le compte",
+        "désactiver le compte"
+      ],
+      "note": "[distinct possible] désactiver n'efface pas",
+      "distinctPossible": true,
+      "theme": "suppression"
+    },
+    {
+      "id": "FR-43",
+      "membres": [
+        "actualiser",
+        "rafraîchir",
+        "recharger",
+        "réactualiser"
+      ],
+      "note": "« Mettre à jour » est distinct si c'est une donnée",
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-44",
+      "membres": [
+        "réinitialiser",
+        "remettre à zéro",
+        "rétablir",
+        "restaurer",
+        "par défaut"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-45",
+      "membres": [
+        "filtrer",
+        "affiner",
+        "restreindre",
+        "filtres",
+        "critères"
+      ],
+      "note": "« Trier » est distinct",
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-46",
+      "membres": [
+        "exporter",
+        "extraire",
+        "sortir",
+        "télécharger les données"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-47",
+      "membres": [
+        "imprimer",
+        "impression",
+        "version imprimable",
+        "print"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-48",
+      "membres": [
+        "partager",
+        "diffuser",
+        "share"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-49",
+      "membres": [
+        "copier",
+        "dupliquer",
+        "cloner"
+      ],
+      "note": "[distinct possible] copier du texte, dupliquer un objet",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "FR-50",
+      "membres": [
+        "ok",
+        "d'accord",
+        "compris",
+        "j'ai compris",
+        "entendu"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-51",
+      "membres": [
+        "brouillon",
+        "ébauche",
+        "projet"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "FR-52",
+      "membres": [
+        "terminé",
+        "fini",
+        "achevé",
+        "clôturé",
+        "fait"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-53",
+      "membres": [
+        "en cours",
+        "en attente",
+        "en traitement",
+        "actif"
+      ],
+      "note": "[distinct possible] états différents",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "FR-54",
+      "membres": [
+        "mot de passe oublié",
+        "réinitialiser le mot de passe",
+        "récupérer mon mot de passe",
+        "changer de mot de passe"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "FR-55",
+      "membres": [
+        "adresse",
+        "adresse postale",
+        "domicile",
+        "localisation"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-56",
+      "membres": [
+        "téléphone",
+        "tél",
+        "mobile",
+        "portable",
+        "numéro de téléphone",
+        "tel"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-57",
+      "membres": [
+        "nom de famille",
+        "nom",
+        "patronyme",
+        "nom d'usage"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": null
+    },
+    {
+      "id": "FR-58",
+      "membres": [
+        "date de naissance",
+        "né(e) le",
+        "anniversaire"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-59",
+      "membres": [
+        "obligatoire",
+        "requis",
+        "indispensable",
+        "nécessaire"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-60",
+      "membres": [
+        "facultatif",
+        "optionnel",
+        "non obligatoire"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-61",
+      "membres": [
+        "erreur",
+        "échec",
+        "problème",
+        "incident",
+        "anomalie"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-62",
+      "membres": [
+        "succès",
+        "réussi",
+        "réussite",
+        "opération effectuée",
+        "confirmation"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-63",
+      "membres": [
+        "chargement",
+        "patientez",
+        "veuillez patienter",
+        "en cours de chargement",
+        "loading"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-64",
+      "membres": [
+        "s'abonner",
+        "abonnez-vous",
+        "souscrire",
+        "rejoindre"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    }
+  ]
+}

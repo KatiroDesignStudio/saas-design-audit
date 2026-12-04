@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "source": "extrait de test",
+  "entrees": [
+    {
+      "id": "FR-01",
+      "membres": [
+        "supprimer",
+        "effacer",
+        "détruire",
+        "éliminer",
+        "enlever"
+      ],
+      "note": "[distinct possible] avec « retirer » (retirer d'une liste)",
+      "distinctPossible": true,
+      "theme": "suppression"
+    },
+    {
+      "id": "FR-02",
+      "membres": [
+        "enregistrer",
+        "sauvegarder",
+        "sauvegarde",
+        "mémoriser"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-03",
+      "membres": [
+        "annuler",
+        "abandonner",
+        "renoncer"
+      ],
+      "note": "« Fermer » est distinct",
+      "distinctPossible": false,
+      "theme": null
+    },
+    {
+      "id": "FR-04",
+      "membres": [
+        "se connecter",
+        "connexion",
+        "login",
+        "s'identifier",
+        "identifiez-vous",
+        "ouvrir une session",
+        "authentification"
+      ],
+      "note": "forme nominale et verbale à traiter à part",
+      "distinctPossible": false,
+      "theme": "connexion"
+    },
+    {
+      "id": "FR-05",
+      "membres": [
+        "se déconnecter",
+        "déconnexion",
+        "logout",
+        "fermer la session",
+        "quitter"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": "connexion"
+    },
+    {
+      "id": "FR-06",
+      "membres": [
+        "s'inscrire",
+        "inscription",
+        "créer un compte",
+        "créer mon compte",
+        "s'enregistrer",
+        "register",
+        "ouvrir un compte"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": "connexion"
+    },
+    {
+      "id": "FR-11",
+      "membres": [
+        "commander",
+        "acheter",
+        "passer commande",
+        "valider la commande",
+        "payer",
+        "régler"
+      ],
+      "note": "[distinct possible]",
+      "distinctPossible": true,
+      "theme": "achat"
+    },
+    {
+      "id": "FR-41",
+      "membres": [
+        "résilier",
+        "se désabonner",
+        "désabonnement",
+        "annuler l'abonnement",
+        "mettre fin"
+      ],
+      "note": null,
+      "distinctPossible": false,
+      "theme": "suppression"
+    },
+    {
+      "id": "FR-42",
+      "membres": [
+        "supprimer le compte",
+        "fermer le compte",
+        "clôturer le compte",
+        "désactiver le compte"
+      ],
+      "note": "[distinct possible] désactiver n'efface pas",
+      "distinctPossible": true,
+      "theme": "suppression"
+    }
+  ]
+}

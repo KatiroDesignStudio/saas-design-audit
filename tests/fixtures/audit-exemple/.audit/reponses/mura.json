@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "agent": "mura",
+  "reponses": [
+    {
+      "candidat": "COH-VARIANTES-INCOHERENTES:P001:desktop:1",
+      "regle": "COH-VARIANTES-INCOHERENTES",
+      "reponses": {
+        "Q1": "OUI",
+        "Q2": "OUI"
+      }
+    },
+    {
+      "candidat": "COH-VARIANTES-INCOHERENTES:P003:desktop:2",
+      "regle": "COH-VARIANTES-INCOHERENTES",
+      "reponses": {
+        "Q1": "NON",
+        "Q2": "OUI"
+      }
+    }
+  ]
+}

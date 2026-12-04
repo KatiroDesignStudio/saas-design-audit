@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "source": "extrait de test",
+  "entrees": [
+    {
+      "infinitif": "ajouter",
+      "imp2p": "ajoutez",
+      "imp2s": "ajoute",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "annuler",
+      "imp2p": "annulez",
+      "imp2s": "annule",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "commencer",
+      "imp2p": "commencez",
+      "imp2s": "commence",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "continuer",
+      "imp2p": "continuez",
+      "imp2s": "continue",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "créer",
+      "imp2p": "créez",
+      "imp2s": "crée",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "effacer",
+      "imp2p": "effacez",
+      "imp2s": "efface",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "enregistrer",
+      "imp2p": "enregistrez",
+      "imp2s": "enregistre",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "envoyer",
+      "imp2p": "envoyez",
+      "imp2s": "envoie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "exporter",
+      "imp2p": "exportez",
+      "imp2s": "exporte",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "modifier",
+      "imp2p": "modifiez",
+      "imp2s": "modifie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "publier",
+      "imp2p": "publiez",
+      "imp2s": "publie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "supprimer",
+      "imp2p": "supprimez",
+      "imp2s": "supprime",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "télécharger",
+      "imp2p": "téléchargez",
+      "imp2s": "télécharge",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "valider",
+      "imp2p": "validez",
+      "imp2s": "valide",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "voir",
+      "imp2p": "voyez",
+      "imp2s": "vois",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "se connecter",
+      "imp2p": "connectez-vous",
+      "imp2s": "connecte-toi",
+      "type": "pronominal"
+    },
+    {
+      "imp2p": "faites",
+      "type": "consigne"
+    },
+    {
+      "imp2p": "dites",
+      "type": "consigne"
+    },
+    {
+      "imp2p": "soyez",
+      "type": "consigne"
+    },
+    {
+      "imp2p": "ayez",
+      "type": "consigne"
+    },
+    {
+      "imp2p": "sachez",
+      "type": "consigne"
+    },
+    {
+      "imp2p": "veuillez",
+      "type": "consigne"
+    },
+    {
+      "mot": "panier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "premier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "dernier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "papier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "fichier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "quartier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "clavier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "entier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "chez",
+      "type": "exception-ez"
+    },
+    {
+      "mot": "assez",
+      "type": "exception-ez"
+    },
+    {
+      "mot": "nez",
+      "type": "exception-ez"
+    },
+    {
+      "mot": "avenir",
+      "type": "exception-ir-re-oir"
+    }
+  ]
+}

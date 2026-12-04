@@ -1,0 +1,67 @@
+{
+  "description": "Chiffres comptés à la main avant le code (docs/table-ronde/dev-code.md, section 6). Gravités selon tests/aide/referentiel-code/.",
+  "pile": { "cadriciel": "react", "tailwind": 3, "shadcn": true, "generateur": "lovable", "couverture": "complet" },
+  "fichiers": { "comptes": 14, "atteints": 11, "tests": 1 },
+  "nonAtteints": ["src/components/ui/card.tsx", "src/lib/supabase.ts", "vite.config.ts"],
+  "jamaisLus": ["piege/secret.tsx"],
+  "tokens": { "couleur": 7, "rayon": 1, "police": 0, "espacement": 0 },
+  "occurrences": {
+    "couleur": { "role": 23, "echelle": 7, "enDur": 5, "graphiques": 0 },
+    "typo": { "role": 0, "echelle": 13, "enDur": 3 },
+    "espacement": { "role": 0, "echelle": 32, "enDur": 0 },
+    "rayon": { "role": 6, "echelle": 4, "enDur": 0 },
+    "ombre": { "role": 0, "echelle": 1, "enDur": 0 }
+  },
+  "regles": {
+    "CODE-TAUX-RELIE": { "valeurSeuil": 65.71, "statut": "ecart", "gravite": "mineur" },
+    "CODE-COULEURS-EN-DUR": {
+      "valeurSeuil": 5, "statut": "sans-ecart", "distinctes": ["2563EB", "1D4ED8", "64748B"], "sousCompteUi": 0,
+      "preuves": [["src/components/CustomButton.tsx", 8], ["src/components/CustomButton.tsx", 8], ["src/index.css", 35], ["src/pages/Index.tsx", 28], ["src/pages/Settings.tsx", 32]]
+    },
+    "CODE-VALEURS-RECONNUES": {
+      "valeurSeuil": 4, "statut": "ecart", "gravite": "mineur",
+      "tokens": { "src/components/CustomButton.tsx:8": "--primary", "src/index.css:35": "--primary", "src/pages/Index.tsx:28": "--primary", "src/pages/Settings.tsx:32": "--muted-foreground" }
+    },
+    "CODE-TOKEN-ORPHELIN": { "valeurSeuil": 0, "statut": "sans-ecart" },
+    "CODE-THEME-SOMBRE": { "valeurSeuil": 85.71, "statut": "ecart", "gravite": "majeur", "manquants": ["--ring"], "variablesClair": 7 },
+    "CODE-COMPOSANTS-DIVERS": {
+      "valeurSeuil": 2, "statut": "ecart", "gravite": "mineur",
+      "bouton": { "implementations": ["src/components/CustomButton.tsx", "src/components/ui/button.tsx"], "base": "src/components/ui/button.tsx", "usagesBase": 5, "natives": 1 },
+      "champ": { "implementations": ["src/components/ui/input.tsx"], "base": "src/components/ui/input.tsx", "usagesBase": 1, "natives": 1 }
+    },
+    "CODE-COMPOSANTS-RECOPIES": {
+      "statut": "a-juger", "candidats": 1,
+      "paire": [{ "fichier": "src/pages/Index.tsx", "composant": "StatCard", "lignes": "6-21" }, { "fichier": "src/pages/Settings.tsx", "composant": "InfoCard", "lignes": "6-21" }]
+    },
+    "CODE-STYLES-INLINE": { "valeurSeuil": 1, "statut": "sans-ecart", "statiques": 1, "dynamiques": 0 },
+    "CODE-COUT-COULEUR-PRINCIPALE": {
+      "statut": "ecart", "gravite": "mineur",
+      "valeur": { "fichiers": 4, "sites": 8, "topologie": "disperse", "tousFichiers": 4 },
+      "reference": { "source": "token", "nom": "--primary", "valeur": "2563EB" },
+      "liste": ["src/components/CustomButton.tsx", "src/index.css", "src/pages/Index.tsx", "src/pages/Settings.tsx"],
+      "aPart": [["index.html", 5]]
+    },
+    "CODE-COUT-POLICE": { "statut": "sans-ecart", "valeur": { "fichiers": 2, "sites": 2, "topologie": "peu-de-points", "tousFichiers": 2 }, "liste": ["index.html", "src/index.css"] },
+    "CODE-COUT-ARRONDI-BOUTONS": {
+      "statut": "sans-ecart", "valeur": { "fichiers": 3, "sites": 4, "topologie": "peu-de-points", "tousFichiers": 3 },
+      "liste": ["src/components/CustomButton.tsx", "src/index.css", "src/pages/Index.tsx"]
+    },
+    "CODE-COUT-MODE-SOMBRE": {
+      "statut": "ecart", "gravite": "mineur", "valeur": { "fichiers": 4, "sites": 10, "topologie": "disperse", "tousFichiers": 5 },
+      "liste": ["src/components/CustomButton.tsx", "src/index.css", "src/pages/Index.tsx", "src/pages/Settings.tsx"]
+    },
+    "CODE-COUT-FOCUS": {
+      "statut": "sans-ecart", "valeur": { "fichiers": 2, "sites": 2, "topologie": "peu-de-points", "tousFichiers": 2 },
+      "liste": ["src/components/ui/button.tsx", "src/components/ui/input.tsx"], "outlineSansRemplacant": [["src/pages/Settings.tsx", 31]]
+    },
+    "ALERTE-RLS-ABSENTE": { "statut": "ecart", "gravite": "majeur", "preuves": [["supabase/migrations/20240101000000_init.sql", 7]] },
+    "ALERTE-SERVICE-ROLE": { "statut": "sans-ecart" },
+    "ALERTE-CLE-API": { "statut": "sans-ecart" },
+    "ALERTE-ENV-COMMITE": { "statut": "sans-ecart" }
+  },
+  "avecSecrets": {
+    "ALERTE-SERVICE-ROLE": { "statut": "ecart", "gravite": "bloquant", "preuves": [[".env", 1], ["src/lib/admin.ts", 2]] },
+    "ALERTE-CLE-API": { "statut": "ecart", "gravite": "bloquant", "preuves": [["src/lib/paiement.ts", 2]] },
+    "ALERTE-ENV-COMMITE": { "statut": "ecart", "gravite": "bloquant", "preuves": [[".env", 1]] }
+  }
+}

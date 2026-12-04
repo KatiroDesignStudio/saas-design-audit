@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "source": "docs/recherche/recherche-redaction.md, sections 2.1, 2.5 et 2.6",
+  "entrees": [
+    {
+      "texte": "ok",
+      "role": "bouton"
+    },
+    {
+      "texte": "valider",
+      "role": "bouton"
+    },
+    {
+      "texte": "soumettre",
+      "role": "bouton"
+    },
+    {
+      "texte": "oui",
+      "role": "bouton"
+    },
+    {
+      "texte": "non",
+      "role": "bouton"
+    },
+    {
+      "texte": "envoyer",
+      "role": "bouton",
+      "toleranceZoneTexte": true
+    },
+    {
+      "texte": "submit",
+      "role": "bouton"
+    },
+    {
+      "texte": "go",
+      "role": "bouton"
+    },
+    {
+      "texte": "yes",
+      "role": "bouton"
+    },
+    {
+      "texte": "no",
+      "role": "bouton"
+    },
+    {
+      "texte": "send",
+      "role": "bouton",
+      "toleranceZoneTexte": true
+    },
+    {
+      "texte": "confirm",
+      "role": "bouton"
+    },
+    {
+      "texte": "cliquez ici",
+      "role": "lien"
+    },
+    {
+      "texte": "ici",
+      "role": "lien"
+    },
+    {
+      "texte": "en savoir plus",
+      "role": "lien"
+    },
+    {
+      "texte": "lire la suite",
+      "role": "lien"
+    },
+    {
+      "texte": "lire plus",
+      "role": "lien"
+    },
+    {
+      "texte": "voir plus",
+      "role": "lien"
+    },
+    {
+      "texte": "plus",
+      "role": "lien"
+    },
+    {
+      "texte": "plus d infos",
+      "role": "lien"
+    },
+    {
+      "texte": "suite",
+      "role": "lien"
+    },
+    {
+      "texte": "lien",
+      "role": "lien"
+    },
+    {
+      "texte": "cliquer",
+      "role": "lien"
+    },
+    {
+      "texte": "détails",
+      "role": "lien"
+    },
+    {
+      "texte": "click here",
+      "role": "lien"
+    },
+    {
+      "texte": "here",
+      "role": "lien"
+    },
+    {
+      "texte": "read more",
+      "role": "lien"
+    },
+    {
+      "texte": "learn more",
+      "role": "lien"
+    },
+    {
+      "texte": "more",
+      "role": "lien"
+    },
+    {
+      "texte": "details",
+      "role": "lien"
+    },
+    {
+      "texte": "une erreur est survenue",
+      "role": "erreur"
+    },
+    {
+      "texte": "une erreur s est produite",
+      "role": "erreur"
+    },
+    {
+      "texte": "erreur",
+      "role": "erreur"
+    },
+    {
+      "texte": "echec",
+      "role": "erreur"
+    },
+    {
+      "texte": "erreur inconnue",
+      "role": "erreur"
+    },
+    {
+      "texte": "une erreur inattendue",
+      "role": "erreur"
+    },
+    {
+      "texte": "something went wrong",
+      "role": "erreur"
+    },
+    {
+      "texte": "oops",
+      "role": "erreur"
+    },
+    {
+      "texte": "oups",
+      "role": "erreur"
+    },
+    {
+      "texte": "unknown error",
+      "role": "erreur"
+    }
+  ]
+}

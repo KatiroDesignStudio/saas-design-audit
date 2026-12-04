@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chrome": "131",
+  "systeme": "darwin",
+  "vuesInstables": [
+    "P002/mobile"
+  ],
+  "motifsInstables": {
+    "P002/mobile": [
+      "plafond de stabilité atteint"
+    ]
+  },
+  "famillesSysteme": [],
+  "ecrituresBloquees": 2
+}

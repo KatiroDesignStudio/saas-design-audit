@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "source": "docs/table-ronde/dev-web.md, section 3.7",
+  "entrees": [
+    {
+      "outil": "OneTrust",
+      "selecteurs": [
+        "#onetrust-banner-sdk",
+        "#onetrust-consent-sdk"
+      ],
+      "confirme": true
+    },
+    {
+      "outil": "Didomi",
+      "selecteurs": [
+        "#didomi-host",
+        "#didomi-notice"
+      ],
+      "confirme": true
+    },
+    {
+      "outil": "Axeptio",
+      "selecteurs": [
+        "#axeptio_overlay"
+      ],
+      "confirme": true
+    },
+    {
+      "outil": "Cookiebot",
+      "selecteurs": [
+        "#CybotCookiebotDialog"
+      ],
+      "confirme": true
+    },
+    {
+      "outil": "tarteaucitron",
+      "selecteurs": [
+        "#tarteaucitronRoot",
+        "#tarteaucitronAlertBig"
+      ],
+      "confirme": true
+    },
+    {
+      "outil": "Usercentrics",
+      "selecteurs": [
+        "#usercentrics-root"
+      ],
+      "confirme": true
+    },
+    {
+      "outil": "Klaro",
+      "selecteurs": [
+        ".klaro",
+        "#klaro"
+      ],
+      "confirme": true
+    },
+    {
+      "outil": "générique",
+      "selecteurs": [
+        "[aria-label*=cookie i]"
+      ],
+      "confirme": true,
+      "positionFixeRequise": true
+    },
+    {
+      "outil": "CookieYes",
+      "selecteurs": [
+        ".cky-consent-container"
+      ],
+      "confirme": false
+    },
+    {
+      "outil": "Complianz",
+      "selecteurs": [
+        "#cmplz-cookiebanner-container"
+      ],
+      "confirme": false
+    },
+    {
+      "outil": "iubenda",
+      "selecteurs": [
+        "#iubenda-cs-banner"
+      ],
+      "confirme": false
+    },
+    {
+      "outil": "Quantcast",
+      "selecteurs": [
+        ".qc-cmp2-container"
+      ],
+      "confirme": false
+    },
+    {
+      "outil": "Osano",
+      "selecteurs": [
+        ".osano-cm-window"
+      ],
+      "confirme": false
+    },
+    {
+      "outil": "TrustArc",
+      "selecteurs": [
+        "#truste-consent-track"
+      ],
+      "confirme": false
+    }
+  ]
+}

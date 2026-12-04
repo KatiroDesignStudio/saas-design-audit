@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "source": "docs/recherche/recherche-redaction.md, section 2.9",
+  "entrees": [
+    {
+      "terme": "api",
+      "type": "technique"
+    },
+    {
+      "terme": "token",
+      "type": "technique"
+    },
+    {
+      "terme": "jeton",
+      "type": "technique"
+    },
+    {
+      "terme": "timeout",
+      "type": "technique"
+    },
+    {
+      "terme": "payload",
+      "type": "technique"
+    },
+    {
+      "terme": "null",
+      "type": "technique"
+    },
+    {
+      "terme": "undefined",
+      "type": "technique"
+    },
+    {
+      "terme": "sql",
+      "type": "technique"
+    },
+    {
+      "terme": "query",
+      "type": "technique"
+    },
+    {
+      "terme": "requête",
+      "type": "technique"
+    },
+    {
+      "terme": "parser",
+      "type": "technique"
+    },
+    {
+      "terme": "cache",
+      "type": "technique"
+    },
+    {
+      "terme": "endpoint",
+      "type": "technique"
+    },
+    {
+      "terme": "instance",
+      "type": "technique"
+    },
+    {
+      "terme": "serveur",
+      "type": "technique"
+    },
+    {
+      "terme": "runtime",
+      "type": "technique"
+    },
+    {
+      "terme": "backend",
+      "type": "technique"
+    },
+    {
+      "terme": "back-end",
+      "type": "technique"
+    },
+    {
+      "terme": "frontend",
+      "type": "technique"
+    },
+    {
+      "terme": "front-end",
+      "type": "technique"
+    },
+    {
+      "terme": "json",
+      "type": "technique"
+    },
+    {
+      "terme": "hash",
+      "type": "technique"
+    },
+    {
+      "terme": "webhook",
+      "type": "technique"
+    },
+    {
+      "terme": "uuid",
+      "type": "technique"
+    },
+    {
+      "terme": "callback",
+      "type": "technique"
+    },
+    {
+      "terme": "middleware",
+      "type": "technique"
+    },
+    {
+      "terme": "string",
+      "type": "technique"
+    },
+    {
+      "terme": "array",
+      "type": "technique"
+    },
+    {
+      "terme": "slug",
+      "type": "technique"
+    },
+    {
+      "terme": "regex",
+      "type": "technique"
+    },
+    {
+      "terme": "id",
+      "type": "technique"
+    },
+    {
+      "terme": "http",
+      "type": "technique"
+    },
+    {
+      "terme": "stack trace",
+      "type": "technique"
+    },
+    {
+      "terme": "exception",
+      "type": "technique"
+    }
+  ]
+}

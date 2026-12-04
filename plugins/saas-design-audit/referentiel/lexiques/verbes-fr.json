@@ -1,0 +1,1640 @@
+{
+  "version": 1,
+  "source": "docs/recherche/recherche-redaction.md, annexe A (A.2 et A.3)",
+  "entrees": [
+    {
+      "infinitif": "accepter",
+      "imp2p": "acceptez",
+      "imp2s": "accepte",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "accéder",
+      "imp2p": "accédez",
+      "imp2s": "accède",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "actualiser",
+      "imp2p": "actualisez",
+      "imp2s": "actualise",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "activer",
+      "imp2p": "activez",
+      "imp2s": "active",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "afficher",
+      "imp2p": "affichez",
+      "imp2s": "affiche",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "agrandir",
+      "imp2p": "agrandissez",
+      "imp2s": "agrandis",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "ajouter",
+      "imp2p": "ajoutez",
+      "imp2s": "ajoute",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "aller",
+      "imp2p": "allez",
+      "imp2s": "va",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "annuler",
+      "imp2p": "annulez",
+      "imp2s": "annule",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "appliquer",
+      "imp2p": "appliquez",
+      "imp2s": "applique",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "approuver",
+      "imp2p": "approuvez",
+      "imp2s": "approuve",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "archiver",
+      "imp2p": "archivez",
+      "imp2s": "archive",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "arrêter",
+      "imp2p": "arrêtez",
+      "imp2s": "arrête",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "associer",
+      "imp2p": "associez",
+      "imp2s": "associe",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "attribuer",
+      "imp2p": "attribuez",
+      "imp2s": "attribue",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "autoriser",
+      "imp2p": "autorisez",
+      "imp2s": "autorise",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "bloquer",
+      "imp2p": "bloquez",
+      "imp2s": "bloque",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "calculer",
+      "imp2p": "calculez",
+      "imp2s": "calcule",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "candidater",
+      "imp2p": "candidatez",
+      "imp2s": "candidate",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "changer",
+      "imp2p": "changez",
+      "imp2s": "change",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "charger",
+      "imp2p": "chargez",
+      "imp2s": "charge",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "chercher",
+      "imp2p": "cherchez",
+      "imp2s": "cherche",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "choisir",
+      "imp2p": "choisissez",
+      "imp2s": "choisis",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "classer",
+      "imp2p": "classez",
+      "imp2s": "classe",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "cliquer",
+      "imp2p": "cliquez",
+      "imp2s": "clique",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "cloner",
+      "imp2p": "clonez",
+      "imp2s": "clone",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "cocher",
+      "imp2p": "cochez",
+      "imp2s": "coche",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "commander",
+      "imp2p": "commandez",
+      "imp2s": "commande",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "commencer",
+      "imp2p": "commencez",
+      "imp2s": "commence",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "commenter",
+      "imp2p": "commentez",
+      "imp2s": "commente",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "comparer",
+      "imp2p": "comparez",
+      "imp2s": "compare",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "compléter",
+      "imp2p": "complétez",
+      "imp2s": "complète",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "comprendre",
+      "imp2p": "comprenez",
+      "imp2s": "comprends",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "configurer",
+      "imp2p": "configurez",
+      "imp2s": "configure",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "confirmer",
+      "imp2p": "confirmez",
+      "imp2s": "confirme",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "connecter",
+      "imp2p": "connectez",
+      "imp2s": "connecte",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "consulter",
+      "imp2p": "consultez",
+      "imp2s": "consulte",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "contacter",
+      "imp2p": "contactez",
+      "imp2s": "contacte",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "continuer",
+      "imp2p": "continuez",
+      "imp2s": "continue",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "copier",
+      "imp2p": "copiez",
+      "imp2s": "copie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "corriger",
+      "imp2p": "corrigez",
+      "imp2s": "corrige",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "créer",
+      "imp2p": "créez",
+      "imp2s": "crée",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "décocher",
+      "imp2p": "décochez",
+      "imp2s": "décoche",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "déconnecter",
+      "imp2p": "déconnectez",
+      "imp2s": "déconnecte",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "découvrir",
+      "imp2p": "découvrez",
+      "imp2s": "découvre",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "définir",
+      "imp2p": "définissez",
+      "imp2s": "définis",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "déplacer",
+      "imp2p": "déplacez",
+      "imp2s": "déplace",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "déposer",
+      "imp2p": "déposez",
+      "imp2s": "dépose",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "désactiver",
+      "imp2p": "désactivez",
+      "imp2s": "désactive",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "débloquer",
+      "imp2p": "débloquez",
+      "imp2s": "débloque",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "démarrer",
+      "imp2p": "démarrez",
+      "imp2s": "démarre",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "déverrouiller",
+      "imp2p": "déverrouillez",
+      "imp2s": "déverrouille",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "développer",
+      "imp2p": "développez",
+      "imp2s": "développe",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "diminuer",
+      "imp2p": "diminuez",
+      "imp2s": "diminue",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "dissocier",
+      "imp2p": "dissociez",
+      "imp2s": "dissocie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "donner",
+      "imp2p": "donnez",
+      "imp2s": "donne",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "dupliquer",
+      "imp2p": "dupliquez",
+      "imp2s": "duplique",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "écouter",
+      "imp2p": "écoutez",
+      "imp2s": "écoute",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "écrire",
+      "imp2p": "écrivez",
+      "imp2s": "écris",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "éditer",
+      "imp2p": "éditez",
+      "imp2s": "édite",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "effacer",
+      "imp2p": "effacez",
+      "imp2s": "efface",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "enregistrer",
+      "imp2p": "enregistrez",
+      "imp2s": "enregistre",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "entrer",
+      "imp2p": "entrez",
+      "imp2s": "entre",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "envoyer",
+      "imp2p": "envoyez",
+      "imp2s": "envoie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "épingler",
+      "imp2p": "épinglez",
+      "imp2s": "épingle",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "essayer",
+      "imp2p": "essayez",
+      "imp2s": "essaie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "estimer",
+      "imp2p": "estimez",
+      "imp2s": "estime",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "évaluer",
+      "imp2p": "évaluez",
+      "imp2s": "évalue",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "exécuter",
+      "imp2p": "exécutez",
+      "imp2s": "exécute",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "explorer",
+      "imp2p": "explorez",
+      "imp2s": "explore",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "exporter",
+      "imp2p": "exportez",
+      "imp2s": "exporte",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "fermer",
+      "imp2p": "fermez",
+      "imp2s": "ferme",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "filtrer",
+      "imp2p": "filtrez",
+      "imp2s": "filtre",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "finaliser",
+      "imp2p": "finalisez",
+      "imp2s": "finalise",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "finir",
+      "imp2p": "finissez",
+      "imp2s": "finis",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "fournir",
+      "imp2p": "fournissez",
+      "imp2s": "fournis",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "fusionner",
+      "imp2p": "fusionnez",
+      "imp2s": "fusionne",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "gérer",
+      "imp2p": "gérez",
+      "imp2s": "gère",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "glisser",
+      "imp2p": "glissez",
+      "imp2s": "glisse",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "ignorer",
+      "imp2p": "ignorez",
+      "imp2s": "ignore",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "importer",
+      "imp2p": "importez",
+      "imp2s": "importe",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "imprimer",
+      "imp2p": "imprimez",
+      "imp2s": "imprime",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "indiquer",
+      "imp2p": "indiquez",
+      "imp2s": "indique",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "inscrire",
+      "imp2p": "inscrivez",
+      "imp2s": "inscris",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "installer",
+      "imp2p": "installez",
+      "imp2s": "installe",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "inviter",
+      "imp2p": "invitez",
+      "imp2s": "invite",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "joindre",
+      "imp2p": "joignez",
+      "imp2s": "joins",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "jouer",
+      "imp2p": "jouez",
+      "imp2s": "joue",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "lancer",
+      "imp2p": "lancez",
+      "imp2s": "lance",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "lire",
+      "imp2p": "lisez",
+      "imp2s": "lis",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "localiser",
+      "imp2p": "localisez",
+      "imp2s": "localise",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "masquer",
+      "imp2p": "masquez",
+      "imp2s": "masque",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "mémoriser",
+      "imp2p": "mémorisez",
+      "imp2s": "mémorise",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "mettre",
+      "imp2p": "mettez",
+      "imp2s": "mets",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "modifier",
+      "imp2p": "modifiez",
+      "imp2s": "modifie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "montrer",
+      "imp2p": "montrez",
+      "imp2s": "montre",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "naviguer",
+      "imp2p": "naviguez",
+      "imp2s": "navigue",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "nommer",
+      "imp2p": "nommez",
+      "imp2s": "nomme",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "noter",
+      "imp2p": "notez",
+      "imp2s": "note",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "obtenir",
+      "imp2p": "obtenez",
+      "imp2s": "obtiens",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "offrir",
+      "imp2p": "offrez",
+      "imp2s": "offre",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "ouvrir",
+      "imp2p": "ouvrez",
+      "imp2s": "ouvre",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "parcourir",
+      "imp2p": "parcourez",
+      "imp2s": "parcours",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "paramétrer",
+      "imp2p": "paramétrez",
+      "imp2s": "paramètre",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "partager",
+      "imp2p": "partagez",
+      "imp2s": "partage",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "passer",
+      "imp2p": "passez",
+      "imp2s": "passe",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "payer",
+      "imp2p": "payez",
+      "imp2s": "paie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "personnaliser",
+      "imp2p": "personnalisez",
+      "imp2s": "personnalise",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "planifier",
+      "imp2p": "planifiez",
+      "imp2s": "planifie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "poursuivre",
+      "imp2p": "poursuivez",
+      "imp2s": "poursuis",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "prendre",
+      "imp2p": "prenez",
+      "imp2s": "prends",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "préciser",
+      "imp2p": "précisez",
+      "imp2s": "précise",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "procéder",
+      "imp2p": "procédez",
+      "imp2s": "procède",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "programmer",
+      "imp2p": "programmez",
+      "imp2s": "programme",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "publier",
+      "imp2p": "publiez",
+      "imp2s": "publie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "quitter",
+      "imp2p": "quittez",
+      "imp2s": "quitte",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "rechercher",
+      "imp2p": "recherchez",
+      "imp2s": "recherche",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "recharger",
+      "imp2p": "rechargez",
+      "imp2s": "recharge",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "récupérer",
+      "imp2p": "récupérez",
+      "imp2s": "récupère",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "recommencer",
+      "imp2p": "recommencez",
+      "imp2s": "recommence",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "réduire",
+      "imp2p": "réduisez",
+      "imp2s": "réduis",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "refuser",
+      "imp2p": "refusez",
+      "imp2s": "refuse",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "régler",
+      "imp2p": "réglez",
+      "imp2s": "règle",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "regrouper",
+      "imp2p": "regroupez",
+      "imp2s": "regroupe",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "rejeter",
+      "imp2p": "rejetez",
+      "imp2s": "rejette",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "rejoindre",
+      "imp2p": "rejoignez",
+      "imp2s": "rejoins",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "remplacer",
+      "imp2p": "remplacez",
+      "imp2s": "remplace",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "remplir",
+      "imp2p": "remplissez",
+      "imp2s": "remplis",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "renommer",
+      "imp2p": "renommez",
+      "imp2s": "renomme",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "renouveler",
+      "imp2p": "renouvelez",
+      "imp2s": "renouvelle",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "renseigner",
+      "imp2p": "renseignez",
+      "imp2s": "renseigne",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "répondre",
+      "imp2p": "répondez",
+      "imp2s": "réponds",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "reprendre",
+      "imp2p": "reprenez",
+      "imp2s": "reprends",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "réserver",
+      "imp2p": "réservez",
+      "imp2s": "réserve",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "réessayer",
+      "imp2p": "réessayez",
+      "imp2s": "réessaie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "réinitialiser",
+      "imp2p": "réinitialisez",
+      "imp2s": "réinitialise",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "résilier",
+      "imp2p": "résiliez",
+      "imp2s": "résilie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "restaurer",
+      "imp2p": "restaurez",
+      "imp2s": "restaure",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "rétablir",
+      "imp2p": "rétablissez",
+      "imp2s": "rétablis",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "retirer",
+      "imp2p": "retirez",
+      "imp2s": "retire",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "retourner",
+      "imp2p": "retournez",
+      "imp2s": "retourne",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "revenir",
+      "imp2p": "revenez",
+      "imp2s": "reviens",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "rouvrir",
+      "imp2p": "rouvrez",
+      "imp2s": "rouvre",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "saisir",
+      "imp2p": "saisissez",
+      "imp2s": "saisis",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "sauvegarder",
+      "imp2p": "sauvegardez",
+      "imp2s": "sauvegarde",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "sélectionner",
+      "imp2p": "sélectionnez",
+      "imp2s": "sélectionne",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "signaler",
+      "imp2p": "signalez",
+      "imp2s": "signale",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "souscrire",
+      "imp2p": "souscrivez",
+      "imp2s": "souscris",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "soumettre",
+      "imp2p": "soumettez",
+      "imp2s": "soumets",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "suivre",
+      "imp2p": "suivez",
+      "imp2s": "suis",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "supprimer",
+      "imp2p": "supprimez",
+      "imp2s": "supprime",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "suspendre",
+      "imp2p": "suspendez",
+      "imp2s": "suspends",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "synchroniser",
+      "imp2p": "synchronisez",
+      "imp2s": "synchronise",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "taper",
+      "imp2p": "tapez",
+      "imp2s": "tape",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "télécharger",
+      "imp2p": "téléchargez",
+      "imp2s": "télécharge",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "téléverser",
+      "imp2p": "téléversez",
+      "imp2s": "téléverse",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "terminer",
+      "imp2p": "terminez",
+      "imp2s": "termine",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "tester",
+      "imp2p": "testez",
+      "imp2s": "teste",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "transférer",
+      "imp2p": "transférez",
+      "imp2s": "transfère",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "trier",
+      "imp2p": "triez",
+      "imp2s": "trie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "trouver",
+      "imp2p": "trouvez",
+      "imp2s": "trouve",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "utiliser",
+      "imp2p": "utilisez",
+      "imp2s": "utilise",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "valider",
+      "imp2p": "validez",
+      "imp2s": "valide",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "vérifier",
+      "imp2p": "vérifiez",
+      "imp2s": "vérifie",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "verrouiller",
+      "imp2p": "verrouillez",
+      "imp2s": "verrouille",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "vider",
+      "imp2p": "videz",
+      "imp2s": "vide",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "visualiser",
+      "imp2p": "visualisez",
+      "imp2s": "visualise",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "voir",
+      "imp2p": "voyez",
+      "imp2s": "vois",
+      "type": "verbe"
+    },
+    {
+      "infinitif": "se connecter",
+      "imp2p": "connectez-vous",
+      "imp2s": "connecte-toi",
+      "type": "pronominal"
+    },
+    {
+      "infinitif": "se déconnecter",
+      "imp2p": "déconnectez-vous",
+      "imp2s": "déconnecte-toi",
+      "type": "pronominal"
+    },
+    {
+      "infinitif": "s'inscrire",
+      "imp2p": "inscrivez-vous",
+      "imp2s": "inscris-toi",
+      "type": "pronominal"
+    },
+    {
+      "infinitif": "s'abonner",
+      "imp2p": "abonnez-vous",
+      "imp2s": "abonne-toi",
+      "type": "pronominal"
+    },
+    {
+      "infinitif": "se désabonner",
+      "imp2p": "désabonnez-vous",
+      "imp2s": "désabonne-toi",
+      "type": "pronominal"
+    },
+    {
+      "infinitif": "s'identifier",
+      "imp2p": "identifiez-vous",
+      "imp2s": "identifie-toi",
+      "type": "pronominal"
+    },
+    {
+      "infinitif": "se rendre à",
+      "imp2p": "rendez-vous à",
+      "imp2s": "rends-toi à",
+      "type": "pronominal"
+    },
+    {
+      "imp2p": "faites",
+      "type": "consigne"
+    },
+    {
+      "imp2p": "dites",
+      "type": "consigne"
+    },
+    {
+      "imp2p": "soyez",
+      "type": "consigne"
+    },
+    {
+      "imp2p": "ayez",
+      "type": "consigne"
+    },
+    {
+      "imp2p": "sachez",
+      "type": "consigne"
+    },
+    {
+      "imp2p": "veuillez",
+      "type": "consigne"
+    },
+    {
+      "mot": "panier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "premier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "dernier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "papier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "courrier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "dossier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "fichier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "quartier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "cahier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "clavier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "escalier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "atelier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "foyer",
+      "type": "exception-er"
+    },
+    {
+      "mot": "loyer",
+      "type": "exception-er"
+    },
+    {
+      "mot": "hiver",
+      "type": "exception-er"
+    },
+    {
+      "mot": "enfer",
+      "type": "exception-er"
+    },
+    {
+      "mot": "fer",
+      "type": "exception-er"
+    },
+    {
+      "mot": "mer",
+      "type": "exception-er"
+    },
+    {
+      "mot": "cher",
+      "type": "exception-er"
+    },
+    {
+      "mot": "amer",
+      "type": "exception-er"
+    },
+    {
+      "mot": "hier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "fier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "léger",
+      "type": "exception-er"
+    },
+    {
+      "mot": "étranger",
+      "type": "exception-er"
+    },
+    {
+      "mot": "passager",
+      "type": "exception-er"
+    },
+    {
+      "mot": "messager",
+      "type": "exception-er"
+    },
+    {
+      "mot": "danger",
+      "type": "exception-er"
+    },
+    {
+      "mot": "ménager",
+      "type": "exception-er"
+    },
+    {
+      "mot": "berger",
+      "type": "exception-er"
+    },
+    {
+      "mot": "boucher",
+      "type": "exception-er"
+    },
+    {
+      "mot": "boulanger",
+      "type": "exception-er"
+    },
+    {
+      "mot": "ouvrier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "financier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "régulier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "particulier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "entier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "singulier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "familier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "vendeur",
+      "type": "exception-er"
+    },
+    {
+      "mot": "boîtier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "tiers",
+      "type": "exception-er"
+    },
+    {
+      "mot": "chantier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "sentier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "gruyère",
+      "type": "exception-er"
+    },
+    {
+      "mot": "mercredi",
+      "type": "exception-er"
+    },
+    {
+      "mot": "caissier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "pompier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "officier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "plancher",
+      "type": "exception-er"
+    },
+    {
+      "mot": "plafonnier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "cavalier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "soulier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "étagère",
+      "type": "exception-er"
+    },
+    {
+      "mot": "ciseaux",
+      "type": "exception-er"
+    },
+    {
+      "mot": "niveler",
+      "type": "exception-er"
+    },
+    {
+      "mot": "siècle",
+      "type": "exception-er"
+    },
+    {
+      "mot": "hôtelier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "jardinier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "charpentier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "pâtissier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "banquier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "magasinier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "ceinturier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "cuisinier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "collier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "sommier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "évier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "tablier",
+      "type": "exception-er"
+    },
+    {
+      "mot": "boutonnière",
+      "type": "exception-er"
+    },
+    {
+      "mot": "cheminer",
+      "type": "exception-er"
+    },
+    {
+      "mot": "derrière",
+      "type": "exception-er"
+    },
+    {
+      "mot": "premiers",
+      "type": "exception-er"
+    },
+    {
+      "mot": "derniers",
+      "type": "exception-er"
+    },
+    {
+      "mot": "premières",
+      "type": "exception-er"
+    },
+    {
+      "mot": "dernières",
+      "type": "exception-er"
+    },
+    {
+      "mot": "user",
+      "type": "exception-er"
+    },
+    {
+      "mot": "folder",
+      "type": "exception-er"
+    },
+    {
+      "mot": "order",
+      "type": "exception-er"
+    },
+    {
+      "mot": "manager",
+      "type": "exception-er"
+    },
+    {
+      "mot": "footer",
+      "type": "exception-er"
+    },
+    {
+      "mot": "header",
+      "type": "exception-er"
+    },
+    {
+      "mot": "filter",
+      "type": "exception-er"
+    },
+    {
+      "mot": "reader",
+      "type": "exception-er"
+    },
+    {
+      "mot": "player",
+      "type": "exception-er"
+    },
+    {
+      "mot": "browser",
+      "type": "exception-er"
+    },
+    {
+      "mot": "customer",
+      "type": "exception-er"
+    },
+    {
+      "mot": "provider",
+      "type": "exception-er"
+    },
+    {
+      "mot": "computer",
+      "type": "exception-er"
+    },
+    {
+      "mot": "newsletter",
+      "type": "exception-er"
+    },
+    {
+      "mot": "poster",
+      "type": "exception-er"
+    },
+    {
+      "mot": "trailer",
+      "type": "exception-er"
+    },
+    {
+      "mot": "chapter",
+      "type": "exception-er"
+    },
+    {
+      "mot": "cluster",
+      "type": "exception-er"
+    },
+    {
+      "mot": "chez",
+      "type": "exception-ez"
+    },
+    {
+      "mot": "assez",
+      "type": "exception-ez"
+    },
+    {
+      "mot": "nez",
+      "type": "exception-ez"
+    },
+    {
+      "mot": "rez",
+      "type": "exception-ez"
+    },
+    {
+      "mot": "rendez-vous",
+      "type": "exception-ez"
+    },
+    {
+      "mot": "lez",
+      "type": "exception-ez"
+    },
+    {
+      "mot": "avenir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "plaisir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "souvenir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "loisir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "désir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "soir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "noir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "espoir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "miroir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "tiroir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "devoir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "pouvoir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "savoir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "avoir",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "être",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "livre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "titre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "autre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "notre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "votre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "nombre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "ordre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "offre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "montre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "centre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "contre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "entre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "outre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "théâtre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "chapitre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "cadre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "membre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "sucre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "chambre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "genre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "libre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "propre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "lettre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "cendre",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "maître",
+      "type": "exception-ir-re-oir"
+    },
+    {
+      "mot": "hêtre",
+      "type": "exception-ir-re-oir"
+    }
+  ]
+}

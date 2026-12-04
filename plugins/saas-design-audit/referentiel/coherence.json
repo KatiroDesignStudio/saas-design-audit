@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "domaine": "coherence",
+  "regles": [
+    {
+      "id": "COH-COULEURS-PROCHES",
+      "domaine": "coherence",
+      "mode": "deduit",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "groupes",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 1,
+        "majeur": 5,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script regroupe les couleurs affichées (texte, fond, bordure) dont l'écart perçu CIEDE2000 est de 2 ou moins. Une occurrence est un groupe d'au moins deux valeurs différentes ; la valeur est le nombre de ces groupes. Les couleurs par défaut du navigateur et les images sont exclues.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Des couleurs presque identiques coexistent",
+        "valeur": "{valeur} groupes de couleurs presque pareilles, sur {pages} pages",
+        "pourquoi": "Deux couleurs que l'œil confond portent la même intention avec deux valeurs, et l'interface paraît assemblée à la main.",
+        "queFaire": "Gardez une seule valeur par groupe et remplacez les autres par celle-ci."
+      },
+      "sources": [
+        {
+          "nom": "CIEDE2000, Sharma, Wu et Dalal, 2005",
+          "url": "https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/"
+        },
+        {
+          "nom": "Color difference (écart de couleur perçu)",
+          "url": "https://en.wikipedia.org/wiki/Color_difference"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Dégradés, images de marque et états de survol volontairement très proches. Couleurs composées sur un fond transparent dont la valeur finale varie."
+    },
+    {
+      "id": "COH-COULEURS-DISTINCTES",
+      "domaine": "coherence",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "couleurs",
+        "sens": "plus-est-pire",
+        "conseil": 41,
+        "mineur": 61,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Nombre de couleurs distinctes affichées après regroupement des couleurs presque pareilles (écart CIEDE2000 de 2 ou moins), neutres compris. La valeur est un objet {total, texte, fond, bordure, neutres} ; le seuil porte sur total. Images, vidéos et couleurs par défaut du navigateur exclues.",
+      "juge": null,
+      "lecteur": {
+        "titre": "L'interface affiche beaucoup de couleurs différentes",
+        "valeur": "{valeur.total} couleurs distinctes, dont {valeur.neutres} neutres",
+        "pourquoi": "Plus il y a de couleurs, moins chacune porte un sens clair, et plus chaque nouvel écran demande de choisir.",
+        "queFaire": "Listez les couleurs par rôle (texte, fond, bordure, accent) et ramenez chaque rôle à quelques valeurs nommées."
+      },
+      "sources": [
+        {
+          "nom": "Project Wallace, analyseur de feuilles de style",
+          "url": "https://github.com/projectwallace/css-analyzer"
+        },
+        {
+          "nom": "CIEDE2000, Sharma, Wu et Dalal, 2005",
+          "url": "https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Graphiques et visualisations de données, qui demandent légitimement une palette large. Contenus saisis par les utilisateurs (étiquettes colorées)."
+    },
+    {
+      "id": "COH-ECHELLE-TYPO",
+      "domaine": "coherence",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": 1,
+        "mineur": 2,
+        "majeur": null,
+        "bloquant": null,
+        "niveaux": {
+          "1": "De 11 à 14 tailles de texte distinctes, ou 3 familles de polices.",
+          "2": "15 tailles ou plus, ou 4 familles ou plus, ou plus de 5 % des caractères dans une taille hors de l'échelle repérée."
+        }
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script compte les tailles de police calculées (en pixels, arrondies au demi pixel) et les familles réellement utilisées, hors polices monospace et polices d'icônes. Il cherche une échelle (modulaire ou par pas) et mesure la part des caractères hors échelle. La valeur est un objet {tailles, familles, horsEchelle} ; valeurSeuil porte le niveau.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Trop de tailles de texte ou de polices",
+        "valeur": "{valeur.tailles} tailles de texte et {valeur.familles} familles de polices",
+        "pourquoi": "Quand les tailles se multiplient, la hiérarchie se brouille et chaque écran se règle à la main.",
+        "queFaire": "Choisissez une échelle de six à huit tailles et faites correspondre chaque texte à la plus proche."
+      },
+      "sources": [
+        {
+          "nom": "Modular Scale, Tim Brown",
+          "url": "https://www.modularscale.com"
+        },
+        {
+          "nom": "Project Wallace, analyseur de feuilles de style",
+          "url": "https://github.com/projectwallace/css-analyzer"
+        },
+        {
+          "nom": "MDN, font-family",
+          "url": "https://developer.mozilla.org/fr/docs/Web/CSS/font-family"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Pages de contenu éditorial ou de documentation, qui ont leur propre échelle. Textes de graphiques et polices chargées par un service tiers (widget de discussion)."
+    },
+    {
+      "id": "COH-ECHELLE-ESPACEMENT",
+      "domaine": "coherence",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "pourcent",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": 5.1,
+        "majeur": 15.1,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Le script relève les marges internes, marges externes et écarts de grille calculés, cherche une base (4 ou 8 pixels) et mesure la part des valeurs qui n'en sont pas un multiple. La valeur est ce pourcentage ; sans base repérée, elle vaut 100. Les valeurs 0, 1 et 2 pixels sont exclues.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Les espacements ne suivent pas de base commune",
+        "valeur": "{valeur} % des espacements hors de la base",
+        "pourquoi": "Sans base commune, le rythme des écrans devient irrégulier et les blocs semblent flotter.",
+        "queFaire": "Adoptez une base de 4 ou 8 pixels et arrondissez chaque espacement au multiple le plus proche."
+      },
+      "sources": [
+        {
+          "nom": "Material Design 3, layout et espacements",
+          "url": "https://m3.material.io/foundations/layout"
+        },
+        {
+          "nom": "Carbon Design System, espacements",
+          "url": "https://carbondesignsystem.com/elements/spacing/overview/"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Espacements calculés en pourcentage ou en unités de texte (em) qui tombent hors base sans être une erreur. Contenus intégrés d'un service tiers."
+    },
+    {
+      "id": "COH-RAYONS",
+      "domaine": "coherence",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "rayons",
+        "sens": "plus-est-pire",
+        "conseil": 7,
+        "mineur": 11,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "mineur",
+      "mesure": "Nombre de rayons d'arrondi distincts calculés sur les éléments visibles. Exclus : 0, 50 % et les valeurs de 9999 pixels ou équivalentes (forme pleine). La valeur est ce nombre.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Les coins arrondis varient d'un composant à l'autre",
+        "valeur": "{valeur} arrondis différents",
+        "pourquoi": "Des arrondis différents pour des éléments de même famille se voient vite et signalent une dérive.",
+        "queFaire": "Fixez trois ou quatre arrondis nommés (petit, moyen, grand, plein) et appliquez-les partout."
+      },
+      "sources": [
+        {
+          "nom": "Project Wallace, analyseur de feuilles de style",
+          "url": "https://github.com/projectwallace/css-analyzer"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Avatars et pastilles circulaires, déjà exclus. Composants de services tiers (paiement, discussion)."
+    },
+    {
+      "id": "COH-OMBRES",
+      "domaine": "coherence",
+      "mode": "mesure",
+      "stabilite": "styles",
+      "actif": true,
+      "calibre": false,
+      "conditions": null,
+      "seuils": {
+        "unite": "ombres",
+        "sens": "plus-est-pire",
+        "conseil": 6,
+        "mineur": 9,
+        "majeur": null,
+        "bloquant": null
+      },
+      "graviteMax": "conseil",
+      "mesure": "Nombre de valeurs d'ombre portée distinctes calculées sur les éléments visibles, couleur normalisée. La valeur est ce nombre ; les ombres de focus sont exclues.",
+      "juge": null,
+      "lecteur": {
+        "titre": "Les ombres ne suivent pas de logique commune",
+        "valeur": "{valeur} ombres différentes",
+        "pourquoi": "Des élévations multiples sans règle rendent la profondeur de l'interface difficile à lire.",
+        "queFaire": "Définissez trois niveaux d'élévation et associez chacun à un type d'élément (carte, menu, fenêtre)."
+      },
+      "sources": [
+        {
+          "nom": "Project Wallace, analyseur de feuilles de style",
+          "url": "https://github.com/projectwallace/css-analyzer"
+        },
+        {
+          "nom": "Material Design 3, layout et espacements",
+          "url": "https://m3.material.io/foundations/layout"
+        }
+      ],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": "Ombres d'états de survol ou d'animation capturées en cours de transition."
+    }
+  ]
+}

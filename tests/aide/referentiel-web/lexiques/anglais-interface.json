@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "source": "extrait de test",
+  "entrees": [
+    {
+      "terme": "login",
+      "type": "interface"
+    },
+    {
+      "terme": "sign in",
+      "type": "interface"
+    },
+    {
+      "terme": "submit",
+      "type": "interface"
+    },
+    {
+      "terme": "cancel",
+      "type": "interface"
+    },
+    {
+      "terme": "save",
+      "type": "interface"
+    },
+    {
+      "terme": "delete",
+      "type": "interface"
+    },
+    {
+      "terme": "edit",
+      "type": "interface"
+    },
+    {
+      "terme": "settings",
+      "type": "interface"
+    },
+    {
+      "terme": "search",
+      "type": "interface"
+    },
+    {
+      "terme": "e-mail",
+      "type": "accepte"
+    },
+    {
+      "terme": "dashboard",
+      "type": "accepte"
+    },
+    {
+      "terme": "menu",
+      "type": "accepte"
+    },
+    {
+      "terme": "ok",
+      "type": "accepte"
+    },
+    {
+      "terme": "the",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "your",
+      "type": "mot-vide"
+    },
+    {
+      "terme": "click",
+      "type": "mot-vide"
+    }
+  ]
+}

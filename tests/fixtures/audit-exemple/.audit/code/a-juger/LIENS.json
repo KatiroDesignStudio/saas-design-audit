@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "regle": "LIENS",
+  "agent": "muda",
+  "grille": {
+    "agent": "muda",
+    "entree": "Un élément de la page (a : balise, classes, texte, valeur) et un extrait de code de 11 lignes au plus (b).",
+    "questions": [
+      {
+        "id": "Q1",
+        "texte": "L'extrait b écrit-il le style ou le contenu de l'élément décrit en a ?",
+        "reponses": [
+          "OUI",
+          "NON",
+          "INCERTAIN"
+        ]
+      }
+    ],
+    "decisives": [
+      "Q1"
+    ],
+    "verdict": []
+  },
+  "candidats": [
+    {
+      "id": "LIENS:1",
+      "images": [],
+      "cible": {
+        "constat": "RGAA-3.2",
+        "exemple": 2,
+        "fichier": "src/components/Carte.tsx",
+        "ligne": 21
+      },
+      "contexte": {
+        "a": {
+          "fichier": null,
+          "lignes": null,
+          "extrait": "RGAA-3.2, exemple 2\n<p class=\"maj text-gray-400\">\ntexte : Mis à jour…\nvaleur : A3A8AE sur FFFFFF : 2,38 pour 4,5"
+        },
+        "b": {
+          "fichier": "src/components/Carte.tsx",
+          "lignes": "21-21",
+          "extrait": ""
+        }
+      }
+    },
+    {
+      "id": "LIENS:2",
+      "images": [],
+      "cible": {
+        "constat": "RGAA-3.2",
+        "exemple": 2,
+        "fichier": "src/pages/Projets.tsx",
+        "ligne": 88
+      },
+      "contexte": {
+        "a": {
+          "fichier": null,
+          "lignes": null,
+          "extrait": "RGAA-3.2, exemple 2\n<p class=\"maj text-gray-400\">\ntexte : Mis à jour…\nvaleur : A3A8AE sur FFFFFF : 2,38 pour 4,5"
+        },
+        "b": {
+          "fichier": "src/pages/Projets.tsx",
+          "lignes": "88-88",
+          "extrait": ""
+        }
+      }
+    },
+    {
+      "id": "LIENS:3",
+      "images": [],
+      "cible": {
+        "constat": "RGAA-3.2",
+        "exemple": 3,
+        "fichier": "src/pages/Index.tsx",
+        "ligne": 42
+      },
+      "contexte": {
+        "a": {
+          "fichier": null,
+          "lignes": null,
+          "extrait": "RGAA-3.2, exemple 3\n<p class=\"maj text-gray-400\">\ntexte : Mis à jour…\nvaleur : 9AA0A6 sur FFFFFF : 2,61 pour 4,5"
+        },
+        "b": {
+          "fichier": "src/pages/Index.tsx",
+          "lignes": "42-42",
+          "extrait": ""
+        }
+      }
+    },
+    {
+      "id": "LIENS:4",
+      "images": [],
+      "cible": {
+        "constat": "RGAA-3.2",
+        "exemple": 4,
+        "fichier": "src/pages/Index.tsx",
+        "ligne": 51
+      },
+      "contexte": {
+        "a": {
+          "fichier": null,
+          "lignes": null,
+          "extrait": "RGAA-3.2, exemple 4\n<p class=\"maj text-gray-400\">\ntexte : Mis à jour…\nvaleur : A3A8AE sur FFFFFF : 2,38 pour 4,5"
+        },
+        "b": {
+          "fichier": "src/pages/Index.tsx",
+          "lignes": "51-51",
+          "extrait": ""
+        }
+      }
+    }
+  ],
+  "sceau": "07700633"
+}

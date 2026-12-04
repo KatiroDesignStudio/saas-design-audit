@@ -1,0 +1,32 @@
+{
+  "description": "Chiffres comptés à la main avant le code. Gravités selon tests/aide/referentiel-code/.",
+  "pile": { "cadriciel": "html-css", "tailwind": null, "shadcn": false, "couverture": "complet" },
+  "fichiers": { "comptes": 5, "atteints": 5, "tests": 0 },
+  "tokens": { "couleur": 0, "rayon": 0, "police": 0, "espacement": 0 },
+  "occurrences": {
+    "couleur": { "role": 0, "echelle": 0, "enDur": 7, "graphiques": 0 },
+    "typo": { "role": 0, "echelle": 0, "enDur": 2 },
+    "espacement": { "role": 0, "echelle": 0, "enDur": 3 },
+    "rayon": { "role": 0, "echelle": 0, "enDur": 2 },
+    "ombre": { "role": 0, "echelle": 0, "enDur": 1 }
+  },
+  "regles": {
+    "CODE-TAUX-RELIE": { "valeurSeuil": 0, "statut": "ecart", "gravite": "mineur", "architecture": "sans-token" },
+    "CODE-COULEURS-EN-DUR": { "valeurSeuil": 7, "statut": "ecart", "gravite": "mineur", "distinctes": ["0055CC", "0056CC", "333333", "DDDDDD", "FFFFFF"], "groupes": 4 },
+    "CODE-STYLES-INLINE": { "statiques": 1, "dynamiques": 0, "statut": "sans-ecart" },
+    "CODE-THEME-SOMBRE": { "statut": "non-applicable" },
+    "CODE-COUT-COULEUR-PRINCIPALE": { "statut": "indetermine", "topologie": "inconnu" },
+    "CODE-COUT-ARRONDI-BOUTONS": { "statut": "sans-ecart", "valeur": { "fichiers": 2, "sites": 2, "topologie": "peu-de-points", "tousFichiers": 2 } },
+    "CODE-COUT-POLICE": { "statut": "sans-ecart", "valeur": { "fichiers": 1, "sites": 1, "topologie": "un-point", "tousFichiers": 1 } },
+    "CODE-COUT-MODE-SOMBRE": { "statut": "ecart", "gravite": "mineur", "valeur": { "fichiers": 5, "sites": 8, "topologie": "disperse", "tousFichiers": 5 }, "aCreer": ["variables-sombres"] },
+    "CODE-COUT-FOCUS": { "statut": "sans-ecart", "valeur": { "fichiers": 1, "sites": 1, "topologie": "un-point", "tousFichiers": 1 }, "outlineSansRemplacant": [["css/base.css", 15]] }
+  },
+  "avecPrimaire": {
+    "primaire": "#0055CC",
+    "CODE-COUT-COULEUR-PRINCIPALE": {
+      "statut": "ecart", "gravite": "mineur",
+      "valeur": { "fichiers": 4, "sites": 4, "topologie": "disperse", "tousFichiers": 4 },
+      "reference": { "source": "parametre", "nom": "--primaire", "valeur": "0055CC" }
+    }
+  }
+}

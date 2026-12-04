@@ -1,0 +1,11 @@
+{
+  "name": "saas-design-audit-depot",
+  "private": true,
+  "description": "Tests du plugin saas-design-audit (scripts et hooks).",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.2"
+  }
+}

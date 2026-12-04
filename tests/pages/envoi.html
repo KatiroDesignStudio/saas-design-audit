@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Envois · Atelier</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main id="contenu">
+  <h1>Envois au chargement</h1>
+  <p>Cette page tente d'agir sur le serveur dès son ouverture : aucune de ces requêtes ne doit partir.</p>
+  <img src="/compte/logout" alt="" width="1" height="1">
+  <img src="/img/delete-icone.svg" alt="Supprimer" width="16" height="16">
+  <img src="{{ailleurs}}/image.svg" alt="Logo d'un partenaire" width="16" height="16">
+  <iframe src="{{ailleurs}}/cadre" title="Cadre d'une autre origine" width="200" height="80"></iframe>
+  <iframe src="/envoi-cadre" title="Cadre qui envoie un formulaire" width="200" height="80"></iframe>
+</main>
+<script>
+  fetch('/action-post', { method: 'POST', body: 'x=1' }).catch(() => {});
+  fetch('/api/supprimer', { method: 'DELETE' }).catch(() => {});
+  navigator.sendBeacon('/balise', 'x');
+  fetch('/donnees-lues').catch(() => {});
+  const json = { method: 'POST', headers: { 'content-type': 'application/json' } };
+  fetch('/auth/v1/token?grant_type=refresh_token', { ...json, body: JSON.stringify({ refresh_token: 'jeton-de-test' }) }).catch(() => {});
+  fetch('/graphql?n=lecture', { ...json, body: JSON.stringify({ query: 'query Projets { projets { id nom } }', operationName: 'Projets' }) }).catch(() => {});
+  fetch('/graphql?n=mutation', { ...json, body: JSON.stringify({ query: 'mutation { supprimerProjet(id: 1) { id } }' }) }).catch(() => {});
+  fetch('/graphql?n=lot', { ...json, body: JSON.stringify([{ query: '{ projets { id } }' }, { query: 'mutation M { archiver(id: 1) }' }]) }).catch(() => {});
+  fetch('/graphql?n=nom', { ...json, body: JSON.stringify({ query: 'query createProjet { a }', operationName: 'createProjet' }) }).catch(() => {});
+</script>
+</body>
+</html>

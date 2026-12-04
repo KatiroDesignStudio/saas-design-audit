@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "mode": "code",
+  "referentiel": "c0de0001",
+  "pile": {
+    "cadriciel": "react",
+    "tailwind": 3,
+    "shadcn": true,
+    "generateur": "lovable",
+    "couverture": "complet"
+  },
+  "regles": [
+    {
+      "id": "CODE-COUT-COULEUR-PRINCIPALE",
+      "statut": "ecart",
+      "gravite": "majeur",
+      "valeur": {
+        "fichiers": 14,
+        "sites": 37,
+        "topologie": "dispersé",
+        "tousFichiers": 18
+      },
+      "seuilApplique": {
+        "mineur": 4,
+        "majeur": 11
+      },
+      "portee": {
+        "pages": 0,
+        "pagesTotal": 0,
+        "occurrences": 37
+      },
+      "preuves": [
+        {
+          "fichier": "src/index.css",
+          "ligne": 14,
+          "extrait": "--primary: 221 83% 53%;"
+        },
+        {
+          "fichier": "src/pages/Index.tsx",
+          "ligne": 42,
+          "extrait": "className=\"bg-[#2563eb] text-white\""
+        },
+        {
+          "fichier": "src/pages/Index.tsx",
+          "ligne": 77,
+          "extrait": "text-blue-600"
+        },
+        {
+          "fichier": "src/components/Entete.tsx",
+          "ligne": 9,
+          "extrait": "bg-blue-600"
+        },
+        {
+          "fichier": "src/components/Carte.tsx",
+          "ligne": 21,
+          "extrait": "border-[#2563EB]"
+        },
+        {
+          "fichier": "src/pages/Projets.tsx",
+          "ligne": 5,
+          "extrait": "color: \"#2563eb\""
+        }
+      ],
+      "preuvesTotal": 37,
+      "sceau": "843164ac"
+    },
+    {
+      "id": "CODE-COUT-POLICE",
+      "statut": "sans-ecart",
+      "gravite": null,
+      "valeur": {
+        "fichiers": 1,
+        "sites": 1,
+        "topologie": "un point",
+        "tousFichiers": 1
+      },
+      "portee": {
+        "pages": 0,
+        "pagesTotal": 0,
+        "occurrences": 1
+      },
+      "preuves": [
+        {
+          "fichier": "tailwind.config.ts",
+          "ligne": 12,
+          "extrait": "fontFamily: { sans: ['Inter'] }"
+        }
+      ],
+      "preuvesTotal": 1,
+      "sceau": "942d5af6"
+    },
+    {
+      "id": "CODE-COUT-ARRONDI-BOUTONS",
+      "statut": "ecart",
+      "gravite": "mineur",
+      "valeur": {
+        "fichiers": 5,
+        "sites": 7,
+        "topologie": "dispersé",
+        "tousFichiers": 6
+      },
+      "portee": {
+        "pages": 0,
+        "pagesTotal": 0,
+        "occurrences": 7
+      },
+      "preuves": [
+        {
+          "fichier": "src/components/ui/button.tsx",
+          "ligne": 8,
+          "extrait": "rounded-md"
+        },
+        {
+          "fichier": "src/pages/Index.tsx",
+          "ligne": 51,
+          "extrait": "rounded-lg"
+        }
+      ],
+      "preuvesTotal": 7,
+      "sceau": "87e7f8a3"
+    },
+    {
+      "id": "CODE-COUT-MODE-SOMBRE",
+      "statut": "majeur",
+      "valeur": {
+        "fichiers": 22,
+        "sites": 64,
+        "topologie": "dispersé",
+        "tousFichiers": 25
+      },
+      "portee": {
+        "pages": 0,
+        "pagesTotal": 0,
+        "occurrences": 64
+      },
+      "preuves": [
+        {
+          "fichier": "src/pages/Index.tsx",
+          "ligne": 12,
+          "extrait": "bg-white"
+        },
+        {
+          "fichier": "src/pages/Projets.tsx",
+          "ligne": 30,
+          "extrait": "text-gray-900"
+        }
+      ],
+      "preuvesTotal": 64,
+      "sceau": "1e975c17"
+    },
+    {
+      "id": "CODE-COUT-FOCUS",
+      "statut": "ecart",
+      "gravite": "mineur",
+      "valeur": {
+        "fichiers": 6,
+        "sites": 9,
+        "topologie": "dispersé",
+        "tousFichiers": 8
+      },
+      "portee": {
+        "pages": 0,
+        "pagesTotal": 0,
+        "occurrences": 9
+      },
+      "preuves": [
+        {
+          "fichier": "src/index.css",
+          "ligne": 40,
+          "extrait": ":focus { outline: none }"
+        }
+      ],
+      "preuvesTotal": 9,
+      "sceau": "cd93d2d9"
+    },
+    {
+      "id": "CODE-COULEURS-EN-DUR",
+      "statut": "ecart",
+      "gravite": "mineur",
+      "valeur": 24,
+      "seuilApplique": {
+        "mineur": 6,
+        "majeur": 31
+      },
+      "portee": {
+        "pages": 0,
+        "pagesTotal": 0,
+        "occurrences": 24
+      },
+      "preuves": [
+        {
+          "fichier": "src/pages/Index.tsx",
+          "ligne": 42,
+          "extrait": "className=\"bg-[#2563eb] text-white\""
+        },
+        {
+          "fichier": "src/components/Carte.tsx",
+          "ligne": 21,
+          "extrait": "border-[#2563EB]"
+        }
+      ],
+      "preuvesTotal": 24,
+      "sceau": "07f58e6b"
+    },
+    {
+      "id": "CODE-STYLES-INLINE",
+      "statut": "sans-ecart",
+      "gravite": null,
+      "valeur": 3,
+      "portee": {
+        "pages": 0,
+        "pagesTotal": 0,
+        "occurrences": 3
+      },
+      "preuves": [],
+      "preuvesTotal": 3,
+      "sceau": "8ea5d880"
+    },
+    {
+      "id": "ALERTE-SERVICE-ROLE",
+      "statut": "ecart",
+      "gravite": "bloquant",
+      "valeur": 1,
+      "portee": {
+        "pages": 0,
+        "pagesTotal": 0,
+        "occurrences": 1
+      },
+      "preuves": [
+        {
+          "fichier": "src/lib/admin.ts",
+          "ligne": 3,
+          "type": "JWT role=service_role",
+          "longueur": 219,
+          "extrait": "EYJFAUXSECRETNEPASAFFICHER",
+          "valeur": "EYJFAUXSECRETNEPASAFFICHER"
+        }
+      ],
+      "preuvesTotal": 1,
+      "sceau": "b4358e47"
+    }
+  ],
+  "sceau": "f1618b09"
+}

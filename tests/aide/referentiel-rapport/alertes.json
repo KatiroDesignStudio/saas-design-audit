@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "domaine": "alertes",
+  "regles": [
+    {
+      "id": "ALERTE-SERVICE-ROLE", "domaine": "alertes", "mode": "mesure", "stabilite": "texte",
+      "actif": true, "calibre": false, "conditions": null,
+      "seuils": { "unite": "occurrences", "sens": "plus-est-pire", "conseil": null, "mineur": null, "majeur": null, "bloquant": 1 },
+      "graviteMax": "bloquant", "juge": null,
+      "lecteur": {
+        "titre": "Une clé Supabase de type service_role semble présente dans le code envoyé au navigateur",
+        "valeur": "Indice à vérifier dans {fichier}, ligne {ligne} : {type}.",
+        "pourquoi": null,
+        "queFaire": "Faites vérifier par une personne compétente avant toute mise en ligne."
+      },
+      "sources": [], "rgaa": null, "wcag": null, "fauxPositifs": null
+    }
+  ]
+}

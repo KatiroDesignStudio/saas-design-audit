@@ -1,0 +1,16 @@
+body {
+  font-family: Georgia, serif;
+  color: #333333;
+  margin: 0;
+}
+
+button {
+  border-radius: 4px;
+  background: #0055cc;
+  color: #ffffff;
+  padding: 8px 16px;
+}
+
+:focus {
+  outline: none;
+}

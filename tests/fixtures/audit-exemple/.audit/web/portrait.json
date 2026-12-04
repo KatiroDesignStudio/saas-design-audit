@@ -1,0 +1,430 @@
+{
+  "version": 1,
+  "pages": {
+    "auditees": 4,
+    "vues": [
+      "desktop",
+      "mobile"
+    ]
+  },
+  "couleurs": {
+    "distinctes": 15,
+    "presquePareilles": 2,
+    "texte": [
+      {
+        "hex": "1A1A1A",
+        "occurrences": 212,
+        "pages": 4,
+        "groupe": "g1",
+        "neutre": true,
+        "defautNavigateur": false
+      },
+      {
+        "hex": "6B7280",
+        "occurrences": 40,
+        "pages": 4,
+        "groupe": "g2",
+        "neutre": true,
+        "defautNavigateur": false
+      },
+      {
+        "hex": "9AA0A6",
+        "occurrences": 12,
+        "pages": 3,
+        "groupe": "g3",
+        "neutre": true,
+        "defautNavigateur": false
+      },
+      {
+        "hex": "2563EB",
+        "occurrences": 30,
+        "pages": 4,
+        "groupe": "g4",
+        "neutre": false,
+        "defautNavigateur": false
+      },
+      {
+        "hex": "2463EA",
+        "occurrences": 4,
+        "pages": 1,
+        "groupe": "g4",
+        "neutre": false,
+        "defautNavigateur": false
+      },
+      {
+        "hex": "0000EE",
+        "occurrences": 2,
+        "pages": 1,
+        "groupe": "g5",
+        "neutre": false,
+        "defautNavigateur": true
+      },
+      {
+        "hex": "B91C1C",
+        "occurrences": 3,
+        "pages": 1,
+        "groupe": "g6",
+        "neutre": false,
+        "defautNavigateur": false
+      }
+    ],
+    "fond": [
+      {
+        "hex": "FFFFFF",
+        "occurrences": 88,
+        "pages": 4,
+        "groupe": "g7",
+        "neutre": true,
+        "defautNavigateur": false
+      },
+      {
+        "hex": "F9FAFB",
+        "occurrences": 40,
+        "pages": 4,
+        "groupe": "g8",
+        "neutre": true,
+        "defautNavigateur": false
+      },
+      {
+        "hex": "F3F4F6",
+        "occurrences": 22,
+        "pages": 3,
+        "groupe": "g9",
+        "neutre": true,
+        "defautNavigateur": false
+      },
+      {
+        "hex": "2563EB",
+        "occurrences": 25,
+        "pages": 4,
+        "groupe": "g4",
+        "neutre": false,
+        "defautNavigateur": false
+      },
+      {
+        "hex": "2463EA",
+        "occurrences": 3,
+        "pages": 1,
+        "groupe": "g4",
+        "neutre": false,
+        "defautNavigateur": false
+      },
+      {
+        "hex": "FEF2F2",
+        "occurrences": 2,
+        "pages": 1,
+        "groupe": "g10",
+        "neutre": false,
+        "defautNavigateur": false
+      }
+    ],
+    "bordure": [
+      {
+        "hex": "E5E7EB",
+        "occurrences": 61,
+        "pages": 4,
+        "groupe": "g11",
+        "neutre": true,
+        "defautNavigateur": false
+      },
+      {
+        "hex": "E4E7EB",
+        "occurrences": 5,
+        "pages": 2,
+        "groupe": "g11",
+        "neutre": true,
+        "defautNavigateur": false
+      },
+      {
+        "hex": "D1D5DB",
+        "occurrences": 18,
+        "pages": 3,
+        "groupe": "g12",
+        "neutre": true,
+        "defautNavigateur": false
+      }
+    ],
+    "groupes": [
+      {
+        "id": "g11",
+        "representant": "E5E7EB",
+        "membres": [
+          "E5E7EB",
+          "E4E7EB"
+        ],
+        "deMax": 0.3
+      },
+      {
+        "id": "g4",
+        "representant": "2563EB",
+        "membres": [
+          "2563EB",
+          "2463EA"
+        ],
+        "deMax": 0.41
+      }
+    ]
+  },
+  "typo": {
+    "tailles": [
+      {
+        "px": 30,
+        "occurrences": 4,
+        "pages": 4,
+        "horsEchelle": false,
+        "exemple": "Vos projets"
+      },
+      {
+        "px": 24,
+        "occurrences": 9,
+        "pages": 4,
+        "horsEchelle": false,
+        "exemple": "Réglages du compte"
+      },
+      {
+        "px": 20,
+        "occurrences": 14,
+        "pages": 3,
+        "horsEchelle": false,
+        "exemple": "Activité récente"
+      },
+      {
+        "px": 16,
+        "occurrences": 96,
+        "pages": 4,
+        "horsEchelle": false,
+        "exemple": "Créez votre premier projet"
+      },
+      {
+        "px": 14,
+        "occurrences": 180,
+        "pages": 4,
+        "horsEchelle": false,
+        "exemple": "Dernière mise à jour il y a 2 jours"
+      },
+      {
+        "px": 13,
+        "occurrences": 22,
+        "pages": 2,
+        "horsEchelle": true,
+        "exemple": "Mis à jour par Camille"
+      },
+      {
+        "px": 12,
+        "occurrences": 31,
+        "pages": 4,
+        "horsEchelle": false,
+        "exemple": "Brouillon"
+      }
+    ],
+    "familles": {
+      "Inter": 281,
+      "system-ui": 4
+    },
+    "graisses": {
+      "400": 250,
+      "500": 40,
+      "600": 31
+    },
+    "interlignes": {
+      "20": 150,
+      "24": 80
+    },
+    "echelle": {
+      "type": "modulaire",
+      "ratio": 1.25
+    }
+  },
+  "espacements": {
+    "base": 4,
+    "valeurs": [
+      {
+        "px": 4,
+        "occurrences": 60,
+        "horsEchelle": false
+      },
+      {
+        "px": 8,
+        "occurrences": 120,
+        "horsEchelle": false
+      },
+      {
+        "px": 12,
+        "occurrences": 44,
+        "horsEchelle": false
+      },
+      {
+        "px": 13,
+        "occurrences": 3,
+        "horsEchelle": true
+      },
+      {
+        "px": 16,
+        "occurrences": 90,
+        "horsEchelle": false
+      },
+      {
+        "px": 18,
+        "occurrences": 5,
+        "horsEchelle": true
+      },
+      {
+        "px": 22,
+        "occurrences": 2,
+        "horsEchelle": true
+      },
+      {
+        "px": 24,
+        "occurrences": 38,
+        "horsEchelle": false
+      },
+      {
+        "px": 32,
+        "occurrences": 20,
+        "horsEchelle": false
+      },
+      {
+        "px": 48,
+        "occurrences": 8,
+        "horsEchelle": false
+      }
+    ]
+  },
+  "rayons": [
+    {
+      "px": 4,
+      "occurrences": 9
+    },
+    {
+      "px": 6,
+      "occurrences": 14
+    },
+    {
+      "px": 8,
+      "occurrences": 20
+    },
+    {
+      "px": 999,
+      "occurrences": 6
+    }
+  ],
+  "ombres": [
+    {
+      "valeur": "0 1px 2px 000000 5%",
+      "occurrences": 9
+    },
+    {
+      "valeur": "0 4 12 0 0000001A",
+      "occurrences": 3
+    }
+  ],
+  "composants": [
+    {
+      "type": "bouton",
+      "groupe": "S1",
+      "planche": "captures/planches/S1.webp",
+      "classes": [
+        {
+          "id": "T1",
+          "occurrences": 40,
+          "pages": 4,
+          "categorie": "reference",
+          "differences": [],
+          "extrait": "captures/composants/T1.png"
+        },
+        {
+          "id": "T2",
+          "occurrences": 18,
+          "pages": 3,
+          "categorie": "variante",
+          "differences": [
+            {
+              "propriete": "fond",
+              "valeur": "#FFFFFF",
+              "reference": "#2563EB"
+            }
+          ],
+          "extrait": "captures/composants/T2.png"
+        },
+        {
+          "id": "T3",
+          "occurrences": 3,
+          "pages": 2,
+          "categorie": "presque-pareil",
+          "differences": [
+            {
+              "propriete": "rayon",
+              "valeur": "6px",
+              "reference": "8px"
+            }
+          ],
+          "extrait": "captures/composants/T3.png"
+        },
+        {
+          "id": "T4",
+          "occurrences": 2,
+          "pages": 1,
+          "categorie": "presque-pareil",
+          "differences": [
+            {
+              "propriete": "hauteur",
+              "valeur": "38px",
+              "reference": "40px"
+            },
+            {
+              "propriete": "fond",
+              "valeur": "#2463EA",
+              "reference": "#2563EB"
+            }
+          ],
+          "extrait": "captures/composants/T4.png"
+        }
+      ]
+    },
+    {
+      "type": "champ",
+      "groupe": "S2",
+      "planche": null,
+      "classes": [
+        {
+          "id": "T5",
+          "occurrences": 22,
+          "pages": 3,
+          "categorie": "reference",
+          "differences": [],
+          "extrait": "captures/composants/T5.png"
+        },
+        {
+          "id": "T6",
+          "occurrences": 4,
+          "pages": 1,
+          "categorie": "presque-pareil",
+          "differences": [
+            {
+              "propriete": "hauteur",
+              "valeur": "36px",
+              "reference": "40px"
+            },
+            {
+              "propriete": "rayon",
+              "valeur": "4px",
+              "reference": "6px"
+            }
+          ],
+          "extrait": "captures/composants/T6.png"
+        }
+      ]
+    }
+  ],
+  "fiabilite": {
+    "policesSysteme": [
+      "P004/mobile"
+    ],
+    "bandeaux": [
+      "didomi"
+    ],
+    "zonesMouvantes": 1,
+    "vuesNonMesurees": []
+  },
+  "sceau": "ebc6a921"
+}

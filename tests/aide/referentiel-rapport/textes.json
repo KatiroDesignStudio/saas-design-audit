@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "rapport": {
+    "titre": "Relevé de l'interface de {site}",
+    "perimetre": "{pages} pages, {vues}, {connexion}"
+  },
+  "connexion": { "aucune": "sans connexion", "compte-test": "avec un compte de test" },
+  "avertissements": {
+    "accessibilite": "Ce document est un relevé automatisé d'indices d'accessibilité. Il ne constitue pas un audit de conformité au RGAA et ne permet ni de déclarer ni de contester la conformité du site (totalement, partiellement ou non conforme). Seule une évaluation selon la méthode officielle du RGAA, menée sur un échantillon de pages et sur l'ensemble des critères, y compris par des tests manuels, peut fonder une déclaration d'accessibilité. Ce relevé examine tout ou partie de {criteres} critères sur 106 ; les autres ne sont pas vérifiables par script. L'absence d'anomalie détectée ne signifie pas que le critère est respecté.",
+    "couts": "Estimation par lecture du texte du code, sans compilation. Les chiffres portent sur les fichiers atteints depuis un point d'entrée ; la liste permet de les vérifier à la main.",
+    "budgetImages": "Le rapport dépasserait 15 Mo ou {images} images : seuls les 5 premiers exemples de chaque constat sont illustrés.",
+    "fichierManquant": "Fichier absent : {fichier}. Les parties du rapport qui en dépendent sont vides.",
+    "regleInconnue": "La règle {id} est absente du référentiel : elle est affichée avec son identifiant seul.",
+    "aVerifier": "Les deux passes de jugement ne donnent pas la même réponse : ce candidat est à vérifier par une personne, ce n'est pas un écart."
+  },
+  "encarts": {
+    "portrait": "L'inventaire de ce qui s'affiche réellement, sans verdict : la base d'un avant, après honnête.",
+    "quasiDoublon": "à l'œil, la même couleur",
+    "defautNavigateur": "couleur par défaut du navigateur",
+    "tokenUnique": "Avec un token unique, ce serait 1 fichier.",
+    "alertes": "Hors périmètre de cet audit design. Un script a repéré des indices à vérifier. Ce n'est pas une analyse de sécurité. Le script ne voit ni l'historique git, ni la configuration réelle de Supabase, ni les secrets de l'hébergeur.",
+    "fiabilite": "Ces mesures se refont à l'identique sur le même état du site. Ce qui peut varier d'un lancement à l'autre est listé ici.",
+    "ecrituresBloquees": "{n} requêtes d'écriture ont été bloquées pendant la collecte, pour ne rien modifier dans l'outil : certaines données peuvent manquer sur les captures.",
+    "nonVerifie": "Ce relevé ne voit que ce qui s'affiche sans agir sur l'outil. Voici ce qui n'a pas pu être vérifié, et pourquoi.",
+    "horsV1": "Les états qui demandent une action (envoi de formulaire, confirmation, chargement lent) ne sont pas observés dans cette version.",
+    "aucunEcart": "Aucun écart relevé par le script.",
+    "causeNonRetrouvee": "Cause non retrouvée dans le dépôt.",
+    "methode": {
+      "mesure": "Le script mesure une valeur dans la page et la compare à un seuil.",
+      "deduit": "Le script compare les pages entre elles et relève ce qui change.",
+      "juge": "Deux passes répondent à une grille fermée sur capture ; un désaccord donne « à vérifier »."
+    },
+    "liens": {
+      "certain": "lu directement dans un attribut de source ou un identifiant unique.",
+      "probable": "retrouvé par le texte, les classes ou la déclaration d'auteur.",
+      "candidat": "même valeur seulement, jamais présenté comme une cause."
+    }
+  },
+  "stabilites": {
+    "styles": "Valeurs calculées par le navigateur : identiques d'un lancement à l'autre.",
+    "geometrie": "Positions et tailles : peuvent bouger d'un système à l'autre.",
+    "pixels": "Lu dans la capture : sensible aux polices et au rendu.",
+    "texte": "Lu dans le texte du code, sans l'exécuter."
+  }
+}

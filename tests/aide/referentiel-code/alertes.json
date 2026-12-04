@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "domaine": "alertes",
+  "description": "Référentiel de test du mode code, figé pour les tests (indépendant du référentiel réel).",
+  "regles": [
+    {
+      "id": "ALERTE-SERVICE-ROLE",
+      "domaine": "alertes",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": null,
+        "bloquant": 1
+      },
+      "graviteMax": "bloquant",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test ALERTE-SERVICE-ROLE",
+        "valeur": "{occurrences} indices relevés",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "ALERTE-CLE-API",
+      "domaine": "alertes",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "occurrences",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": null,
+        "bloquant": 1
+      },
+      "graviteMax": "bloquant",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test ALERTE-CLE-API",
+        "valeur": "{occurrences} indices relevés",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "ALERTE-ENV-COMMITE",
+      "domaine": "alertes",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "niveau",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": 2,
+        "niveaux": {
+          "1": "Un fichier .env est suivi par git.",
+          "2": "Ce fichier .env contient aussi un indice de l'une des deux alertes précédentes."
+        }
+      },
+      "graviteMax": "bloquant",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test ALERTE-ENV-COMMITE",
+        "valeur": "{occurrences} fichiers relevés",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    },
+    {
+      "id": "ALERTE-RLS-ABSENTE",
+      "domaine": "alertes",
+      "mode": "mesure",
+      "stabilite": "texte",
+      "actif": true,
+      "calibre": true,
+      "conditions": null,
+      "seuils": {
+        "unite": "tables",
+        "sens": "plus-est-pire",
+        "conseil": null,
+        "mineur": null,
+        "majeur": 1,
+        "bloquant": null
+      },
+      "graviteMax": "majeur",
+      "juge": null,
+      "lecteur": {
+        "titre": "Test ALERTE-RLS-ABSENTE",
+        "valeur": "{occurrences} tables relevées",
+        "pourquoi": "Test.",
+        "queFaire": "Test."
+      },
+      "sources": [],
+      "rgaa": null,
+      "wcag": null,
+      "fauxPositifs": null
+    }
+  ]
+}
