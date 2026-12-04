@@ -133,7 +133,7 @@ test('reprise : seules les vues ok ou refusées sont faites ; erreur et session 
     assert.equal(verifier(dossier, { vues: ['desktop'], pages: ['P001', 'P002'] }).complet, true);
     assert.equal(lancer('verifier.mjs', ['--audit', dossier, '--vues', 'desktop']).status, 1);
   } finally {
-    rmSync(dossier, { recursive: true, force: true });
+    rmSync(dossier, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 });
 
@@ -148,7 +148,7 @@ test('--pages avec un identifiant absent : erreur d\'usage (code 2) qui le nomme
       assert.match(r.stderr, /P999/);
     }
   } finally {
-    rmSync(dossier, { recursive: true, force: true });
+    rmSync(dossier, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 });
 
@@ -162,7 +162,7 @@ test('erreurs d\'option des scripts web : code 2', () => {
     assert.equal(lancer('agreger.mjs', ['--audit', dossier]).status, 2);
     assert.equal(lancer('chrome.mjs', ['autre']).status, 2);
   } finally {
-    rmSync(dossier, { recursive: true, force: true });
+    rmSync(dossier, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 });
 
@@ -208,7 +208,7 @@ before(async () => {
 after(async () => {
   if (serveur) await serveur.fermer();
   if (autre) await autre.fermer();
-  if (racine) rmSync(racine, { recursive: true, force: true });
+  if (racine) rmSync(racine, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 });
 
 const lireVue = (id, suffixe = '') => JSON.parse(readFileSync(join(racine, '.audit', 'web', 'pages', id, `desktop${suffixe}.json`), 'utf8'));

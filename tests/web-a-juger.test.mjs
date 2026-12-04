@@ -48,7 +48,7 @@ before(async () => {
 
 after(async () => {
   if (serveur) await serveur.fermer();
-  if (racine) rmSync(racine, { recursive: true, force: true });
+  if (racine) rmSync(racine, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 });
 
 test('ERG-HIER-REGARD : la planche numérote 1 à 4 les éléments que la grille compare à T et à P', { skip: sauter }, () => {

@@ -68,7 +68,7 @@ before(async () => {
 
 after(async () => {
   if (serveur) await serveur.fermer();
-  if (racine) rmSync(racine, { recursive: true, force: true });
+  if (racine) rmSync(racine, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 });
 
 test('la collecte produit chaque vue demandée, sans erreur ni vue instable', { skip: sauter }, () => {

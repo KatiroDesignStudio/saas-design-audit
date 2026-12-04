@@ -66,7 +66,7 @@ test('agrégation synthétique : statuts, sceaux, règle non implémentée, aucu
     assert.equal(parId['TXT-JARGON-TECHNIQUE'].statut, 'non-applicable', 'public non déclaré : condition non remplie');
     assert.ok(sceauValide(lire(dossier, 'portrait.json')));
   } finally {
-    rmSync(dossier, { recursive: true, force: true });
+    rmSync(dossier, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 });
 
@@ -86,7 +86,7 @@ test('conditions de l\'audit et candidats à juger', async () => {
     assert.ok(existsSync(join(dossier, 'web', aJuger.candidats[0].images[0])), 'recadrage de la zone vide absent');
     assert.equal(parId['ERG-HIER-REGARD'].statut, 'a-juger', 'titre principal au premier écran : planche de regard demandée');
   } finally {
-    rmSync(dossier, { recursive: true, force: true });
+    rmSync(dossier, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 });
 
@@ -100,7 +100,7 @@ test('une agrégation relancée retire les fichiers à juger d\'une règle qui n
     assert.ok(!existsSync(ancien), 'fichier à juger périmé encore présent');
     for (const regle of Object.keys(r.aJuger)) assert.ok(existsSync(join(dossier, 'web', 'a-juger', `${regle}.json`)), regle);
   } finally {
-    rmSync(dossier, { recursive: true, force: true });
+    rmSync(dossier, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 });
 
@@ -118,7 +118,7 @@ test('une règle en erreur sort en non-mesurable, listée dans erreurs, et le co
     assert.equal(sortie.status, 0, sortie.stderr);
     assert.ok(JSON.parse(sortie.stdout).erreurs.some((e) => e.startsWith('TXT-ERREUR-CODE-TECHNIQUE')));
   } finally {
-    rmSync(dossier, { recursive: true, force: true });
+    rmSync(dossier, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 });
 
@@ -139,6 +139,6 @@ test('portrait.json scellé sans rien de la machine ; navigateur et système dan
     assert.deepEqual(diag.famillesSysteme, ['Helvetica']);
     assert.equal(diag.ecrituresBloquees, 4);
   } finally {
-    rmSync(dossier, { recursive: true, force: true });
+    rmSync(dossier, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 });
