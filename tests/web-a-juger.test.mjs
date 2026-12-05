@@ -4,11 +4,12 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demarrerServeur } from './aide/serveur.mjs';
+import { supprimerDossier } from './aide/menage.mjs';
 import { trouverChrome } from '../plugins/saas-design-audit/scripts/web/chrome.mjs';
 import { decouvrir } from '../plugins/saas-design-audit/scripts/web/decouvrir.mjs';
 import { collecter } from '../plugins/saas-design-audit/scripts/web/collecter.mjs';
@@ -48,7 +49,7 @@ before(async () => {
 
 after(async () => {
   if (serveur) await serveur.fermer();
-  if (racine) rmSync(racine, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  if (racine) await supprimerDossier(racine);
 });
 
 test('ERG-HIER-REGARD : la planche numérote 1 à 4 les éléments que la grille compare à T et à P', { skip: sauter }, () => {

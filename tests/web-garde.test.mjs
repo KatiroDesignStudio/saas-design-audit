@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demarrerServeur } from './aide/serveur.mjs';
+import { supprimerDossier } from './aide/menage.mjs';
 import { sceller, versionSuffisante } from '../plugins/saas-design-audit/scripts/lib/commun.mjs';
 import { estInterdite, motifRefus } from '../plugins/saas-design-audit/scripts/web/garde.mjs';
 import { ecrituresBloquees, estLotLecturesGraphql, estRenouvellement } from '../plugins/saas-design-audit/scripts/web/lectures-post.mjs';
@@ -221,7 +222,7 @@ before(async () => {
 after(async () => {
   if (serveur) await serveur.fermer();
   if (autre) await autre.fermer();
-  if (racine) rmSync(racine, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  if (racine) await supprimerDossier(racine);
 });
 
 const lireVue = (id, suffixe = '') => JSON.parse(readFileSync(join(racine, '.audit', 'web', 'pages', id, `desktop${suffixe}.json`), 'utf8'));
