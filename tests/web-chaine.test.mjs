@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demarrerServeur } from './aide/serveur.mjs';
-import { supprimerDossier } from './aide/menage.mjs';
+import { supprimerDossierChrome as supprimerDossier } from '../plugins/saas-design-audit/scripts/web/chrome.mjs';
 import { trouverChrome } from '../plugins/saas-design-audit/scripts/web/chrome.mjs';
 import { decouvrir } from '../plugins/saas-design-audit/scripts/web/decouvrir.mjs';
 import { collecter } from '../plugins/saas-design-audit/scripts/web/collecter.mjs';

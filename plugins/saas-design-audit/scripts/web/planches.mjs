@@ -3,10 +3,11 @@
 // Aucune page auditée n'est ouverte ici ; profil temporaire supprimé à la fin.
 
 import { esc } from '../lib/commun.mjs';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { decoderPng, encoderPng, recadrer } from './images.mjs';
+import { supprimerDossierChrome } from './chrome.mjs';
 import { ouvrirNavigateur } from './navigation.mjs';
 
 const LARGEUR_PLANCHE = 1200;
@@ -114,7 +115,9 @@ export async function produirePlanches(dossier, specs) {
     echecs.push(`navigateur : ${erreur.message}`);
   } finally {
     if (navigateur) await navigateur.fermer();
-    rmSync(profil, { recursive: true, force: true });
+    await supprimerDossierChrome(profil).catch((erreur) => {
+      process.stderr.write(`Profil temporaire des planches non supprimé (${profil}) : ${erreur.message}\n`);
+    });
   }
   return { faites, echecs };
 }

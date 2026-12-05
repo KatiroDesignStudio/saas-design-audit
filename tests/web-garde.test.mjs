@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demarrerServeur } from './aide/serveur.mjs';
-import { supprimerDossier } from './aide/menage.mjs';
+import { supprimerDossierChrome as supprimerDossier } from '../plugins/saas-design-audit/scripts/web/chrome.mjs';
 import { sceller, versionSuffisante } from '../plugins/saas-design-audit/scripts/lib/commun.mjs';
 import { estInterdite, motifRefus } from '../plugins/saas-design-audit/scripts/web/garde.mjs';
 import { ecrituresBloquees, estLotLecturesGraphql, estRenouvellement } from '../plugins/saas-design-audit/scripts/web/lectures-post.mjs';

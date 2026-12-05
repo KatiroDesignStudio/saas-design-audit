@@ -6,7 +6,7 @@ import { existsSync, readFileSync, rmSync, mkdirSync, readlinkSync, lstatSync } 
 import { homedir, platform } from 'node:os';
 import { join, delimiter } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ecrireJson, lireArguments, dossierAudit, sortirEnUsage, verifierNode } from '../lib/commun.mjs';
+import { ecrireJson, lireArguments, dossierAudit, pause, sortirEnUsage, verifierNode } from '../lib/commun.mjs';
 
 export const VERSION_MIN = 120;
 const DELAI_LANCEMENT = 20000;
@@ -148,6 +148,25 @@ export function arreterProcessus(processus) {
     });
     processus.kill('SIGTERM');
   });
+}
+
+/** Attente maximale pour supprimer un profil : sous Linux, des processus de Chrome y écrivent encore après la fermeture. */
+const SUPPRESSION_MAX_MS = 15000;
+const SUPPRESSION_PAS_MS = 500;
+const ERREURS_PASSAGERES = new Set(['ENOTEMPTY', 'EBUSY', 'EPERM']);
+
+/** Supprime un dossier où Chrome a écrit, en réessayant tant que l'erreur est passagère ; l'erreur finale remonte. */
+export async function supprimerDossierChrome(chemin) {
+  const fin = Date.now() + SUPPRESSION_MAX_MS;
+  for (;;) {
+    try {
+      rmSync(chemin, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      return;
+    } catch (erreur) {
+      if (!ERREURS_PASSAGERES.has(erreur.code) || Date.now() >= fin) throw erreur;
+      await pause(SUPPRESSION_PAS_MS);
+    }
+  }
 }
 
 /** Écrit web/navigateur.json (version, système) et le chemin dans navigateur.diag.json. */
