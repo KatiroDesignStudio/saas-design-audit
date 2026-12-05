@@ -2,7 +2,7 @@
 
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { sceller } from '../../lib/commun.mjs';
+import { pause, sceller } from '../../lib/commun.mjs';
 import { VUES, aller, evaluer, preparerVue, stabiliser } from '../navigation.mjs';
 import { capturerPleinePage, capturerPremierEcran, capturerSansTexte, HAUTEUR_MAX } from './captures.mjs';
 import { resumerContrastes } from './contrastes.mjs';
@@ -10,7 +10,6 @@ import { parcoursClavier } from './focus.mjs';
 import { completerElements } from './completer.mjs';
 import { ecrituresBloquees } from '../lectures-post.mjs';
 
-const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const ECART_RELEVES = 1500;
 const PLAFOND_PAS = 2000;
 
@@ -68,7 +67,7 @@ async function capturesEcran(onglet, vue, ctx, prefixe) {
 
 /** Mesures, captures brutes, contrastes et focus. */
 async function mesurer(onglet, vue, ctx, prefixe, exclus) {
-  const brut = await evaluer(onglet, `__sda.mesurer(${JSON.stringify({ exclus })})`, 120000);
+  const brut = await evaluer(onglet, `__sda.mesurer(${JSON.stringify({ exclus, motsAide: ctx.motsAide })})`, 120000);
   const pleine = await capturerPleinePage(onglet, vue, brut.hauteurDoc);
   const sansTexte = await capturerSansTexte(onglet, vue, brut.hauteurDoc);
   writeFileSync(join(ctx.dossierWeb, 'brut', `${prefixe}.png`), pleine.png);

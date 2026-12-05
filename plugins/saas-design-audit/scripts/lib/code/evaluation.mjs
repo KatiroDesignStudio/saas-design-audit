@@ -1,9 +1,9 @@
 // saas-design-audit, mode code : des mesures de code/scan.json aux résultats de code/regles.json
 // (contrats, section 5) et au fichier à juger des composants recopiés (contrats, section 7).
-// Les gravités passent toutes par evaluer() de lib/regles.mjs ; ce module n'ajoute que deux cas propres au code.
+// Les gravités passent toutes par evaluer() de lib/regles.mjs ; ce module n'ajoute que le cas propre au taux relié.
 
 import { sceller } from '../commun.mjs';
-import { conditionsRemplies, evaluer, graviteDesSeuils, graviteMax, plafonner } from '../regles.mjs';
+import { evaluer, graviteDesSeuils, graviteMax, plafonner } from '../regles.mjs';
 import { comparerOctets } from './outils.mjs';
 
 export const ID_RECOPIES = 'CODE-COMPOSANTS-RECOPIES';
@@ -22,12 +22,8 @@ function graviteTaux(regle, mesure, base) {
   return { ...base, statut: gravite ? 'ecart' : 'sans-ecart', gravite };
 }
 
-/** Statut et gravité d'une règle. Une règle jugée sans aucun candidat est sans écart, pas « à juger ». */
+/** Statut et gravité d'une règle (evaluer, commun aux deux modes), plus le cas propre au taux relié. */
 export function evaluerMesure(regle, mesure, audit) {
-  const applicable = regle.actif !== false && conditionsRemplies(regle, audit);
-  if (applicable && regle.mode === 'juge' && mesure.statut === 'sans-ecart') {
-    return { statut: 'sans-ecart', gravite: null, seuilApplique: null };
-  }
   const base = evaluer(regle, mesure, audit);
   return regle.id === ID_TAUX ? graviteTaux(regle, mesure, base) : base;
 }

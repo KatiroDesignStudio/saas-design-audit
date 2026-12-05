@@ -5,6 +5,8 @@ import { platform } from 'node:os';
 import { join } from 'node:path';
 import { lireJson, sceller } from '../../lib/commun.mjs';
 import { ROLES_COULEUR, couleurs, espacements, estDefautNavigateur, estNeutre, ombres, rayons, typo } from './coherence.mjs';
+import { actionPrincipale, destructeurs } from './composants.mjs';
+import { vuesInventaire } from './contexte.mjs';
 
 function couleursPortrait(ctx) {
   const { parRole } = couleurs(ctx);
@@ -44,6 +46,7 @@ function fiabilite(ctx) {
     policesSysteme: ctx.vues.filter((v) => v.etat.policesSysteme).map(nom),
     bandeaux: [...new Set(ctx.vues.map((v) => v.etat.bandeau).filter(Boolean))].sort(),
     zonesMouvantes: ctx.vues.reduce((n, v) => n + (v.etat.zonesMouvantes?.length ?? 0), 0),
+    clavierTronque: ctx.vues.filter((v) => v.focus?.plafondAtteint).map(nom),
     vuesNonMesurees: ctx.toutes.filter((v) => v.etat?.statut !== 'ok').map((v) => `${nom(v)} (${v.etat?.statut})`),
   };
 }
@@ -76,6 +79,20 @@ export function fiabiliteMachine(ctx, navigateur = null) {
   };
 }
 
+/**
+ * Action principale du produit : le fond le plus fréquent de l'action principale des pages (même repérage que les
+ * règles ERG-ACTION-*), à égalité le premier en ordre octet. Le mode code s'en sert quand le dépôt n'a pas de --primary.
+ */
+export function actionPrincipaleProduit(ctx) {
+  const comptes = new Map();
+  for (const v of vuesInventaire(ctx)) {
+    const c = actionPrincipale(v, destructeurs(ctx));
+    if (c?.v?.bg) comptes.set(c.v.bg, (comptes.get(c.v.bg) ?? 0) + 1);
+  }
+  const [fond, pages] = [...comptes.entries()].sort(([a, n], [b, m]) => m - n || (a < b ? -1 : a > b ? 1 : 0))[0] ?? [];
+  return fond ? { fond: `#${fond}`, pages } : null;
+}
+
 /** Portrait scellé. composants : liste préparée par composants.mjs. */
 export function portrait(ctx, { composants = [] } = {}) {
   const e = espacements(ctx);
@@ -88,6 +105,7 @@ export function portrait(ctx, { composants = [] } = {}) {
     rayons: rayons(ctx).map((r) => ({ px: r.cle === 'rond' ? 'rond' : Number(r.cle), occurrences: r.occurrences })),
     ombres: ombres(ctx).map((o) => ({ valeur: o.cle, occurrences: o.occurrences })),
     composants,
+    actionPrincipale: actionPrincipaleProduit(ctx),
     fiabilite: fiabilite(ctx),
   });
 }

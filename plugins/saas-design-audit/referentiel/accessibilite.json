@@ -302,13 +302,13 @@
         "bloquant": null
       },
       "graviteMax": "majeur",
-      "mesure": "Une occurrence est une page dont l'élément html n'a pas d'attribut lang, ou un attribut lang vide ou invalide (hors code de langue reconnu).",
+      "mesure": "Une occurrence est une page dont l'élément html n'a pas d'attribut lang, a un attribut lang vide ou invalide (hors code de langue reconnu), ou déclare une autre langue que celle de l'outil (audit.json, champ langue, comparé sur la langue principale : fr pour fr-FR).",
       "juge": null,
       "lecteur": {
-        "titre": "La langue des pages n'est pas déclarée",
-        "valeur": "{valeur} pages sur {pagesTotal} sans langue déclarée",
+        "titre": "La langue des pages est absente ou fausse",
+        "valeur": "{valeur} pages sur {pagesTotal} sans langue déclarée, ou avec une autre langue que celle de l'outil",
         "pourquoi": "Sans langue déclarée, un lecteur d'écran lit le texte avec le mauvais accent et devient incompréhensible.",
-        "queFaire": "Déclarez la langue de chaque page sur la balise racine du code, par exemple lang=\"fr\"."
+        "queFaire": "Déclarez la langue réelle de chaque page sur la balise racine du code, par exemple lang=\"fr\" (les modèles de Vite et de Next.js mettent lang=\"en\" par défaut)."
       },
       "sources": [
         {
@@ -316,17 +316,22 @@
           "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.3"
         },
         {
+          "nom": "RGAA 4.1.2, critère 8.4",
+          "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.4"
+        },
+        {
           "nom": "WCAG 2.2, 3.1.1 Langue de la page",
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html"
         }
       ],
       "rgaa": [
-        "8.3"
+        "8.3",
+        "8.4"
       ],
       "wcag": [
         "3.1.1"
       ],
-      "fauxPositifs": "Aucun connu."
+      "fauxPositifs": "Page volontairement dans une autre langue que le reste de l'outil (version traduite) : la langue déclarée y est juste."
     },
     {
       "id": "RGAA-2.1",

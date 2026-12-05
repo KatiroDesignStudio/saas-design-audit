@@ -17,6 +17,9 @@ const LIGNES_AUTOUR = 5;
 export const GRILLE_LIENS = Object.freeze({
   agent: 'muda',
   entree: "Un élément de la page (a : balise, classes, texte, valeur) et un extrait de code de 11 lignes au plus (b).",
+  consignes: [
+    "Un fichier est la cause d'un écart s'il produit l'élément montré (même texte, mêmes classes, même valeur) à l'endroit indiqué. Une simple valeur égale ailleurs dans le dépôt ne suffit pas.",
+  ],
   questions: [{ id: 'Q1', texte: "L'extrait b écrit-il le style ou le contenu de l'élément décrit en a ?", reponses: ['OUI', 'NON', 'INCERTAIN'] }],
   decisives: ['Q1'],
   verdict: [],

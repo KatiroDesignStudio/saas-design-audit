@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  arrondir, comparerCles, fnv1a, histogramme, jsonCanonique, lireArguments, sceauValide, sceller,
+  arrondir, comparerOctets, couper, esc, fnv1a, jaccard, jsonCanonique, lireArguments, sceauValide, sceller, virgule,
 } from '../plugins/saas-design-audit/scripts/lib/commun.mjs';
 
 test('le JSON canonique ne dépend pas de l\'ordre des clés', () => {
@@ -31,12 +31,14 @@ test('arrondir évite -0 et les écarts de virgule flottante', () => {
   assert.equal(Object.is(arrondir(-0.001, 2), -0), false);
 });
 
-test('l\'histogramme compte et trie les valeurs numériquement', () => {
-  assert.deepEqual(Object.entries(histogramme(['16px', '8px', '16px', '24px'])), [['8px', 1], ['16px', 2], ['24px', 1]]);
-});
-
-test('comparerCles trie les nombres comme des nombres et le reste par ordre alphabétique', () => {
-  assert.deepEqual(['10', '9', 'b', 'a'].sort(comparerCles), ['9', '10', 'a', 'b']);
+test('les petites fonctions partagées : ordre d\'octets, virgule, échappement, coupe, Jaccard', () => {
+  assert.deepEqual(['b', 'B', 'a', 'É'].sort(comparerOctets), ['B', 'a', 'b', 'É']);
+  assert.equal(virgule(4.5), '4,5');
+  assert.equal(esc('<a href="x">l\'outil & co</a>'), '&lt;a href=&quot;x&quot;&gt;l&#39;outil &amp; co&lt;/a&gt;');
+  assert.equal(esc(null), '');
+  assert.equal(couper('  un   texte  ', 120), 'un texte');
+  assert.equal(couper('abcdef', 4), 'abc…');
+  assert.equal(jaccard(new Set([1, 2, 3]), new Set([2, 3, 4])), 0.5);
 });
 
 test('lireArguments lit les options, les drapeaux et les positionnels', () => {

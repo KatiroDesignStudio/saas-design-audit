@@ -6,6 +6,7 @@ import { decouperCss, declarationsEnLigne } from './decoupe-css.mjs';
 import { decouperHtml } from './decoupe-html.mjs';
 import { decouperJs } from './decoupe-js.mjs';
 import { lireObjet } from './objet-js.mjs';
+import { extensionDe } from './outils.mjs';
 
 const ATTRIBUTS_CLASSE = new Set(['className', 'class', 'tw', 'classes', 'containerClassName', 'wrapperClassName']);
 const FONCTIONS_CLASSE = new Set(['cn', 'clsx', 'classnames', 'classNames', 'twMerge', 'twJoin', 'cva', 'tv', 'cx']);
@@ -23,7 +24,6 @@ const EXPORTS = [
   /\bexport\s+default\s+([A-Za-z_$][\w$]*)\s*;?\s*$/gm,
 ];
 
-const extension = (chemin) => chemin.slice(chemin.lastIndexOf('.'));
 
 function nouvelleSortie() {
   return {
@@ -197,7 +197,7 @@ function extraireBalisage(source, ext, sortie) {
 
 /** Extraction brute d'un fichier lu par le parcours. */
 export function extraire(fichier) {
-  const ext = extension(fichier.chemin);
+  const ext = extensionDe(fichier.chemin);
   const sortie = nouvelleSortie();
   const source = fichier.contenu;
   if (['.css', '.scss', '.sass', '.less', '.pcss'].includes(ext)) extraireCss(source, 0, source.length, ext !== '.css' && ext !== '.pcss', sortie);

@@ -31,11 +31,12 @@ test('accolades remplies depuis le résultat, y compris les champs d\'un objet',
   assert.equal(remplir('{valeur.fichiers} fichiers ({valeur.sites} endroits)', { valeur: { fichiers: 14, sites: 37 } }), '14 fichiers (37 endroits)');
   assert.equal(remplir('{pages} pages sur {pagesTotal}, ΔE {de}', { pages: 3, pagesTotal: 18, de: 0.41 }), '3 pages sur 18, ΔE 0,41');
   assert.equal(remplir('{inconnu}', {}), '?');
-  const textes = creerTextes({ encarts: { tokenUnique: 'Avec un token unique, ce serait 1 fichier.' } });
+  const textes = creerTextes({ encarts: { tokenUnique: 'Avec un token unique, ce serait 1 fichier.' }, modes: { deduit: 'Comparé entre pages' } });
   assert.equal(textes.t('encarts.tokenUnique'), 'Avec un token unique, ce serait 1 fichier.');
   assert.equal(textes.t('encarts.absent'), null);
-  assert.deepEqual(textes.absents(), ['encarts.absent']);
   assert.equal(textes.voc('modes', 'deduit'), 'Comparé entre pages');
+  assert.equal(textes.voc('modes', 'inconnu'), 'inconnu', 'un mot absent de textes.json s\'affiche par sa clé');
+  assert.deepEqual(textes.absents(), ['encarts.absent', 'modes.inconnu']);
 });
 
 test('tri des constats : gravité, pages, occurrences, identifiant', () => {

@@ -71,7 +71,7 @@ ${sommaire(sections, textes)}
 ${sections.map((s) => s.html).join('\n')}
 </main>
 </div>
-<footer class="pied"><p>${esc(textes.lib('signature'))}. <a href="https://www.katiro.studio/">www.katiro.studio</a></p></footer>
+<footer class="pied"><p>${esc(textes.t('signature.rapport') ?? '')}. <a href="https://www.katiro.studio/">www.katiro.studio</a></p></footer>
 <script>${code}</script>
 </body>
 </html>

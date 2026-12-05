@@ -1,19 +1,11 @@
 // saas-design-audit : lecture des lexiques du référentiel (referentiel/lexiques/*.json, forme {version, source,
-// entrees}), avec repli sur des listes par défaut quand un lexique manque. L'empreinte des lexiques lus entre dans
-// celle du référentiel de regles.json.
+// entrees}). Le référentiel est la seule source : un lexique de sécurité (liste interdite, bandeaux) absent ou vide
+// arrête le script. L'empreinte des lexiques lus entre dans celle du référentiel de regles.json.
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fnv1a } from '../lib/commun.mjs';
-import { LISTE_NOIRE_DEFAUT, MOTIFS_CREATION, entreeListe } from './garde.mjs';
-
-/** Sélecteurs de bandeaux de cookies : [nom, sélecteur], dans l'ordre de recherche ; le générique toujours en dernier. */
-export const BANDEAU_GENERIQUE = Object.freeze(['generique', '[aria-label*="cookie" i], [id*="cookie-banner" i], [class*="cookie-banner" i], [id*="cookie-consent" i], [class*="cookie-consent" i]']);
-export const BANDEAUX_DEFAUT = Object.freeze([
-  ['onetrust', '#onetrust-banner-sdk, #onetrust-consent-sdk'], ['didomi', '#didomi-host, #didomi-popup'],
-  ['axeptio', '#axeptio_overlay, #axeptio_main_button'], ['cookiebot', '#CybotCookiebotDialog'],
-  ['tarteaucitron', '#tarteaucitronRoot, #tarteaucitronAlertBig'], ['usercentrics', '#usercentrics-root'],
-]);
+import { entreeListe } from './garde.mjs';
 
 /** Normalisation de comparaison : minuscules, sans accents, apostrophes et ponctuation remplacées par une espace. */
 export const normaliserTexte = (t) => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -42,15 +34,41 @@ export function entrees(lexiques, nom) {
   return Array.isArray(brut?.entrees) ? brut.entrees : [];
 }
 
+/** Entrées d'une liste dont un script dépend : jamais vide, sinon le script s'arrête (aucune liste de secours). */
+function entreesRequises(lexiques, nom, filtre) {
+  const lues = entrees(lexiques, nom).filter(filtre);
+  if (lues.length === 0) throw new Error(`Lexique ${nom} absent ou vide (referentiel/lexiques/${nom}.json) : le script ne travaille pas sans lui`);
+  return lues;
+}
+
+const memoire = new Map();
+
+/** Lexiques du référentiel du plugin, lus une fois par processus (scripts sans contexte de lexiques : mode code). */
+export function lexiquesDuPlugin(dossierReferentiel) {
+  if (!memoire.has(dossierReferentiel)) memoire.set(dossierReferentiel, chargerLexiques(dossierReferentiel).lexiques);
+  return memoire.get(dossierReferentiel);
+}
+
+/** Polices à chasse fixe et polices d'icônes, hors inventaire typographique : une expression, insensible à la casse. */
+export function motifPolicesExclues(lexiques) {
+  const motifs = entreesRequises(lexiques, 'polices-exclues', (e) => e.motif).map((e) => String(e.motif).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  return new RegExp(motifs.join('|'), 'i');
+}
+
+/** Mots d'un lien vers l'aide ou le contact, normalisés (ERG-NAV-AIDE, recours de TXT-ERREUR-GENERIQUE). */
+export function motsAide(lexiques) {
+  return [...new Set(entreesRequises(lexiques, 'liens-aide', (e) => e.terme).map((e) => normaliserTexte(e.terme)).filter(Boolean))];
+}
+
 /**
- * Liste noire d'URL : motifs « interdite » du référentiel ajoutés à la liste par défaut.
+ * Liste noire d'URL : motifs « interdite » du référentiel.
  * Entrées normalisées {motif, mot, portee} (garde.mjs), sans doublon, dans l'ordre de lecture.
  */
 export function listeNoire(lexiques) {
-  const lus = entrees(lexiques, 'urls-interdites').filter((e) => e.type !== 'creation' && e.motif)
+  const lus = entreesRequises(lexiques, 'urls-interdites', (e) => e.type !== 'creation' && e.motif)
     .map((e) => ({ motif: String(e.motif), mot: e.mot === true, portee: e.portee }));
   const parCle = new Map();
-  for (const e of [...LISTE_NOIRE_DEFAUT, ...lus].map(entreeListe)) {
+  for (const e of lus.map(entreeListe)) {
     const cle = `${e.motif}|${e.mot}|${e.portee}`;
     if (!parCle.has(cle)) parCle.set(cle, Object.freeze(e));
   }
@@ -59,15 +77,15 @@ export function listeNoire(lexiques) {
 
 /** Motifs d'URL de création (découvertes mais décochées). */
 export function motifsCreation(lexiques) {
-  const lus = entrees(lexiques, 'urls-interdites').filter((e) => e.type === 'creation' && e.motif).map((e) => String(e.motif).toLowerCase());
-  return [...new Set([...MOTIFS_CREATION, ...lus])];
+  const lus = entreesRequises(lexiques, 'urls-interdites', (e) => e.type === 'creation' && e.motif).map((e) => String(e.motif).toLowerCase());
+  return [...new Set(lus)];
 }
 
-/** Sélecteurs de bandeaux : ceux du référentiel (ou la liste par défaut), puis le générique. */
+/** Sélecteurs de bandeaux de cookies : [nom, sélecteur], dans l'ordre du référentiel, le générique toujours en dernier. */
 export function selecteursBandeaux(lexiques) {
-  const lus = entrees(lexiques, 'bandeaux-cookies').filter((e) => Array.isArray(e.selecteurs) && e.selecteurs.length)
-    .map((e) => [String(e.outil ?? 'bandeau').toLowerCase(), e.selecteurs.join(', ')]);
-  return [...(lus.length ? lus : BANDEAUX_DEFAUT.map((p) => [...p])), [...BANDEAU_GENERIQUE]];
+  const lus = entreesRequises(lexiques, 'bandeaux-cookies', (e) => Array.isArray(e.selecteurs) && e.selecteurs.length > 0);
+  const paire = (e) => [String(e.outil ?? 'bandeau').toLowerCase(), e.selecteurs.join(', ')];
+  return [...lus.filter((e) => !e.generique).map(paire), ...lus.filter((e) => e.generique).map(paire)];
 }
 
 /** Textes génériques d'un rôle (bouton, lien, erreur), normalisés : Map texte -> entrée. */
@@ -87,9 +105,10 @@ export function synonymes(lexiques) {
     .map((e) => ({ id: e.id ?? e.membres[0], membres: e.membres.map(normaliserTexte), theme: e.theme ?? null, distinctPossible: Boolean(e.distinctPossible) }));
 }
 
-/** Membres d'un thème du lexique des synonymes (« suppression »…), normalisés. */
-export function themeSynonymes(lexiques, theme) {
-  return [...new Set(synonymes(lexiques).filter((g) => g.theme === theme).flatMap((g) => g.membres))];
+
+/** Mots d'une action destructrice (supprimer, résilier, delete…), normalisés : la seule définition du plugin. */
+export function motsDestructeurs(lexiques) {
+  return [...new Set(entreesRequises(lexiques, 'actions-destructrices', (e) => e.terme).map((e) => normaliserTexte(e.terme)).filter(Boolean))];
 }
 
 /** Lexique des verbes : infinitifs, impératifs (2p, 2s) et exceptions par terminaison. */

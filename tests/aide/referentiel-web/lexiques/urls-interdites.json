@@ -210,6 +210,10 @@
       "type": "creation"
     },
     {
+      "motif": "/nouvelle",
+      "type": "creation"
+    },
+    {
       "motif": "/create",
       "type": "creation"
     },

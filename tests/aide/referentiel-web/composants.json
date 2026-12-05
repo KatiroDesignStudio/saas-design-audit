@@ -23,6 +23,11 @@
       "juge": {
         "agent": "mura",
         "entree": "Planche du groupe : la classe de référence et la classe presque pareille côte à côte, à l'échelle 1:1, avec la liste des propriétés qui diffèrent.",
+        "consignes": [
+          "La planche montre chaque classe du groupe à la même échelle, sous son étiquette (« T3 · presque pareille à T2 »), avec ses différences écrites dessous : compare les deux classes que le contexte nomme (classe et compareeA), avec les mêmes étiquettes.",
+          "La question est le rôle, pas l'apparence : deux boutons principaux qui ne diffèrent que par un arrondi jouent le même rôle ; un bouton principal et un bouton de suppression rouge, non.",
+          "Les noms de classes, de fichiers ou de calques ne prouvent rien : seul compte ce qui se voit."
+        ],
         "questions": [
           {
             "id": "Q1",

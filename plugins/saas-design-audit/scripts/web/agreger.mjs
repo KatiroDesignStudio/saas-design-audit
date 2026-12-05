@@ -15,6 +15,7 @@ import { fiabiliteMachine, portrait } from './agreger/portrait.mjs';
 import { inventaireComposants } from './agreger/composants.mjs';
 import { ecrireExtraits } from './agreger/preuves.mjs';
 import { fichiersAJuger } from './agreger/ajuger.mjs';
+import { lireAudit, pagesRetenues } from '../lib/audit.mjs';
 import { produirePlanches } from './planches.mjs';
 
 const DOMAINES_WEB = new Set(['coherence', 'composants', 'redaction', 'ergonomie', 'accessibilite']);
@@ -34,8 +35,8 @@ function mesurer(ctx, regle) {
 function lireEntrees(dossier) {
   const fichierPages = join(dossier, 'web', 'pages.json');
   if (!existsSync(fichierPages)) throw erreurUsage('web/pages.json manque : rien à agréger.');
-  const audit = existsSync(join(dossier, 'audit.json')) ? lireJson(join(dossier, 'audit.json')) : {};
-  const pages = lireJson(fichierPages).pages.filter((p) => p.retenue !== false).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const audit = lireAudit(dossier);
+  const pages = pagesRetenues(lireJson(fichierPages));
   const navigateur = existsSync(join(dossier, 'web', 'navigateur.json')) ? lireJson(join(dossier, 'web', 'navigateur.json')) : null;
   return { audit, pages, navigateur };
 }
@@ -62,6 +63,20 @@ export async function agreger(dossier, { referentiel = join(RACINE_PLUGIN, 'refe
   return { resultats, invalides, manquantes, aJuger, extraits, planches: planchesFaites, planchesDemandees: ctx.planches, erreurs: ctx.erreurs, pages: pages.length, vues: vues.length };
 }
 
+/** Fichiers à juger par agent (chemins relatifs à .audit/) : le skill lance les agents sans ouvrir un seul fichier. */
+export function aJugerParAgent(bilan) {
+  const parAgent = {};
+  const candidats = {};
+  const retires = {};
+  for (const [regle, { agent, candidats: n, retires: r }] of Object.entries(bilan).sort(([a], [b]) => (a < b ? -1 : 1))) {
+    const chemin = `web/a-juger/${regle}.json`;
+    if (agent) parAgent[agent] = [...(parAgent[agent] ?? []), chemin];
+    candidats[regle] = n;
+    if (r) retires[regle] = r;
+  }
+  return { parAgent, candidats, ...(Object.keys(retires).length ? { retires } : {}) };
+}
+
 function resume(r) {
   const compter = (f) => r.resultats.filter(f).length;
   const statuts = Object.fromEntries(['ecart', 'sans-ecart', 'a-juger', 'indetermine', 'non-observe', 'non-mesurable', 'non-applicable']
@@ -70,7 +85,7 @@ function resume(r) {
   return {
     pages: r.pages, vues: r.vues, regles: r.resultats.length, statuts, gravites,
     nonImplementees: r.resultats.filter((x) => x.details === 'non implémentée').map((x) => x.id).slice(0, 20),
-    aJuger: r.aJuger, extraits: r.extraits, planches: r.planches.faites, planchesEchouees: r.planches.echecs.slice(0, 5),
+    aJuger: aJugerParAgent(r.aJuger), extraits: r.extraits, planches: r.planches.faites, planchesEchouees: r.planches.echecs.slice(0, 5),
     vuesInvalides: r.invalides, vuesManquantes: r.manquantes.length, erreurs: r.erreurs.slice(0, 10),
   };
 }

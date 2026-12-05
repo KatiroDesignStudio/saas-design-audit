@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "source": "Union des motifs de polices exclues de la v0.1 (agreger/coherence.mjs et lib/code/faits-css.mjs) : polices à chasse fixe et polices d'icônes, qui ne comptent ni dans l'inventaire typographique (COH-TYPO-*) ni dans le coût d'un changement de police (CODE-COUT-POLICE)",
+  "entrees": [
+    {
+      "motif": "mono",
+      "type": "chasse-fixe"
+    },
+    {
+      "motif": "courier",
+      "type": "chasse-fixe"
+    },
+    {
+      "motif": "consolas",
+      "type": "chasse-fixe"
+    },
+    {
+      "motif": "menlo",
+      "type": "chasse-fixe"
+    },
+    {
+      "motif": "monaco",
+      "type": "chasse-fixe"
+    },
+    {
+      "motif": "icon",
+      "type": "icones"
+    },
+    {
+      "motif": "awesome",
+      "type": "icones"
+    },
+    {
+      "motif": "material symbols",
+      "type": "icones"
+    },
+    {
+      "motif": "material icons",
+      "type": "icones"
+    },
+    {
+      "motif": "glyph",
+      "type": "icones"
+    },
+    {
+      "motif": "feather",
+      "type": "icones"
+    },
+    {
+      "motif": "icomoon",
+      "type": "icones"
+    }
+  ]
+}

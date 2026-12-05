@@ -1,19 +1,10 @@
 // saas-design-audit, mode code : petits outils partagés par les modules de lib/code/.
 // Tri en ordre d'octets (jamais localeCompare : le résultat ne doit pas dépendre de LANG).
 
+import { comparerOctets, couper } from '../commun.mjs';
 import { depuisHex, lireCouleur, versHex } from '../couleurs.mjs';
 
-/** Comparaison en ordre de code (indépendante de la langue du système). */
-export function comparerOctets(a, b) {
-  return a < b ? -1 : a > b ? 1 : 0;
-}
-
-/** Tri stable par fichier, puis ligne, puis valeur textuelle facultative. */
-export function trierParFichierLigne(liste, cleTexte = null) {
-  return [...liste].sort((x, y) => comparerOctets(x.fichier, y.fichier)
-    || x.ligne - y.ligne
-    || (cleTexte ? comparerOctets(String(x[cleTexte] ?? ''), String(y[cleTexte] ?? '')) : 0));
-}
+export { comparerOctets };
 
 /** Trie une liste de chaînes en ordre d'octets, sans doublons. */
 export function uniquesTries(liste) {
@@ -46,14 +37,17 @@ export function texteLigne(texte, debuts, ligne) {
   return texte.slice(debut, fin).replace(/\r?\n$/, '');
 }
 
+/** NomEnPascal à partir d'un nom à tirets ou soulignés (« carte-projet » vers « CarteProjet »). */
+export const pascal = (nom) => nom.replace(/(^|[-_])(\w)/g, (_, __, l) => l.toUpperCase());
+
+/** Nom de composant d'un fichier (.vue, .svelte…), d'après son nom sans extension. */
+export const nomDuFichier = (chemin) => pascal(chemin.slice(chemin.lastIndexOf('/') + 1).replace(/\.[^.]+$/, ''));
+
 /** Extrait d'une ligne, espaces réduits, 80 caractères au plus. */
-export function raccourcir(texte, max = 80) {
-  const net = String(texte).replace(/\s+/g, ' ').trim();
-  return net.length > max ? `${net.slice(0, max - 1)}…` : net;
-}
+export const raccourcir = (texte, max = 80) => couper(texte, max);
 
 /** Réduit les espaces d'un texte (comparaison de textes d'interface). */
-export function normaliserTexte(texte) {
+export function reduireEspaces(texte) {
   return String(texte).replace(/\s+/g, ' ').trim();
 }
 
@@ -85,19 +79,15 @@ export function topologie(fichiers, referenceTrouvee = true) {
   return 'disperse';
 }
 
-/** Regroupe une liste d'objets par la valeur d'une clé (Map, ordre d'insertion). */
-export function grouperPar(liste, cle) {
-  const groupes = new Map();
-  for (const element of liste) {
-    const k = typeof cle === 'function' ? cle(element) : element[cle];
-    if (!groupes.has(k)) groupes.set(k, []);
-    groupes.get(k).push(element);
-  }
-  return groupes;
-}
-
 /** Résumé JSON pour la sortie standard : une ligne par clé de premier niveau (40 lignes au plus). */
 export function jsonResume(objet) {
   const lignes = Object.entries(objet).map(([cle, valeur]) => `  ${JSON.stringify(cle)}: ${JSON.stringify(valeur)}`);
   return `{\n${lignes.join(',\n')}\n}\n`;
+}
+
+/** Extension d'un chemin, point compris (« .tsx »), lue sur le seul nom du fichier ; chaîne vide s'il n'en a pas. */
+export function extensionDe(chemin) {
+  const nom = String(chemin).slice(String(chemin).lastIndexOf('/') + 1);
+  const point = nom.lastIndexOf('.');
+  return point > 0 ? nom.slice(point) : '';
 }

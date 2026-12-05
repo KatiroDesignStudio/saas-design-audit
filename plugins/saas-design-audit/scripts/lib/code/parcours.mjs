@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { estIgnore, lireGitignore } from './gitignore.mjs';
-import { comparerOctets } from './outils.mjs';
+import { comparerOctets, extensionDe } from './outils.mjs';
 
 export const TOUJOURS_IGNORES = new Set([
   'node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', '.svelte-kit', '.output', '.vercel',
@@ -20,7 +20,6 @@ const JSON_LUS = /^(package|components|tsconfig(\.[\w-]+)?|jsconfig)\.json$/;
 const ENV_EXEMPLE = /\.(example|sample|template)$/;
 const SEGMENTS_TESTS = new Set(['__tests__', 'e2e', 'cypress', 'playwright', 'demo', 'examples', '__mocks__']);
 
-const extension = (nom) => (nom.includes('.') ? nom.slice(nom.lastIndexOf('.')) : '');
 
 /** Sorte d'un fichier d'après son chemin, ou null s'il n'est pas lu du tout. */
 export function sorteDe(chemin) {
@@ -29,7 +28,7 @@ export function sorteDe(chemin) {
   if (/(^|\/)supabase\/migrations\/[^/]+\.sql$/.test(chemin)) return 'sql';
   if (JSON_LUS.test(nom)) return 'config-json';
   if (nom.endsWith('.json') && /(^|\/)(locales|i18n|lang|messages)\//.test(chemin)) return 'locale';
-  if (!EXT_SOURCE.has(extension(nom))) return null;
+  if (!EXT_SOURCE.has(extensionDe(nom))) return null;
   const segments = chemin.split('/');
   if (/\.(test|spec|stories|story)\.[^.]+$/.test(nom) || segments.some((s) => SEGMENTS_TESTS.has(s))) return 'test';
   return 'source';

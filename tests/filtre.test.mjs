@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { agentDuPlugin, dansAudit, decider } from '../plugins/saas-design-audit/hooks/filtre.mjs';
-import { controlerAudit, controlerPages } from '../plugins/saas-design-audit/hooks/formats.mjs';
+import { controlerAudit, controlerPages } from '../plugins/saas-design-audit/scripts/lib/formats.mjs';
 
 const AUDIT = {
   version: 1, plugin: '0.1.0', date: '2026-12-03',
@@ -64,16 +64,29 @@ test('pages.json : origine unique, identifiants uniques, au moins une page reten
   assert.match(controlerPages(JSON.stringify(aucune)), /au moins une page retenue/);
 });
 
-test('la conversation écrit audit.json valide, jamais un fichier de script', async () => {
+test('la conversation n\'écrit rien dans .audit/ : le refus nomme le script à lancer', async () => {
   const racine = dossierAudit();
   const ecrire = (chemin, contenu, outil = 'Write') => decider({
     tool_name: outil, cwd: racine, tool_input: { file_path: join(racine, '.audit', chemin), content: contenu },
   });
-  assert.equal(await ecrire('audit.json', JSON.stringify(AUDIT)), null);
-  assert.match(await ecrire('audit.json', '{}'), /refusé/);
-  assert.match(await ecrire('audit.json', JSON.stringify(AUDIT), 'Edit'), /avec Write/);
-  assert.match(await ecrire('web/regles.json', '{}'), /écrit par les scripts/);
+  assert.match(await ecrire('audit.json', JSON.stringify(AUDIT)), /preparer\.mjs/);
+  assert.match(await ecrire('audit.json', JSON.stringify(AUDIT), 'Edit'), /jamais à la main/);
+  assert.match(await ecrire('web/pages.json', JSON.stringify(PAGES)), /web\/choisir\.mjs/);
+  assert.match(await ecrire('web/regles.json', '{}'), /scripts du plugin/);
   assert.equal(await decider({ tool_name: 'Write', cwd: racine, tool_input: { file_path: join(racine, 'notes.md'), content: 'x' } }), null);
+});
+
+test('Jidoka écrit un fichier par analyste relu, et son champ relit suit le nom du fichier', async () => {
+  const racine = dossierAudit();
+  const ecrire = (nom, contenu) => decider({
+    agent_type: 'saas-design-audit:jidoka', tool_name: 'Write', cwd: racine,
+    tool_input: { file_path: join(racine, '.audit', 'reponses', nom), content: JSON.stringify(contenu) },
+  });
+  const vide = { version: 1, agent: 'jidoka', relit: 'muri', reponses: [] };
+  assert.equal(await ecrire('jidoka-muri.json', vide), null);
+  assert.match(await ecrire('jidoka-mura.json', vide), /relit doit valoir « mura »/);
+  assert.match(await ecrire('jidoka.json', vide), /jidoka-\{analyste relu\}/);
+  assert.match(await ecrire('jidoka-jidoka.json', { ...vide, relit: 'jidoka' }), /n'écrit que/);
 });
 
 test('un agent ne peut écrire que son fichier de réponses, et aucun connecteur', async () => {
@@ -92,7 +105,9 @@ test('Jidoka ne lit pas les réponses des autres agents', async () => {
   mkdirSync(join(racine, '.audit', 'reponses'), { recursive: true });
   writeFileSync(join(racine, '.audit', 'reponses', 'muri.json'), '{}');
   const lire = (chemin) => decider({ agent_type: 'jidoka', tool_name: 'Read', cwd: racine, tool_input: { file_path: chemin } });
+  writeFileSync(join(racine, '.audit', 'reponses', 'jidoka-muri.json'), '{}');
   assert.match(await lire(join(racine, '.audit', 'reponses', 'muri.json')), /aveugle/);
+  assert.equal(await lire(join(racine, '.audit', 'reponses', 'jidoka-muri.json')), null, 'Jidoka relit son propre fichier');
   assert.equal(await lire(join(racine, '.audit', 'web', 'a-juger', 'ERG-HIER-REGARD.json')), null);
 });
 

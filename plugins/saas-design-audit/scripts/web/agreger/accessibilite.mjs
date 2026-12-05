@@ -1,24 +1,30 @@
 // saas-design-audit : accessibilité, script seul (Pokayoke). Aucun jugement de pertinence en v1.
 
+import { virgule } from '../../lib/commun.mjs';
 import { contraste, depuisHex } from '../../lib/couleurs.mjs';
 import { occurrence } from './contexte.mjs';
 
 const VUES_MESURE = new Set(['desktop', 'mobile']);
 const vuesMesure = (ctx) => ctx.vues.filter((v) => VUES_MESURE.has(v.vue));
-const virgule = (n) => String(n).replace('.', ',');
 
 /** RGAA-3.2 : textes sous le seuil de contraste ; indéterminé si aucun échec mais des fonds non calculables. */
 export function contrastes(ctx) {
   const occurrences = [];
   let indetermines = 0;
+  let wcagSeul = 0;
   for (const v of vuesMesure(ctx)) {
     for (const c of v.contrastes?.liste ?? []) {
       if (c.etat === 'indetermine') indetermines += 1;
+      // Gras de 18,5 à 18,66 px : grand texte au RGAA (3:1), pas aux WCAG (4,5:1). Le plugin suit le RGAA et le dit.
+      if (c.rgaaSeul && c.etat !== 'echec' && c.ratio < 4.5) wcagSeul += 1;
       if (c.etat !== 'echec') continue;
       occurrences.push(occurrence(v, c.e, `${c.couleur} sur ${c.fond} : ${virgule(c.ratio.toFixed(2))} pour ${virgule(c.seuil)}`, 'color'));
     }
   }
-  const details = indetermines ? `${indetermines} textes au fond non calculable, à vérifier` : undefined;
+  const details = [
+    indetermines ? `${indetermines} textes au fond non calculable, à vérifier` : null,
+    wcagSeul ? `${wcagSeul} textes en gras de 18,5 à 18,66 px passent au RGAA (3:1) mais pas aux WCAG (4,5:1)` : null,
+  ].filter(Boolean).join(' ; ') || undefined;
   if (occurrences.length === 0 && indetermines > 0) return { statut: 'indetermine', valeur: 0, occurrences: [], details };
   return { valeur: occurrences.length, occurrences, details };
 }
@@ -26,18 +32,24 @@ export function contrastes(ctx) {
 const ROLES_ACTION = new Set(['button', 'link', 'tab', 'menuitem', 'switch']);
 const ROLES_CHAMP = new Set(['textbox', 'combobox', 'searchbox', 'checkbox', 'radio', 'listbox', 'spinbutton', 'slider']);
 
-/** Éléments d'un rôle sans nom accessible (Chrome) ; désaccord avec le calcul maison : à vérifier. */
-function sansNom(ctx, roles, maison) {
+/**
+ * Éléments d'un rôle sans nom accessible (Chrome) ; désaccord avec le calcul maison : à vérifier.
+ * sourcesExclues : sources de nom que la règle ne tient pas pour une étiquette (le placeholder d'un champ).
+ */
+function sansNom(ctx, roles, maison, sourcesExclues = new Set()) {
   const occurrences = [];
   let desaccords = 0;
   for (const v of vuesMesure(ctx)) {
     const nomsMaison = maison(v);
     for (const el of v.elements ?? []) {
       if (!roles.has(el.r) || el.nom === undefined) continue;
-      const vide = el.nom === '';
+      const exclu = el.nom !== '' && sourcesExclues.has(el.nomSource);
+      const vide = el.nom === '' || exclu;
       const videMaison = nomsMaison.has(el.e) ? nomsMaison.get(el.e) === '' : vide;
       if (vide !== videMaison) desaccords += 1;
-      if (vide && videMaison) occurrences.push(occurrence(v, el.e, `${el.a?.balise ?? el.r} sans nom accessible`));
+      if (!vide || !videMaison) continue;
+      const balise = el.a?.balise ?? el.r;
+      occurrences.push(occurrence(v, el.e, exclu ? `${balise} nommé par son seul ${el.nomSource}` : `${balise} sans nom accessible`));
     }
   }
   return { valeur: occurrences.length, occurrences, details: desaccords ? `${desaccords} désaccords entre Chrome et le contrôle maison` : undefined };
@@ -47,7 +59,7 @@ function sansNom(ctx, roles, maison) {
 export const actionsSansNom = (ctx) => sansNom(ctx, ROLES_ACTION, (v) => new Map((v.icones ?? []).map((i) => [i.e, i.nom])));
 
 /** RGAA-11.1 : champ sans nom accessible (le placeholder ne compte pas comme étiquette). */
-export const champsSansNom = (ctx) => sansNom(ctx, ROLES_CHAMP, (v) => new Map((v.champs ?? []).map((c) => [c.e, c.nomMaison])));
+export const champsSansNom = (ctx) => sansNom(ctx, ROLES_CHAMP, (v) => new Map((v.champs ?? []).map((c) => [c.e, c.nomMaison])), new Set(['placeholder']));
 
 /** RGAA-11.5 : groupe de boutons radio ou de cases sans question annoncée ; niveau 2 si des boutons radio sont touchés. */
 export function groupesSansQuestion(ctx) {
@@ -82,10 +94,18 @@ export function alternativesSuspectes(ctx) {
 }
 
 const LANGUE_VALIDE = /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i;
-/** RGAA-8.3 : langue de la page absente ou invalide. */
+const languePrincipale = (code) => String(code ?? '').toLowerCase().split('-')[0];
+
+/** RGAA-8.3 et 8.4 : langue de la page absente, invalide, ou autre que celle de l'outil (audit.json, langue). */
 export function langue(ctx) {
-  const occurrences = ctx.principales().filter((v) => !LANGUE_VALIDE.test(v.document?.lang ?? ''))
-    .map((v) => occurrence(v, null, v.document?.lang ? `lang="${v.document.lang}" invalide` : 'attribut lang absent'));
+  const attendue = languePrincipale(ctx.audit?.langue);
+  const motif = (lang) => {
+    if (!lang) return 'attribut lang absent';
+    if (!LANGUE_VALIDE.test(lang)) return `lang="${lang}" invalide`;
+    return attendue && languePrincipale(lang) !== attendue ? `lang="${lang}" alors que l'outil est en ${ctx.audit.langue}` : null;
+  };
+  const occurrences = ctx.principales().map((v) => ({ v, m: motif(v.document?.lang) })).filter((x) => x.m)
+    .map(({ v, m }) => occurrence(v, null, m));
   return { valeur: occurrences.length, occurrences };
 }
 
@@ -96,12 +116,23 @@ export function cadresSansTitre(ctx) {
   return { valeur: occurrences.length, occurrences };
 }
 
+/** Pages dont le parcours clavier s'est arrêté au plafond : la suite de la page n'a pas été vérifiée. */
+function plafondClavier(vues) {
+  const pages = [...new Set(vues.filter((v) => v.focus.plafondAtteint).map((v) => v.page))];
+  return pages.length ? `parcours clavier arrêté au plafond de tabulations sur ${pages.length} page(s) (${pages.join(', ')}) : la fin de ces pages n'a pas été vérifiée` : null;
+}
+
+const avecDetails = (resultat, ...details) => {
+  const texte = details.filter(Boolean).join(' ; ');
+  return texte ? { ...resultat, details: texte } : resultat;
+};
+
 /** RGAA-10.7 : au clavier, aucun changement visible quand l'élément prend le focus (pixels identiques). */
 export function focusInvisible(ctx) {
   const vues = ctx.vuesOk('desktop').filter((v) => v.focus);
   if (vues.length === 0) return { statut: 'non-mesurable', valeur: null, occurrences: [], details: 'parcours clavier non fait (vue desktop absente)' };
   const occurrences = vues.flatMap((v) => v.focus.elements.filter((x) => x.indicateur === false).map((x) => occurrence(v, x.e, 'aucun indicateur de focus visible', 'outline')));
-  return { valeur: occurrences.length, occurrences };
+  return avecDetails({ valeur: occurrences.length, occurrences }, plafondClavier(vues));
 }
 
 /** RGAA-12.8 (volet tabindex positif). */
@@ -115,7 +146,7 @@ export function piegeClavier(ctx) {
   const vues = ctx.vuesOk('desktop').filter((v) => v.focus);
   if (vues.length === 0) return { statut: 'non-mesurable', valeur: null, occurrences: [], details: 'parcours clavier non fait' };
   const occurrences = vues.filter((v) => v.focus.piege).map((v) => occurrence(v, v.focus.piege, 'la tabulation tourne en rond à partir de cet élément'));
-  return { valeur: occurrences.length, occurrences, ...(occurrences.length ? { details: 'piège probable, à vérifier à la main' } : {}) };
+  return avecDetails({ valeur: occurrences.length, occurrences }, occurrences.length ? 'piège probable, à vérifier à la main' : null, plafondClavier(vues));
 }
 
 /** RGAA-12.7 : pas de lien d'évitement en tête de page. */

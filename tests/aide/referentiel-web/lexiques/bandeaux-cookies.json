@@ -14,8 +14,21 @@
       "outil": "Didomi",
       "selecteurs": [
         "#didomi-host",
-        "#didomi-notice"
+        "#didomi-notice",
+        "#didomi-popup"
       ],
+      "confirme": true
+    },
+    {
+      "outil": "generique",
+      "selecteurs": [
+        "[aria-label*=\"cookie\" i]",
+        "[id*=\"cookie-banner\" i]",
+        "[class*=\"cookie-banner\" i]",
+        "[id*=\"cookie-consent\" i]",
+        "[class*=\"cookie-consent\" i]"
+      ],
+      "generique": true,
       "confirme": true
     }
   ]

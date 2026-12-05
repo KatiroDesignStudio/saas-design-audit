@@ -50,7 +50,13 @@
     const distinct = freres.length > 0 && freres.every((x) => sig(x) !== sig(a));
     return { trouve: true, e: O.ref(a), aria: a.hasAttribute('aria-current'), style: distinct };
   }
-  const AIDE = /\b(aide|help|support|contact|faq|assistance|documentation|docs|centre d'aide|nous écrire)\b/i;
+  // Mots d'un lien vers l'aide : lexique liens-aide du référentiel, normalisé côté Node, passé par mesurer().
+  const sansAccent = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[’'`´]/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const estAide = (el, mots) => {
+    const t = ` ${sansAccent(`${el.innerText} ${el.getAttribute('aria-label') || ''} ${el.getAttribute('href') || ''}`)} `;
+    return mots.some((m) => t.includes(` ${m} `));
+  };
   function logo(entete) {
     const zoneLogo = entete || document.body;
     const lien = [...zoneLogo.querySelectorAll('a[href]')].filter(O.visible).find((a) => a.querySelector('img, svg')
@@ -59,13 +65,13 @@
     const image = [...zoneLogo.querySelectorAll('img, svg')].filter(O.visible).find((x) => /logo/i.test(`${x.getAttribute('alt') || ''} ${x.getAttribute('class') || ''} ${x.id}`));
     return image ? { e: O.ref(image), chemin: null, lien: false } : null;
   }
-  O.navigation = (liste) => {
+  O.navigation = (liste, motsAide) => {
     const hors = (x) => !x.closest('main, article, [role=main]');
     const entete = liste.find((el) => (el.localName === 'header' || el.getAttribute('role') === 'banner') && hors(el)) || null;
     const pied = [...liste].reverse().find((el) => (el.localName === 'footer' || el.getAttribute('role') === 'contentinfo') && hors(el)) || null;
     const navs = liste.filter((el) => el.localName === 'nav' || el.getAttribute('role') === 'navigation');
     const liens = liste.filter((el) => el.localName === 'a' && el.hasAttribute('href'));
-    const aide = liste.find((el) => /^(a|button)$/.test(el.localName) && AIDE.test(`${el.innerText} ${el.getAttribute('aria-label') || ''} ${el.getAttribute('href') || ''}`));
+    const aide = liste.find((el) => /^(a|button)$/.test(el.localName) && estAide(el, motsAide));
     return {
       entete: blocNav(entete), pied: blocNav(pied), navs: navs.map(blocNav), actif: navActif(liens),
       logo: logo(entete), aide: aide ? { e: O.ref(aide), texte: O.couper(O.masquer(O.texteSur(aide)), 60) } : null,
@@ -318,7 +324,7 @@
     const sortie = {
       document: O.documentInfos(liste), styles: O.styles(liste), contrastes, composants, textes,
       titres: O.titres(liste), champs, formulaires: O.formulaires(O.tous), groupes: O.groupes(champs), liens: O.liens(liste),
-      images: O.images(liste), cadres: O.cadres(O.tous.filter(O.visible)), cibles: O.cibles(), navigation: O.navigation(liste),
+      images: O.images(liste), cadres: O.cadres(O.tous.filter(O.visible)), cibles: O.cibles(), navigation: O.navigation(liste, params.motsAide || []),
       erreurs: O.erreurs(liste), etatsVides: O.etatsVides(liste), icones: O.icones(liste), blocs: O.blocsPremierEcran(liste),
       empreintes: O.empreintes(textes), hauteurDoc: api.hauteurDoc(),
     };

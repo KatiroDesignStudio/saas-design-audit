@@ -1,6 +1,6 @@
-// Formats des deux fichiers de .audit/ écrits à la main par Genchi ou Kaizen
-// (docs/contrats.md, sections 3 et 6). Chaque contrôle rend `null` si le contenu
-// est valide, sinon la liste des écarts en une phrase.
+// Formats d'audit.json et de web/pages.json (docs/contrats.md, sections 3 et 6), contrôlés par les scripts
+// qui les écrivent (preparer.mjs, web/choisir.mjs). Chaque contrôle rend `null` si le contenu est valide,
+// sinon la liste des écarts en une phrase.
 
 const VALEURS_AUDIT = Object.freeze({
   connexion: ['aucune', 'compte-test'],
@@ -25,7 +25,7 @@ function lire(contenu) {
 const estTexte = (v) => typeof v === 'string' && v.trim() !== '';
 const estListeDeTextes = (v) => Array.isArray(v) && v.every((x) => typeof x === 'string');
 
-function urlValide(texte) {
+export function urlValide(texte) {
   try {
     const url = new URL(texte);
     return url.protocol === 'https:' || url.protocol === 'http:';
@@ -73,7 +73,7 @@ export function controlerAudit(contenu) {
   const { donnees, erreur } = lire(contenu);
   if (erreur) return erreur;
   const ecarts = ecartsAudit(donnees ?? {});
-  return ecarts.length ? `Écarts au format d'audit.json (skill web, étape 4 ; skill code, étape 1 sans audit web) : ${ecarts.join(' ; ')}.` : null;
+  return ecarts.length ? `Écarts au format d'audit.json (options de preparer.mjs) : ${ecarts.join(' ; ')}.` : null;
 }
 
 function ecartsPage(page, origine, vus) {

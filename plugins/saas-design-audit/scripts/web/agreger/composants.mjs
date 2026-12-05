@@ -5,6 +5,7 @@
 import { fnv1a, jsonCanonique } from '../../lib/commun.mjs';
 import { contraste, depuisHex } from '../../lib/couleurs.mjs';
 import { comparerOccurrences, memoriser, occurrence, vuesInventaire } from './contexte.mjs';
+import { motsDestructeurs, normaliserTexte } from '../lexiques.mjs';
 import { couleurs, estNeutre } from './coherence.mjs';
 
 export const CHAMPS = Object.freeze(['fs', 'fw', 'ff', 'lh', 'c', 'bg', 'bw', 'bc', 'rad', 'pad', 'sh', 'h', 'tt']);
@@ -14,8 +15,7 @@ export const NOMS_PROPRIETES = Object.freeze({
   fs: 'taille du texte', fw: 'graisse', ff: 'police', lh: 'interligne', c: 'couleur du texte', bg: 'fond', bw: 'épaisseur de bordure',
   bc: 'couleur de bordure', rad: 'rayon', pad: 'marges intérieures', sh: 'ombre', h: 'hauteur', tt: 'casse',
 });
-const PROPRIETES_CSS = Object.freeze({ fs: 'font-size', fw: 'font-weight', ff: 'font-family', lh: 'line-height', c: 'color', bg: 'background-color', bw: 'border-color', bc: 'border-color', rad: 'border-radius', pad: 'padding', sh: 'box-shadow', h: 'height', tt: null });
-export const DESTRUCTIF = /\b(supprimer|effacer|retirer|résilier|resilier|détruire|vider|delete|remove|destroy|erase)\b/i;
+export const PROPRIETES_CSS = Object.freeze({ fs: 'font-size', fw: 'font-weight', ff: 'font-family', lh: 'line-height', c: 'color', bg: 'background-color', bw: 'border-width', bc: 'border-color', rad: 'border-radius', pad: 'padding', sh: 'box-shadow', h: 'height', tt: null });
 
 const enPx = (v) => (typeof v === 'number' ? `${v}px` : Array.isArray(v) ? v.map((x) => `${x}px`).join(' ') : String(v ?? 'aucun'));
 
@@ -163,10 +163,19 @@ export function variantesIncoherentes(ctx) {
   return { valeur: occurrences.length, occurrences, candidats };
 }
 
+/** Mots destructeurs du lexique (actions-destructrices.json), lus une fois par agrégation. */
+export const destructeurs = (ctx) => memoriser(ctx, 'destructeurs', () => motsDestructeurs(ctx.lexiques));
+
+/** Vrai si le libellé contient un mot destructeur entier (« Supprimer le projet », « Delete »). */
+export function estDestructeur(texte, mots) {
+  const t = ` ${normaliserTexte(texte)} `;
+  return mots.some((m) => t.includes(` ${m} `));
+}
+
 /** Action primaire : fond plein, non neutre, texte lisible dessus, libellé non destructif. */
-export function estPrimaire(c) {
+export function estPrimaire(c, mots) {
   if (!['bouton', 'lien-bouton'].includes(c.type) || !c.v?.bg || c.v.bga < 0.99 || estNeutre(c.v.bg)) return false;
-  return contraste(depuisHex(c.v.bg), depuisHex(c.v.c)) >= 3 && !DESTRUCTIF.test(c.texte ?? '');
+  return contraste(depuisHex(c.v.bg), depuisHex(c.v.c)) >= 3 && !estDestructeur(c.texte, mots);
 }
 
 /** Accent d'un composant : contraste de son fond avec le fond qui l'entoure. */
@@ -175,9 +184,12 @@ export function accent(c) {
   return contraste(depuisHex(c.v.bg), depuisHex(c.fp ?? 'FFFFFF'));
 }
 
-/** Action principale d'une vue : le bouton de style primaire le plus accentué (puis le plus grand, puis le premier). */
-export function actionPrincipale(vue) {
-  const primaires = (vue.composants ?? []).filter(estPrimaire);
+/**
+ * Action principale d'une vue : le bouton de style primaire le plus accentué (puis le plus grand, puis le premier).
+ * Seule définition, partagée par ERG-ACTION-*, ERG-COH-STYLE-BOUTON, ERG-HIER-REGARD et ERG-ETAT-DESTRUCTIF-IDENT.
+ */
+export function actionPrincipale(vue, mots) {
+  const primaires = (vue.composants ?? []).filter((c) => estPrimaire(c, mots));
   return primaires.reduce((meilleur, c) => {
     if (!meilleur) return c;
     const d = accent(c) - accent(meilleur);
@@ -192,7 +204,7 @@ export function styleBoutonPrimaire(ctx) {
   const rep = (h) => (h ? representant.get(h) ?? h : null);
   const styles = new Map();
   for (const v of vuesInventaire(ctx)) {
-    const c = actionPrincipale(v);
+    const c = actionPrincipale(v, destructeurs(ctx));
     if (!c) continue;
     const cle = jsonCanonique([rep(c.v.bg), rep(c.v.c), c.v.rad, c.v.bw, rep(c.v.bc), c.v.fw]);
     const s = styles.get(cle) ?? { pages: 0, exemple: occurrence(v, c.e, `fond ${c.v.bg}, texte ${c.v.c}, rayon ${enPx(c.v.rad)}, graisse ${c.v.fw}`, 'background-color') };

@@ -74,6 +74,43 @@
     "a-verifier": "À vérifier",
     "non-repondu": "Non répondu"
   },
+  "domaines": {
+    "coherence": "Cohérence visuelle",
+    "composants": "Composants",
+    "redaction": "Rédaction",
+    "ergonomie": "Ergonomie",
+    "accessibilite": "Accessibilité",
+    "code": "Code",
+    "alertes": "Alertes"
+  },
+  "vues": {
+    "desktop": "bureau",
+    "mobile": "mobile",
+    "reflow": "zoom à 320 px"
+  },
+  "liens": {
+    "certain": "Certain",
+    "probable": "Probable",
+    "candidat": "Candidat",
+    "non-retrouve": "Non retrouvé"
+  },
+  "classesStabilite": {
+    "styles": "styles",
+    "geometrie": "géométrie",
+    "pixels": "pixels",
+    "texte": "texte"
+  },
+  "topologies": {
+    "un point": "un point",
+    "peu de points": "peu de points",
+    "disperse": "dispersé",
+    "inconnu": "inconnu"
+  },
+  "signature": {
+    "rapport": "Rapport produit par saas-design-audit, de Katiro Studio",
+    "web": "Cet audit a été produit par l'équipe d'agents de Katiro Studio. Pour aller plus loin (corriger ces écarts, poser un design system), [Katiro Studio](https://www.katiro.studio/) peut vous accompagner.",
+    "code": "Cet audit a été produit par l'équipe d'agents de Katiro Studio. Pour aller plus loin (réduire ces coûts, poser un design system), [Katiro Studio](https://www.katiro.studio/) peut vous accompagner."
+  },
   "vocabulaireInterdit": [
     "conforme",
     "conformes",

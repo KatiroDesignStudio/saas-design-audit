@@ -1,14 +1,16 @@
 // saas-design-audit : découverte des pages, sans clic. Parcours en largeur par les URL, robots.txt et sitemap.xml,
 // regroupement en gabarits. node decouvrir.mjs --audit <.audit> [--url <départ>] [--plafond 60] [--profondeur 3]
 // [--inclure /prefixe] [--exclure motif1,motif2] [--tout] [--rapide] [--hors-ligne]
-// Sortie : web/decouverte.json et web/pages-proposees.json ; avec --tout, aussi web/pages.json (toutes les pages retenues).
+// Sortie : web/decouverte.json et web/pages-proposees.json ; avec --tout (ou pages.mode « tout » dans audit.json),
+// aussi web/pages.json (toutes les pages retenues).
 
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dossierAudit, ecrireJson, erreurUsage, lireArguments, lireJson, RACINE_PLUGIN, sceller, terminer, verifierNode } from '../lib/commun.mjs';
-import { attribuerIds, comparerOctets, dansPerimetre, normaliserUrl, regrouper } from './gabarits.mjs';
+import { comparerOctets, dossierAudit, ecrireJson, erreurUsage, lireArguments, lireJson, pause, RACINE_PLUGIN, sceller, terminer, verifierNode } from '../lib/commun.mjs';
+import { attribuerIds, dansPerimetre, normaliserUrl, regrouper } from './gabarits.mjs';
 import { chargerLexiques, listeNoire, motifsCreation } from './lexiques.mjs';
+import { lireAudit } from '../lib/audit.mjs';
 import { aller, estCreation, estInterdite, evaluer, ouvrirNavigateur, ouvrirOnglet, preparerVue, stabiliser, VUES } from './navigation.mjs';
 
 export const PLAFOND_VISITES = 60;
@@ -21,7 +23,6 @@ export const SITEMAP_FICHIERS_MAX = 10;
 export const SITEMAP_OCTETS_MAX = 2 * 1024 * 1024;
 export const REDIRECTIONS_MAX = 3;
 const ECART_VISITES = 1000;
-const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Vrai si l'URL est de l'origine de l'audit et hors de la liste interdite. */
 function permise(url, origine, listeNoireUrl) {
@@ -120,7 +121,7 @@ function options(brutes, audit) {
     depart, origine: new URL(depart).origin, prefixe: brutes.inclure ?? '/', rapide,
     plafond: entierOption(brutes, 'plafond', PLAFOND_VISITES), profondeur: entierOption(brutes, 'profondeur', PROFONDEUR),
     exclure: brutes.exclure ? String(brutes.exclure).split(',').filter(Boolean) : (audit.pages?.exclusions ?? []),
-    tout: Boolean(brutes.tout), horsLigne: Boolean(brutes['hors-ligne']), gabaritsMax: rapide ? GABARITS_RAPIDE : GABARITS_MAX,
+    tout: Boolean(brutes.tout ?? audit.pages?.mode === 'tout'), horsLigne: Boolean(brutes['hors-ligne']), gabaritsMax: rapide ? GABARITS_RAPIDE : GABARITS_MAX,
   };
 }
 
@@ -186,7 +187,7 @@ function pagesRetenues(origine, groupes, fiches) {
 
 /** Découverte complète ; utilisable depuis les tests. */
 export async function decouvrir(dossier, brutes, { referentiel = join(RACINE_PLUGIN, 'referentiel') } = {}) {
-  const audit = existsSync(join(dossier, 'audit.json')) ? lireJson(join(dossier, 'audit.json')) : {};
+  const audit = lireAudit(dossier);
   const opts = options(brutes, audit);
   const { lexiques } = chargerLexiques(referentiel);
   const regles = { noire: listeNoire(lexiques), creation: motifsCreation(lexiques) };

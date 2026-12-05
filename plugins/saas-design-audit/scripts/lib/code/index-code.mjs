@@ -2,7 +2,7 @@
 // le web au code). Jamais lu par un agent ; aucune valeur de secret (tout texte passe par masquerSecrets).
 
 import { masquerSecrets, masquerValeur } from './alertes.mjs';
-import { comparerOctets, debutsDeLigne, ligneDe, normaliserTexte, raccourcir } from './outils.mjs';
+import { comparerOctets, debutsDeLigne, ligneDe, reduireEspaces, raccourcir } from './outils.mjs';
 
 const ATTRIBUTS_ANCRES = /^(id|aria-label|data-[\w-]+|name|title|htmlFor|for)$/;
 const TEXTE_MAX = 120;
@@ -23,7 +23,7 @@ function traductionsLocales(fichiers) {
         if (valeur && typeof valeur === 'object') parcourir(valeur, chemin);
         else if (typeof valeur === 'string') {
           const position = f.contenu.indexOf(JSON.stringify(valeur).slice(1, -1));
-          sortie.push({ cle: chemin, texte: masquerSecrets(normaliserTexte(valeur)).slice(0, TEXTE_MAX), fichier: f.chemin, ligne: position < 0 ? 1 : ligneDe(debuts, position) });
+          sortie.push({ cle: chemin, texte: masquerSecrets(reduireEspaces(valeur)).slice(0, TEXTE_MAX), fichier: f.chemin, ligne: position < 0 ? 1 : ligneDe(debuts, position) });
         }
       }
     };
@@ -50,9 +50,9 @@ export function construireIndex({ fichiers, faits, inv, roles, recopies }) {
   return {
     version: 1,
     fichiers: faits.map((f) => f.chemin),
-    textes: trier(faits.flatMap((f) => f.textes.map((t) => ({ texte: masquerSecrets(normaliserTexte(t.texte)).slice(0, TEXTE_MAX), fichier: f.chemin, ligne: t.ligne }))), 'texte'),
+    textes: trier(faits.flatMap((f) => f.textes.map((t) => ({ texte: masquerSecrets(reduireEspaces(t.texte)).slice(0, TEXTE_MAX), fichier: f.chemin, ligne: t.ligne }))), 'texte'),
     attributs: trier(attributs(faits), 'valeur'),
-    classes: trier(inv.chaines.filter((c) => c.texte.trim()).map((c) => ({ texte: masquerSecrets(normaliserTexte(c.texte)).slice(0, 400), balise: c.balise, fichier: c.fichier, ligne: c.ligne })), 'texte'),
+    classes: trier(inv.chaines.filter((c) => c.texte.trim()).map((c) => ({ texte: masquerSecrets(reduireEspaces(c.texte)).slice(0, 400), balise: c.balise, fichier: c.fichier, ligne: c.ligne })), 'texte'),
     tokens: trier(inv.definitions.map((d) => ({ nom: d.nom, valeur: raccourcir(masquerValeur(d.nom, d.valeur)), hex: d.hex ?? null, sombre: d.sombre, fichier: d.fichier, ligne: d.ligne })), 'nom'),
     usagesVar: trier(inv.usagesVar.map((u) => ({ nom: u.nom, fichier: u.fichier, ligne: u.ligne })), 'nom'),
     roles: [...roles.couleurs].map(([nom, varNom]) => ({ nom, varNom: varNom ?? null })).sort((a, b) => comparerOctets(a.nom, b.nom)),

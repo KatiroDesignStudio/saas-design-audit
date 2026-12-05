@@ -1,11 +1,11 @@
 // saas-design-audit : ergonomie mesurée. Titres, lisibilité du texte, actions (principale, occultée, dominante,
 // destructrice), recouvrement du premier écran.
 
-import { normaliserTexte, themeSynonymes } from '../lexiques.mjs';
+import { virgule } from '../../lib/commun.mjs';
+import { parametre, seuilDeGravite } from '../../lib/regles.mjs';
 import { occurrence } from './contexte.mjs';
-import { accent, actionPrincipale, DESTRUCTIF, estPrimaire } from './composants.mjs';
+import { accent, actionPrincipale, destructeurs, estDestructeur, estPrimaire } from './composants.mjs';
 
-const virgule = (n) => String(n).replace('.', ',');
 const arrondi1 = (n) => Math.round(n * 10) / 10;
 const NON_OBSERVE = (details) => ({ statut: 'non-observe', valeur: null, occurrences: [], details });
 const NON_MESURABLE = (details) => ({ statut: 'non-mesurable', valeur: null, occurrences: [], details });
@@ -64,27 +64,32 @@ export function titresTaille(ctx) {
 // ---------- lisibilité ----------
 
 /** ERG-TEXTE-CORPS : médiane pondérée du texte courant (bureau) face au plancher du type de produit. */
-export function texteCorps(ctx) {
+export function texteCorps(ctx, regle) {
   const textes = ctx.vuesOk('desktop').flatMap((v) => (v.textes ?? []).filter((t) => t.role === 'texte' && t.taille && t.zone !== 'pied').map((t) => ({ v, t })));
   if (textes.length === 0) return NON_OBSERVE('aucun texte courant');
   const mediane = medianePonderee(textes.map(({ t }) => ({ x: t.taille, poids: t.longueur ?? 0 })));
-  const plancher = ['grand-public', 'site-et-app'].includes(ctx.audit?.typeProduit) ? 16 : 14;
+  const plancher = ['grand-public', 'site-et-app'].includes(ctx.audit?.typeProduit)
+    ? parametre(regle, 'plancherGrandPublicPx') : parametre(regle, 'plancherPx');
   const exemple = textes.find(({ t }) => t.taille === mediane);
   const occurrences = mediane < plancher && exemple ? [occurrence(exemple.v, exemple.t.e, `texte courant en ${virgule(mediane)} px pour ${plancher}`, 'font-size')] : [];
-  return { valeur: { mediane, plancher }, valeurSeuil: arrondi1(plancher - mediane), occurrences };
+  // Écart arrondi au dixième supérieur : une médiane de 15,99 px pour 16 compte 0,1, jamais 0 (preuve sans écart).
+  const ecart = mediane < plancher ? Math.ceil((plancher - mediane) * 10) / 10 : 0;
+  return { valeur: { mediane, plancher }, valeurSeuil: ecart, occurrences };
 }
 
-/** ERG-TEXTE-MIN : part des caractères sous 12 px (mobile, hors pied) et contrôles au texte sous 12 px. */
-export function texteMin(ctx) {
+/** ERG-TEXTE-MIN : part des caractères sous taillePx (mobile, hors pied) et contrôles au texte sous taillePx. */
+export function texteMin(ctx, regle) {
+  const taille = parametre(regle, 'taillePx');
+  const partMax = parametre(regle, 'partPourcent');
   const vues = ctx.vuesOk('mobile');
   if (vues.length === 0) return NON_MESURABLE('vue mobile non collectée');
   const textes = vues.flatMap((v) => (v.textes ?? []).filter((t) => t.taille && t.zone !== 'pied').map((t) => ({ v, t })));
   const total = textes.reduce((a, { t }) => a + (t.longueur ?? 0), 0);
-  const petits = textes.filter(({ t }) => t.taille < 12);
+  const petits = textes.filter(({ t }) => t.taille < taille);
   const part = total ? arrondi1((petits.reduce((a, { t }) => a + (t.longueur ?? 0), 0) / total) * 100) : 0;
   const controles = petits.filter(({ t }) => ['bouton', 'lien', 'onglet'].includes(t.role));
-  const occurrences = (part > 5 ? petits : controles).map(({ v, t }) => occurrence(v, t.e, `${virgule(t.taille)} px`, 'font-size'));
-  return { valeur: { part, controles: controles.length }, valeurSeuil: part > 5 || controles.length > 0 ? 1 : 0, occurrences };
+  const occurrences = (part > partMax ? petits : controles).map(({ v, t }) => occurrence(v, t.e, `${virgule(t.taille)} px`, 'font-size'));
+  return { valeur: { part, controles: controles.length }, valeurSeuil: part > partMax || controles.length > 0 ? 1 : 0, occurrences };
 }
 
 /** Blocs de texte courant d'au moins n lignes (bureau). */
@@ -92,18 +97,20 @@ const blocs = (ctx, minLignes) => ctx.vuesOk('desktop').flatMap((v) => (v.textes
   .filter((t) => t.role === 'texte' && (t.lignes ?? 0) >= minLignes && t.zone !== 'pied').map((t) => ({ v, t })));
 
 /** ERG-TEXTE-LIGNE-LONGUEUR : caractères par ligne des blocs de 3 lignes et plus ; valeur = le plus grand. */
-export function longueurLigne(ctx) {
+export function longueurLigne(ctx, regle) {
+  const max = seuilDeGravite(regle, 'mineur');
   const liste = blocs(ctx, 3).map(({ v, t }) => ({ v, t, n: Math.round(t.longueur / t.lignes) }));
   if (liste.length === 0) return NON_OBSERVE('aucun bloc de texte de 3 lignes ou plus');
-  const occurrences = liste.filter((x) => x.n > 80).map(({ v, t, n }) => occurrence(v, t.e, `${n} caractères par ligne`, 'max-width'));
+  const occurrences = liste.filter((x) => x.n > max).map(({ v, t, n }) => occurrence(v, t.e, `${n} caractères par ligne`, 'max-width'));
   return { valeur: Math.max(...liste.map((x) => x.n)), occurrences };
 }
 
 /** ERG-TEXTE-INTERLIGNE : hauteur de ligne sur taille des blocs de plus de 2 lignes ; valeur = le plus petit rapport. */
-export function interligne(ctx) {
+export function interligne(ctx, regle) {
+  const min = seuilDeGravite(regle, 'mineur');
   const liste = blocs(ctx, 3).filter(({ t }) => t.interligne && t.taille).map(({ v, t }) => ({ v, t, r: Math.round((t.interligne / t.taille) * 100) / 100 }));
   if (liste.length === 0) return NON_OBSERVE('aucun bloc de texte de plus de 2 lignes');
-  const occurrences = liste.filter((x) => x.r < 1.3).map(({ v, t, r }) => occurrence(v, t.e, `interligne ${virgule(r)}`, 'line-height'));
+  const occurrences = liste.filter((x) => x.r < min).map(({ v, t, r }) => occurrence(v, t.e, `interligne ${virgule(r)}`, 'line-height'));
   return { valeur: Math.min(...liste.map((x) => x.r)), occurrences };
 }
 
@@ -116,7 +123,7 @@ const vuesAction = (ctx) => VUES_ACTION.flatMap((n) => ctx.vuesOk(n));
 export function actionOccultee(ctx) {
   let niveau = 0;
   const occurrences = vuesAction(ctx).flatMap((v) => {
-    const principale = actionPrincipale(v)?.e;
+    const principale = actionPrincipale(v, destructeurs(ctx))?.e;
     return (v.recouvrements?.occultees ?? []).map((o) => {
       niveau = Math.max(niveau, o.e === principale ? 2 : 1);
       return occurrence(v, o.e, o.e === principale ? 'action principale couverte' : 'contrôle couvert par un élément fixe');
@@ -126,15 +133,15 @@ export function actionOccultee(ctx) {
 }
 
 /** Groupes d'actions principales d'une vue : les boutons répétés dans une liste comptent pour un. */
-function primaires(v) {
-  const liste = (v.composants ?? []).filter(estPrimaire);
+function primaires(v, mots) {
+  const liste = (v.composants ?? []).filter((c) => estPrimaire(c, mots));
   const repetes = liste.filter((c) => c.repete);
   return [...liste.filter((c) => !c.repete), ...(repetes.length ? [repetes[0]] : [])];
 }
 
 /** ERG-ACTION-PRIMAIRE-UNIQUE : plus grand nombre de boutons au style d'action principale sur une vue. */
 export function primaireUnique(ctx) {
-  const comptes = vuesAction(ctx).map((v) => ({ v, liste: primaires(v) }));
+  const comptes = vuesAction(ctx).map((v) => ({ v, liste: primaires(v, destructeurs(ctx)) }));
   if (comptes.length === 0) return NON_OBSERVE('aucune vue');
   const max = Math.max(...comptes.map((x) => x.liste.length));
   const pire = comptes.find((x) => x.liste.length === max);
@@ -147,7 +154,7 @@ const poids = (c) => (c.v?.w ?? 0) * (c.v?.h ?? 0) * accent(c);
 /** ERG-ACTION-DOMINANCE : vues où une action secondaire pèse plus (surface × contraste) que l'action principale. */
 export function dominance(ctx) {
   const occurrences = vuesAction(ctx).flatMap((v) => {
-    const p = actionPrincipale(v);
+    const p = actionPrincipale(v, destructeurs(ctx));
     if (!p) return [];
     const rivale = (v.composants ?? []).filter((c) => c.e !== p.e && ['bouton', 'lien-bouton'].includes(c.type) && c.zone !== 'pied')
       .find((c) => poids(c) > poids(p) * 1.05);
@@ -162,18 +169,18 @@ const bordsDistance = (a, b) => {
   return Math.hypot(Math.max(0, bx - (ax + al), ax - (bx + bl)), Math.max(0, by - (ay + ah), ay - (by + bh)));
 };
 
-/** ERG-ETAT-DESTRUCTIF-IDENT : bouton destructeur au style primaire, ou collé (moins de 8 px) à l'action principale. */
-export function destructifIdentifiable(ctx) {
-  const suppression = themeSynonymes(ctx.lexiques, 'suppression');
-  const estDestructeur = (c) => DESTRUCTIF.test(c.texte ?? '') || suppression.some((m) => ` ${normaliserTexte(c.texte)} `.includes(` ${m} `));
+/** ERG-ETAT-DESTRUCTIF-IDENT : bouton destructeur au style primaire, ou collé (moins de distancePx) à l'action principale. */
+export function destructifIdentifiable(ctx, regle) {
+  const mots = destructeurs(ctx);
+  const distance = parametre(regle, 'distancePx');
   const occurrences = vuesAction(ctx).flatMap((v) => {
     const rect = (e) => ctx.element(v, e)?.rect;
-    const principales = (v.composants ?? []).filter(estPrimaire).filter((c) => !estDestructeur(c));
-    return (v.composants ?? []).filter((c) => ['bouton', 'lien-bouton'].includes(c.type) && estDestructeur(c)).flatMap((c) => {
+    const principales = (v.composants ?? []).filter((c) => estPrimaire(c, mots));
+    return (v.composants ?? []).filter((c) => ['bouton', 'lien-bouton'].includes(c.type) && estDestructeur(c.texte, mots)).flatMap((c) => {
       const stylePrimaire = c.v?.bg && principales.some((p) => p.v.bg === c.v.bg && p.v.c === c.v.c);
-      const colle = principales.some((p) => rect(p.e) && rect(c.e) && bordsDistance(rect(p.e), rect(c.e)) < 8);
+      const colle = principales.some((p) => rect(p.e) && rect(c.e) && bordsDistance(rect(p.e), rect(c.e)) < distance);
       if (!stylePrimaire && !colle) return [];
-      return [occurrence(v, c.e, `« ${c.texte} » ${stylePrimaire ? 'au style de l\'action principale' : 'à moins de 8 px de l\'action principale'}`, 'background-color')];
+      return [occurrence(v, c.e, `« ${c.texte} » ${stylePrimaire ? 'au style de l\'action principale' : `à moins de ${distance} px de l'action principale`}`, 'background-color')];
     });
   });
   return { valeur: occurrences.length, occurrences };

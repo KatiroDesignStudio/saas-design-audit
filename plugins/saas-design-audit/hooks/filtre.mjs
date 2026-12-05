@@ -4,31 +4,30 @@
 // Agents du plugin (mura, muri, muda, jidoka) :
 // 1. Seuls Read et Write : leur définition le fixe (`tools: Read, Write`) ; le filtre refuse
 //    aussi tout connecteur (MCP) et tout autre outil qui passerait.
-// 2. Une seule écriture permise : `.audit/reponses/{agent}.json`, par Write, au format
-//    de docs/contrats.md section 8 (contrôlé par validerReponses de verdicts.mjs).
+// 2. Une seule écriture permise : `.audit/reponses/{agent}.json` (Jidoka : `jidoka-{analyste}.json`,
+//    un fichier par analyste relu), par Write, au format de docs/contrats.md section 8
+//    (contrôlé par validerReponses de verdicts.mjs).
 // 3. Lectures confinées : un agent ne lit que dans `.audit/` (et Muda dans le dépôt audité,
 //    `depot.chemin` de `.audit/audit.json`) ; Jidoka juge à l'aveugle et ne lit aucun
 //    fichier de réponses d'un autre agent.
 // Tout appelant, conversation principale comprise :
-// 4. Dans `.audit/`, seuls `audit.json` et `web/pages.json` s'écrivent à la main, à leur
-//    format ; tout le reste est écrit par les scripts du plugin (et scellé).
+// 4. Rien ne s'écrit à la main dans `.audit/` : audit.json (preparer.mjs), web/pages.json
+//    (web/choisir.mjs) et tout le reste sont écrits par les scripts du plugin.
 // Hors de ces règles, le filtre ne fait rien : la conversation garde tous ses outils.
 // En cas d'erreur du filtre, l'appel est refusé (jamais laissé passer).
 //
 // Entrée : le JSON de l'événement sur stdin (`tool_name`, `tool_input`, `agent_type`, `cwd`).
 // Sortie : rien (l'appel continue), ou une décision `deny` avec sa raison.
-import { readFileSync, readdirSync, realpathSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { controlerAudit, controlerPages } from './formats.mjs';
 
 const PLUGIN = 'saas-design-audit';
 const AGENTS = new Set(['mura', 'muri', 'muda', 'jidoka']);
 const OUTILS_PERMIS = new Set(['Read', 'Write']);
-const ECRITURES_MANUELLES = new Map([
-  ['audit.json', controlerAudit],
-  [`web${sep}pages.json`, controlerPages],
-]);
+const ANALYSTES = new Set(['mura', 'muri', 'muda']);
+/** Script qui écrit un fichier de `.audit/`, pour le dire dans un refus. */
+const AUTEURS = new Map([['audit.json', 'preparer.mjs'], [`web${sep}pages.json`, 'web/choisir.mjs']]);
 
 /** Nom court d'un agent du plugin (`mura`), ou `null` pour tout autre appelant. */
 export function agentDuPlugin(agentType) {
@@ -64,23 +63,10 @@ export function dansAudit(chemin) {
   return { racine: morceaux.slice(0, i + 1).join(sep), relatif: morceaux.slice(i + 1).join(sep) };
 }
 
-/** Candidats à juger connus du dossier `.audit/` (pour contrôler un fichier de réponses). */
-function lireAJuger(racine) {
-  const dossiers = [join(racine, 'web', 'a-juger'), join(racine, 'code', 'a-juger')];
-  return dossiers.flatMap((dossier) => {
-    try {
-      return readdirSync(dossier).filter((f) => f.endsWith('.json')).sort()
-        .map((f) => JSON.parse(readFileSync(join(dossier, f), 'utf8')));
-    } catch (erreur) {
-      if (erreur.code === 'ENOENT') return [];
-      throw erreur;
-    }
-  });
-}
-
 /** Contrôle d'un fichier de réponses d'agent ; `null` s'il est valide. */
-async function controlerReponses(agent, contenu, racine) {
+async function controlerReponses(agent, contenu, racine, relit = null) {
   const { validerReponses } = await import('../scripts/verdicts.mjs');
+  const { lireAJuger } = await import('../scripts/lib/audit.mjs');
   let donnees;
   try {
     donnees = JSON.parse(contenu);
@@ -88,28 +74,33 @@ async function controlerReponses(agent, contenu, racine) {
     return `JSON invalide : ${erreur.message}`;
   }
   if (donnees?.agent !== agent) return `le champ agent doit valoir « ${agent} ».`;
-  const erreurs = validerReponses(donnees, lireAJuger(racine));
+  if (relit && donnees?.relit !== relit) return `le champ relit doit valoir « ${relit} », comme le nom du fichier.`;
+  const erreurs = validerReponses(donnees, lireAJuger(racine).map((f) => f.donnees));
   return erreurs.length ? erreurs.slice(0, 10).join(' ; ') : null;
+}
+
+/** Fichier de réponses permis à un agent : `reponses/{agent}.json`, ou `reponses/jidoka-{analyste}.json`. */
+function reponsesPermises(agent, relatif) {
+  const nom = relatif.startsWith(`reponses${sep}`) ? relatif.slice('reponses'.length + 1) : null;
+  if (!nom) return null;
+  if (agent !== 'jidoka') return nom === `${agent}.json` ? { relit: null } : null;
+  const relit = /^jidoka-([a-z]+)\.json$/.exec(nom)?.[1];
+  return relit && ANALYSTES.has(relit) ? { relit } : null;
 }
 
 /** Décision pour une écriture dans `.audit/`. */
 async function deciderEcriture(agent, outil, entree, cible) {
   const etiquette = agent ? `L'agent ${PLUGIN}:${agent}` : PLUGIN;
+  const fichier = cible.relatif.split(sep).join('/');
   if (agent) {
-    const attendu = join('reponses', `${agent}.json`);
-    if (outil !== 'Write' || cible.relatif !== attendu) {
-      return `${etiquette} n'écrit que .audit/${attendu.split(sep).join('/')}, avec Write. Écriture refusée : ${cible.relatif}.`;
-    }
-    const erreur = await controlerReponses(agent, entree.content ?? '', cible.racine);
+    const permis = outil === 'Write' ? reponsesPermises(agent, cible.relatif) : null;
+    const attendu = agent === 'jidoka' ? 'reponses/jidoka-{analyste relu}.json' : `reponses/${agent}.json`;
+    if (!permis) return `${etiquette} n'écrit que .audit/${attendu}, avec Write. Écriture refusée : ${fichier}.`;
+    const erreur = await controlerReponses(agent, entree.content ?? '', cible.racine, permis.relit);
     return erreur ? `${etiquette} : réponses refusées. ${erreur}` : null;
   }
-  const controle = ECRITURES_MANUELLES.get(cible.relatif);
-  if (!controle) {
-    return `${etiquette} : .audit/${cible.relatif.split(sep).join('/')} est écrit par les scripts du plugin, jamais à la main. Relance le script concerné.`;
-  }
-  if (outil !== 'Write') return `${etiquette} : .audit/${cible.relatif} s'écrit en entier avec Write, pas avec Edit.`;
-  const erreur = controle(entree.content ?? '');
-  return erreur ? `${etiquette} : .audit/${cible.relatif} refusé. ${erreur}` : null;
+  const auteur = AUTEURS.get(cible.relatif) ?? 'le script concerné';
+  return `${etiquette} : .audit/${fichier} est écrit par les scripts du plugin, jamais à la main. Lance ${auteur}.`;
 }
 
 /** Décision pour un événement : `null` pour laisser passer, sinon la raison du refus. */
@@ -147,7 +138,7 @@ function deciderLecture(agent, entree, cwd) {
   const chemin = cheminReel(entree.file_path, cwd);
   const cible = dansAudit(chemin);
   if (cible) {
-    const reponseAutre = cible.relatif.startsWith(`reponses${sep}`) && cible.relatif !== join('reponses', `${agent}.json`);
+    const reponseAutre = cible.relatif.startsWith(`reponses${sep}`) && !reponsesPermises(agent, cible.relatif);
     return reponseAutre ? `${etiquette} juge à l'aveugle : il ne lit pas les réponses des autres agents.` : null;
   }
   const depot = agent === 'muda' ? depotAudite(cwd) : null;

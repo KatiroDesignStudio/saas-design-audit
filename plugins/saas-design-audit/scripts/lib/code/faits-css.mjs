@@ -2,6 +2,9 @@
 // Catégorie (couleur, typo, espacement, rayon, ombre) et classement (rôle, en dur) d'une valeur ;
 // définitions de tokens ; règles de focus, de police et de bouton.
 
+import { join } from 'node:path';
+import { RACINE_PLUGIN } from '../commun.mjs';
+import { lexiquesDuPlugin, motifPolicesExclues } from '../../web/lexiques.mjs';
 import { hexDe, longueurPx } from './outils.mjs';
 
 const PROP_COULEUR = /^(color|background-color|border(-(top|right|bottom|left|block|inline)(-(start|end))?)?-color|outline-color|fill|stroke|caret-color|accent-color|text-decoration-color|column-rule-color|stop-color|flood-color)$/;
@@ -12,7 +15,8 @@ const PROP_RAYON = /^border(-(top|bottom)-(left|right)|-(start|end)-(start|end))
 const PROP_OMBRE = /^(box-shadow|text-shadow)$/;
 const NEUTRE = /^\s*(inherit|initial|unset|revert|revert-layer|none|auto|0|transparent|currentcolor|normal)\s*$/i;
 const JETONS_COULEUR = /#[0-9a-fA-F]{3,8}\b|(?:rgba?|hsla?|oklch|oklab|hwb)\([^)]*\)|\b[a-zA-Z]+\b/g;
-export const POLICE_EXCLUE = /mono|courier|consolas|menlo|monaco|icon|awesome|material symbols|material icons|icomoon/i;
+/** Polices à chasse fixe et d'icônes (lexique polices-exclues, le même que pour l'inventaire du mode web). */
+export const POLICE_EXCLUE = motifPolicesExclues(lexiquesDuPlugin(join(RACINE_PLUGIN, 'referentiel')));
 const SELECTEUR_BOUTON = /(^|[\s,>+~(])button\b|\[class\*=["']?btn|\.btn\b|\.button\b/;
 
 /** Catégorie d'une propriété CSS (en kebab-case). */

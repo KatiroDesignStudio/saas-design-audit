@@ -11,9 +11,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demarrerServeur } from './aide/serveur.mjs';
 import { sceller, versionSuffisante } from '../plugins/saas-design-audit/scripts/lib/commun.mjs';
-import { LISTE_NOIRE_DEFAUT, estInterdite, motifRefus } from '../plugins/saas-design-audit/scripts/web/garde.mjs';
+import { estInterdite, motifRefus } from '../plugins/saas-design-audit/scripts/web/garde.mjs';
 import { ecrituresBloquees, estLotLecturesGraphql, estRenouvellement } from '../plugins/saas-design-audit/scripts/web/lectures-post.mjs';
-import { chargerLexiques, listeNoire } from '../plugins/saas-design-audit/scripts/web/lexiques.mjs';
+import { chargerLexiques, listeNoire, motifsCreation, selecteursBandeaux } from '../plugins/saas-design-audit/scripts/web/lexiques.mjs';
 import { lireSitemaps, lireTexte, SITEMAP_OCTETS_MAX } from '../plugins/saas-design-audit/scripts/web/decouvrir.mjs';
 import { collecter, dejaFaite, lirePages } from '../plugins/saas-design-audit/scripts/web/collecter.mjs';
 import { verifier } from '../plugins/saas-design-audit/scripts/web/verifier.mjs';
@@ -58,7 +58,20 @@ test('garde : méthodes, pré-vol, origine des documents, fichiers statiques et 
   assert.equal(motifRefus({ url: 'http://x.test/api/projets', methode: 'GET', type: 'Fetch' }, regles), null);
   assert.equal(motifRefus({ url: 'http://x.test/api/projets', methode: 'GET', type: 'Document' }, regles), 'liste-noire');
   assert.equal(motifRefus({ url: 'http://x.test/api/logout', methode: 'GET', type: 'Fetch' }, regles), 'liste-noire');
-  assert.ok(LISTE_NOIRE_DEFAUT.length > 30);
+});
+
+test('listes de sécurité : le référentiel du plugin est la seule source, et sans elles rien ne part', () => {
+  const reel = chargerLexiques(join(ICI, '..', 'plugins', 'saas-design-audit', 'referentiel')).lexiques;
+  assert.ok(listeNoire(reel).length > 30);
+  assert.ok(motifsCreation(reel).includes('/nouvelle'));
+  const bandeaux = selecteursBandeaux(reel);
+  assert.match(new Map(bandeaux).get('didomi'), /#didomi-notice/);
+  assert.match(new Map(bandeaux).get('didomi'), /#didomi-popup/);
+  assert.equal(bandeaux.at(-1)[0], 'generique', 'le sélecteur générique passe en dernier');
+  assert.throws(() => listeNoire({}), /urls-interdites absent ou vide/);
+  assert.throws(() => selecteursBandeaux({}), /bandeaux-cookies absent ou vide/);
+  assert.throws(() => estInterdite('http://x.test/', []), /liste interdite absente/);
+  assert.equal(motifRefus({ url: 'http://x.test/', methode: 'GET', type: 'Document' }, {}), 'liste-noire');
 });
 
 test('POST de lecture : renouvellement de jeton et query GraphQL passent, toute écriture reste refusée', () => {

@@ -1,6 +1,8 @@
 // saas-design-audit : formulaires mesurés. Libellé visible, champs obligatoires signalés, type et autocomplete des
 // données personnelles, taille du texte des champs sur mobile, proximité libellé-champ, bouton d'envoi.
 
+import { virgule } from '../../lib/commun.mjs';
+import { parametre } from '../../lib/regles.mjs';
 import { occurrence } from './contexte.mjs';
 
 const CASES = new Set(['radio', 'checkbox']);
@@ -70,11 +72,12 @@ export function typeAutocomplete(ctx) {
   return { valeur: occurrences.length, occurrences };
 }
 
-/** ERG-FRM-MOBILE-16 : en vue mobile, champ dont le texte est sous 16 px (zoom forcé sur iOS). */
-export function mobile16(ctx) {
+/** ERG-FRM-MOBILE-16 : en vue mobile, champ dont le texte est sous parametres.taillePx (zoom forcé sur iOS). */
+export function mobile16(ctx, regle) {
   const vues = ctx.vuesOk('mobile');
   if (vues.length === 0) return { statut: 'non-mesurable', valeur: null, occurrences: [], details: 'vue mobile non collectée' };
-  const occurrences = vues.flatMap((v) => saisies(v).filter((c) => c.taille && c.taille < 16).map((c) => occurrence(v, c.e, `${String(c.taille).replace('.', ',')} px`, 'font-size')));
+  const plancher = parametre(regle, 'taillePx');
+  const occurrences = vues.flatMap((v) => saisies(v).filter((c) => c.taille && c.taille < plancher).map((c) => occurrence(v, c.e, `${virgule(c.taille)} px`, 'font-size')));
   return { valeur: occurrences.length, occurrences };
 }
 

@@ -50,39 +50,64 @@ export function conditionsRemplies(regle, audit = {}) {
  */
 export function graviteDesSeuils(seuils, valeur) {
   if (!seuils || typeof valeur !== 'number' || Number.isNaN(valeur)) return null;
-  const atteint = (seuil) => (seuils.sens === 'moins-est-pire' ? valeur <= seuil : valeur >= seuil);
+  // strict : le seuil est exclu (« plus de 5 % » s'écrit 5 avec strict, jamais 5,1).
+  const atteint = seuils.strict
+    ? (seuil) => (seuils.sens === 'moins-est-pire' ? valeur < seuil : valeur > seuil)
+    : (seuil) => (seuils.sens === 'moins-est-pire' ? valeur <= seuil : valeur >= seuil);
   return [...GRAVITES].reverse().find((g) => typeof seuils[g] === 'number' && atteint(seuils[g])) ?? null;
 }
 
-/** Seuils réellement appliqués (niveaux non nuls), pour les recopier dans le résultat. */
+/** Seuils réellement appliqués (niveaux non nuls), pour les recopier dans le résultat ; `strict` s'ils sont exclus. */
 export function seuilsAppliques(seuils) {
   if (!seuils) return null;
-  return Object.fromEntries(GRAVITES.filter((g) => typeof seuils[g] === 'number').map((g) => [g, seuils[g]]));
+  const appliques = Object.fromEntries(GRAVITES.filter((g) => typeof seuils[g] === 'number').map((g) => [g, seuils[g]]));
+  return seuils.strict ? { ...appliques, strict: seuils.sens === 'moins-est-pire' ? 'moins' : 'plus' } : appliques;
+}
+
+/** Paramètre de détection d'une règle (bloc `parametres` du référentiel) ; erreur s'il manque : pas de valeur de secours. */
+export function parametre(regle, cle) {
+  const valeur = regle?.parametres?.[cle];
+  if (typeof valeur !== 'number') throw new Error(`${regle?.id ?? 'règle'} : paramètre « ${cle} » absent du référentiel`);
+  return valeur;
+}
+
+/** Seuil d'une gravité (bloc `seuils`) quand le script s'en sert aussi pour désigner les occurrences ; erreur s'il manque. */
+export function seuilDeGravite(regle, gravite) {
+  const valeur = regle?.seuils?.[gravite];
+  if (typeof valeur !== 'number') throw new Error(`${regle?.id ?? 'règle'} : seuil « ${gravite} » absent du référentiel`);
+  return valeur;
+}
+
+const AUCUNE = Object.freeze({ gravite: null, seuilApplique: null });
+
+/** Statut d'une règle jugée : « à juger » s'il y a des candidats, « sans écart » s'il n'y en a aucun. */
+function statutJuge(regle, mesure) {
+  const nombre = Array.isArray(mesure.candidats) ? mesure.candidats.length : null;
+  if (regle.mode === 'juge') {
+    const aucun = nombre === 0 || (nombre === null && mesure.statut === 'sans-ecart');
+    return { statut: aucun ? 'sans-ecart' : 'a-juger', ...AUCUNE };
+  }
+  return regle.juge && nombre > 0 ? { statut: 'a-juger', ...AUCUNE } : null;
 }
 
 /**
- * Évalue une règle mesurée ou déduite.
- * mesure : {valeur (nombre ou objet), valeurSeuil (nombre comparé aux seuils, par défaut valeur), statut forcé facultatif}
- * Renvoie {statut, gravite, seuilApplique}.
+ * Seule fonction qui statue sur une règle, pour le mode web, le mode code et verdicts.mjs.
+ * mesure : {valeur (nombre ou objet), valeurSeuil (nombre comparé aux seuils, par défaut valeur),
+ * statut forcé facultatif (non-observe, non-mesurable, indetermine…), candidats facultatifs (règle jugée)}.
+ * Renvoie {statut, gravite, seuilApplique} ; seuilApplique n'est rempli que si les seuils ont servi.
  */
-export function evaluer(regle, mesure, audit = {}) {
-  if (regle.actif === false || !conditionsRemplies(regle, audit)) {
-    return { statut: 'non-applicable', gravite: null, seuilApplique: null };
+export function evaluer(regle, mesure = {}, audit = {}) {
+  if (regle.actif === false || !conditionsRemplies(regle, audit)) return { statut: 'non-applicable', ...AUCUNE };
+  const force = mesure?.statut;
+  if (force && force !== 'ecart' && force !== 'sans-ecart') {
+    if (!STATUTS.includes(force)) throw new Error(`${regle.id} : statut inconnu « ${force} »`);
+    return { statut: force, ...AUCUNE };
   }
-  if (regle.mode === 'juge') {
-    return { statut: 'a-juger', gravite: null, seuilApplique: null };
-  }
-  if (mesure?.statut && mesure.statut !== 'ecart' && mesure.statut !== 'sans-ecart') {
-    return { statut: mesure.statut, gravite: null, seuilApplique: null };
-  }
+  const juge = statutJuge(regle, mesure ?? {});
+  if (juge) return juge;
   const nombre = typeof mesure?.valeurSeuil === 'number' ? mesure.valeurSeuil : mesure?.valeur;
-  const brute = graviteDesSeuils(regle.seuils, nombre);
-  const gravite = plafonner(regle, brute);
-  return {
-    statut: gravite ? 'ecart' : 'sans-ecart',
-    gravite,
-    seuilApplique: seuilsAppliques(regle.seuils),
-  };
+  const gravite = plafonner(regle, graviteDesSeuils(regle.seuils, nombre));
+  return { statut: gravite ? 'ecart' : 'sans-ecart', gravite, seuilApplique: seuilsAppliques(regle.seuils) };
 }
 
 /** Lit tout le référentiel : {regles: Map id -> règle, empreinte}. */

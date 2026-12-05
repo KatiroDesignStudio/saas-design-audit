@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // saas-design-audit, mode code (Kaizen) : scan du dépôt.
 // node scanner.mjs --depot <chemin> --audit <.audit> [--front apps/web] [--primaire #2563EB] [--base-rem 16]
+// Sans --primaire, la couleur de l'action principale vient de web/portrait.json (actionPrincipale.fond) s'il existe.
 // Écrit code/scan.json et code/index.json (scellés), code/scan.diag.json (durée, non scellé).
 // Codes de sortie : 0 fait ; 1 refus relançable (front à choisir, dépôt trop gros) ou erreur ; 2 erreur d'usage.
 // Le code du dépôt audité n'est jamais exécuté : tout se lit comme du texte.
@@ -8,6 +9,7 @@
 import { existsSync, rmSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { dossierAudit, ecrireJson, lireArguments, verifierNode } from '../lib/commun.mjs';
+import { primaireDuPortrait } from '../lib/audit.mjs';
 import { analyserDepot } from '../lib/code/analyse-depot.mjs';
 import { construireIndexJson, construireScan } from '../lib/code/scan-json.mjs';
 import { jsonResume } from '../lib/code/outils.mjs';
@@ -31,7 +33,9 @@ function lireOptions() {
   const front = typeof options.front === 'string' ? options.front.replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, '') || '.' : null;
   if (front && (front.startsWith('/') || front.split('/').includes('..'))) usage('--front attend un dossier relatif au dépôt.');
   if (front && front !== '.' && !existsSync(join(depot, front))) usage(`le dossier du front est introuvable : ${front}`);
-  return { depot, audit: dossierAudit(options), front, primaire, baseRem };
+  const audit = dossierAudit(options);
+  const duPortrait = primaire ? null : primaireDuPortrait(audit);
+  return { depot, audit, front, primaire: primaire ?? duPortrait, sourcePrimaire: primaire ? 'option' : duPortrait ? 'portrait' : null, baseRem };
 }
 
 function ecrireRefus(dossierCode, analyse) {
@@ -43,7 +47,7 @@ function ecrireRefus(dossierCode, analyse) {
   process.exit(1);
 }
 
-function resume(scan, duree) {
+function resume(scan, duree, options) {
   const m = scan.mesures.regles;
   const principale = m['CODE-COUT-COULEUR-PRINCIPALE'].valeur;
   return {
@@ -51,6 +55,7 @@ function resume(scan, duree) {
     pile: { cadriciel: scan.pile.cadriciel, tailwind: scan.pile.tailwind, shadcn: scan.pile.shadcn, generateur: scan.pile.generateur, couverture: scan.pile.couverture },
     fichiers: { comptes: scan.fichiers.comptes, atteints: scan.fichiers.atteints, tests: scan.fichiers.tests },
     couleurPrincipale: { fichiers: principale.fichiers, sites: principale.sites, topologie: principale.topologie },
+    primaire: options.primaire ? { couleur: `#${options.primaire}`, source: options.sourcePrimaire } : null,
     alertes: scan.alertes.liste.length,
     git: scan.fichiers.git,
     recopies: m['CODE-COMPOSANTS-RECOPIES'].valeur,
@@ -76,7 +81,7 @@ function principal() {
   ecrireJson(join(dossierCode, 'scan.diag.json'), {
     version: 1, dureeMs: duree, node: process.versions.node, plateforme: process.platform, raisonGit: analyse.etat.raisonGit,
   });
-  process.stdout.write(jsonResume(resume(scan, duree)));
+  process.stdout.write(jsonResume(resume(scan, duree, options)));
 }
 
 try {

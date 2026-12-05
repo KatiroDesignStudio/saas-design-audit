@@ -2,6 +2,7 @@
 // en WebP : Chrome sert de moteur d'image. Deux sortes : spécimens de composants, premier écran flou à cadres numérotés.
 // Aucune page auditée n'est ouverte ici ; profil temporaire supprimé à la fin.
 
+import { esc } from '../lib/commun.mjs';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -10,7 +11,6 @@ import { ouvrirNavigateur } from './navigation.mjs';
 
 const LARGEUR_PLANCHE = 1200;
 const HAUTEUR_MAX = 1600;
-const echapper = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const dataUrl = (tampon) => `data:image/png;base64,${tampon.toString('base64')}`;
 
 const STYLE = '*{box-sizing:border-box}body{margin:0;padding:24px;font:14px/20px Helvetica,Arial,sans-serif;color:#1A1A1A;background:#FFFFFF}'
@@ -22,10 +22,10 @@ const STYLE = '*{box-sizing:border-box}body{margin:0;padding:24px;font:14px/20px
 export function htmlSpecimens(dossierWeb, spec) {
   const cases = spec.cases.filter((c) => existsSync(join(dossierWeb, c.image))).map((c) => {
     const img = dataUrl(readFileSync(join(dossierWeb, c.image)));
-    const lignes = c.lignes.map((l, j) => `<div class="${j > 0 ? 'ecart' : ''}">${echapper(l)}</div>`).join('');
-    return `<div class="case"><img src="${img}" alt=""><div class="titre">${echapper(c.titre)}</div>${lignes}</div>`;
+    const lignes = c.lignes.map((l, j) => `<div class="${j > 0 ? 'ecart' : ''}">${esc(l)}</div>`).join('');
+    return `<div class="case"><img src="${img}" alt=""><div class="titre">${esc(c.titre)}</div>${lignes}</div>`;
   });
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${STYLE}</style></head><body><h1>${echapper(spec.titre)}</h1><div class="rangee">${cases.join('')}</div></body></html>`;
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${STYLE}</style></head><body><h1>${esc(spec.titre)}</h1><div class="rangee">${cases.join('')}</div></body></html>`;
 }
 
 const ETIQUETTE = Object.freeze([32, 28]);
@@ -56,7 +56,7 @@ export function htmlRegard(dossierWeb, spec) {
   const poses = placerEtiquettes(spec.cadres, spec.fenetre);
   const cadres = poses.map(({ rect: [x, y, w, hh] }) => `<div style="position:absolute;box-sizing:border-box;left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border:4px solid #E11D48"></div>`).join('');
   const etiquettes = poses.map(({ lettre, etiquette: [x, y, w, hh] }) => `<span style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${hh}px;`
-    + `background:#E11D48;color:#FFFFFF;font:700 22px/28px Helvetica,Arial,sans-serif;text-align:center">${echapper(lettre)}</span>`).join('');
+    + `background:#E11D48;color:#FFFFFF;font:700 22px/28px Helvetica,Arial,sans-serif;text-align:center">${esc(lettre)}</span>`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;overflow:hidden}</style></head><body>`
     + `<div style="position:relative;width:${l}px;height:${h}px;overflow:hidden"><img src="${dataUrl(encoderPng(ecran))}" style="display:block;filter:blur(${spec.flou}px)">${cadres}${etiquettes}</div></body></html>`;
 }

@@ -1,12 +1,13 @@
 // saas-design-audit : onglet préparé, garde-fous et protocole de stabilité (docs/table-ronde/dev-web.md, section 3).
 // Jamais de clic, jamais de saisie : seules les touches Tab et Maj+Tab sont émises (focus.mjs).
 
+import { pause } from '../lib/commun.mjs';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { connecterCdp } from './cdp.mjs';
 import { lancerChrome, majeureDepuisProduit } from './chrome.mjs';
-import { LISTE_NOIRE_DEFAUT, attacherEnfants, attacherTravailleurs, garderSession, motifRefus } from './garde.mjs';
+import { attacherEnfants, attacherTravailleurs, garderSession, motifRefus } from './garde.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 export const MONDE = 'sda';
@@ -17,14 +18,13 @@ export const VUES = Object.freeze({
   reflow: Object.freeze({ nom: 'reflow', largeur: 320, hauteur: 640, mobile: false }),
 });
 
-export { LISTE_NOIRE_DEFAUT, MOTIFS_CREATION, estCreation, estInterdite, motifRefus } from './garde.mjs';
+export { estCreation, estInterdite, motifRefus } from './garde.mjs';
 
 export const PLAFOND_STABILITE = 15000;
 const CALME_MS = 500;
 const REQUETE_LONGUE_MS = 10000;
 const UA_MOBILE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
-const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Lance Chrome et ouvre la connexion CDP au navigateur. */
 export async function ouvrirNavigateur({ profil, langue = 'fr-FR', horsLigne = false, visible = false }) {
@@ -116,7 +116,8 @@ function suivreContextes(onglet) {
  * Ouvre un onglet préparé : garde-fous, monde isolé, suivi du réseau.
  * origine : seule origine dont les documents (page ou cadre) peuvent être chargés ; null : pas de contrôle d'origine.
  */
-export async function ouvrirOnglet(navigateur, { listeNoire = LISTE_NOIRE_DEFAUT, origine = null } = {}) {
+export async function ouvrirOnglet(navigateur, { listeNoire, origine = null } = {}) {
+  if (!Array.isArray(listeNoire) || listeNoire.length === 0) throw new Error('ouvrirOnglet : liste interdite absente ou vide');
   const { cdp } = navigateur;
   const { targetId } = await cdp.envoyer('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await cdp.envoyer('Target.attachToTarget', { targetId, flatten: true });

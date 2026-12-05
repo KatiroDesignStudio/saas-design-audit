@@ -1,8 +1,10 @@
 // saas-design-audit : cohérence visuelle. Couleurs (groupes ΔE 2000), échelles typographique et d'espacement,
 // rayons, ombres. Inventaires faits sur la vue desktop de chaque page (mobile si la page n'a pas de desktop).
 
+import { virgule } from '../../lib/commun.mjs';
 import { chroma, regrouperCouleurs } from '../../lib/couleurs.mjs';
 import { cumuler, memoriser, occurrence, vuesInventaire } from './contexte.mjs';
+import { motifPolicesExclues } from '../lexiques.mjs';
 
 export const ROLES_COULEUR = Object.freeze(['texte', 'fond', 'bordure']);
 export const PROPRIETE_ROLE = Object.freeze({ texte: 'color', fond: 'background-color', bordure: 'border-color' });
@@ -38,7 +40,7 @@ export function couleursProches(ctx) {
       const membres = g.membres.filter((m) => !estDefautNavigateur(m, role));
       const autre = parRole[role].liste.find((c) => membres.includes(c.cle) && c.cle !== g.representant && c.exemple);
       if (membres.length < 2 || !autre) continue;
-      occurrences.push(occurrence(autre.exemple.vue, autre.exemple.e, `${membres.join(', ')} (${role}, écart ${String(g.deMax).replace('.', ',')})`, PROPRIETE_ROLE[role]));
+      occurrences.push(occurrence(autre.exemple.vue, autre.exemple.e, `${membres.join(', ')} (${role}, écart ${virgule(g.deMax)})`, PROPRIETE_ROLE[role]));
     }
   }
   return { valeur: occurrences.length, occurrences };
@@ -96,7 +98,6 @@ export function detecterBaseEspacement(valeurs) {
   return { base, horsEchelle };
 }
 
-const POLICE_EXCLUE = /mono|courier|consolas|menlo|icon|awesome|material symbols|material icons|glyph|feather/i;
 const demiPixel = (px) => Math.round(px * 2) / 2;
 
 /** Caractères par taille (pondération des textes visibles, vues d'inventaire). */
@@ -118,7 +119,8 @@ export function typo(ctx) {
   return memoriser(ctx, 'typo', () => {
     const vues = vuesInventaire(ctx);
     const tailles = cumuler(vues, (v) => ({ histo: v.styles?.taillesTexte, ex: v.styles?.exemples?.taillesTexte }));
-    const familles = cumuler(vues, (v) => ({ histo: v.styles?.familles })).filter((f) => !POLICE_EXCLUE.test(f.cle));
+    const exclues = motifPolicesExclues(ctx.lexiques);
+    const familles = cumuler(vues, (v) => ({ histo: v.styles?.familles })).filter((f) => !exclues.test(f.cle));
     const caracteres = caracteresParTaille(ctx);
     const distinctes = [...new Set(tailles.map((t) => demiPixel(Number(t.cle))))];
     const corps = [...caracteres.entries()].sort((a, b) => b[1].caracteres - a[1].caracteres)[0]?.[0] ?? 16;
@@ -141,7 +143,7 @@ export function echelleTypo(ctx) {
   const horsCar = [...t.caracteres.entries()].filter(([px]) => hors.has(px)).reduce((a, [, x]) => a + x.caracteres, 0);
   const valeur = { tailles: t.distinctes.length, familles: t.familles.length, horsEchelle: total ? Math.round((horsCar / total) * 1000) / 10 : 0 };
   const occurrences = [...t.caracteres.entries()].filter(([px]) => hors.has(px)).sort((a, b) => a[0] - b[0])
-    .map(([px, x]) => occurrence(x.exemple.vue, x.exemple.e, `${String(px).replace('.', ',')} px hors échelle (${x.caracteres} caractères)`, 'font-size'));
+    .map(([px, x]) => occurrence(x.exemple.vue, x.exemple.e, `${virgule(px)} px hors échelle (${x.caracteres} caractères)`, 'font-size'));
   return { valeur, valeurSeuil: niveauTypo(valeur), occurrences, details: `échelle ${t.echelle.type}${t.echelle.ratio ? ` ${t.echelle.ratio}` : ''}` };
 }
 

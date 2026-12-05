@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
 import { ecrireJson, sceller } from '../../../plugins/saas-design-audit/scripts/lib/commun.mjs';
-import { executerVerdicts } from '../../../plugins/saas-design-audit/scripts/verdicts.mjs';
+import { executerVerdicts, fichierReponses } from '../../../plugins/saas-design-audit/scripts/verdicts.mjs';
 import { fichierLiens, GRILLE_LIENS, ID_LIENS } from '../../../plugins/saas-design-audit/scripts/lib/code/liens-a-juger.mjs';
 import { aJuger, audit, liens, pages, portrait, portraitDiag, reglesCode, reglesWeb, reponses } from './donnees.mjs';
 
@@ -154,7 +154,7 @@ function principal() {
   const preuveDe = (l) => reglesWeb.regles.find((r) => r.id === l.constat).preuves[l.exemple - 1];
   const aJugerLiens = fichierLiens(liens.liens, preuveDe, { depot: null, grille: GRILLE_LIENS });
   ecrireJson(join(AUDIT, 'code', 'a-juger', `${ID_LIENS}.json`), aJugerLiens);
-  for (const fichier of reponses) ecrire(`reponses/${fichier.agent}.json`, fichier, false);
+  for (const fichier of reponses) ecrire(`reponses/${fichierReponses(fichier.agent, fichier.relit)}`, fichier, false);
   process.stdout.write(`${JSON.stringify(executerVerdicts(AUDIT, REFERENTIEL))}\n`);
 }
 

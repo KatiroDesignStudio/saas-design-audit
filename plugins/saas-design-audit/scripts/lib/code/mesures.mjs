@@ -3,6 +3,7 @@
 // valeurSeuil est le nombre comparé aux seuils ; pour les règles à deux niveaux, il vaut le niveau atteint.
 
 import { deltaEHex, regrouperCouleurs } from '../couleurs.mjs';
+import { chargerReferentiel, parametre } from '../regles.mjs';
 import { comparerOctets, uniquesTries } from './outils.mjs';
 
 export const PREUVES_MAX = 20;
@@ -116,17 +117,16 @@ export function themeSombre(inv, contexte, extrait) {
   };
 }
 
-/**
- * Taux d'usage du composant de base qui bornent les niveaux de CODE-COMPOSANTS-DIVERS. Le référentiel ne les
- * porte qu'en texte (seuils.niveaux), pas en nombre : ils restent ici, à tenir d'accord avec ce texte.
- */
-const TAUX_NIVEAU_2 = 0.6;
-const TAUX_NIVEAU_1 = 0.9;
+/** Taux d'usage du composant de base qui bornent les niveaux de CODE-COMPOSANTS-DIVERS : bloc `parametres` du référentiel. */
+function tauxNiveaux() {
+  const regle = chargerReferentiel().regles.get('CODE-COMPOSANTS-DIVERS');
+  return { niveau1: parametre(regle, 'tauxNiveau1Pourcent') / 100, niveau2: parametre(regle, 'tauxNiveau2Pourcent') / 100 };
+}
 
-/** Niveau d'un type : 2 si 3 implémentations ou plus, ou taux < 60 % ; 1 si 2 implémentations, ou taux de 60 à 90 %. */
-function niveauComposant(t) {
+/** Niveau d'un type : 2 si 3 implémentations ou plus, ou taux sous le niveau 2 ; 1 si 2 implémentations, ou taux sous le niveau 1. */
+function niveauComposant(t, taux) {
   const parNombre = t.implementations.length >= 3 ? 2 : t.implementations.length === 2 ? 1 : 0;
-  const parTaux = t.taux === null ? 0 : t.taux < TAUX_NIVEAU_2 ? 2 : t.taux < TAUX_NIVEAU_1 ? 1 : 0;
+  const parTaux = t.taux === null ? 0 : t.taux < taux.niveau2 ? 2 : t.taux < taux.niveau1 ? 1 : 0;
   return Math.max(parNombre, parTaux);
 }
 
@@ -135,10 +135,11 @@ export function composantsDiversMesure(divers, extrait) {
   const types = [divers.bouton, divers.champ];
   const sites = types.flatMap((t) => t.sitesImplementations);
   const taux = types.map((t) => t.taux).filter((x) => x !== null);
+  const seuilsTaux = tauxNiveaux();
   return {
     valeur: { implementations: Math.max(...types.map((t) => t.implementations.length)), taux: taux.length ? Math.round(Math.min(...taux) * 100) : null },
     details: { bouton: resume(divers.bouton), champ: resume(divers.champ) },
-    valeurSeuil: Math.max(...types.map(niveauComposant)),
+    valeurSeuil: Math.max(...types.map((t) => niveauComposant(t, seuilsTaux))),
     ...preuves([...sites, ...types.flatMap((t) => t.sitesNatifs)], extrait),
   };
 }

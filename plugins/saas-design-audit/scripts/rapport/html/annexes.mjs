@@ -66,7 +66,7 @@ function detailsFiabilite(m) {
   return `<dl class="definitions">
 ${definition(lib('chrome'), esc(machine?.chrome ?? '?'))}${definition(lib('systeme'), esc(machine?.systeme ?? '?'))}
 ${definition(lib('vuesInstables'), listeOuAucun(vuesAvecMotifs(machine), m))}${definition(lib('policesSysteme'), listeOuAucun(f?.policesSysteme, m))}
-${definition(lib('bandeaux'), listeOuAucun(f?.bandeaux, m))}${definition(lib('zonesMouvantes'), nombre(f?.zonesMouvantes ?? 0, 0))}</dl>`;
+${definition(lib('bandeaux'), listeOuAucun(f?.bandeaux, m))}${definition(lib('clavierTronque'), listeOuAucun(f?.clavierTronque, m))}${definition(lib('zonesMouvantes'), nombre(f?.zonesMouvantes ?? 0, 0))}</dl>`;
 }
 
 /** Encart « Fiabilité de la mesure », rempli par script à partir du portrait et de son diagnostic. */

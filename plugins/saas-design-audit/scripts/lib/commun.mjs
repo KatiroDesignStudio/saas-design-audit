@@ -67,20 +67,35 @@ export function arrondir(nombre, decimales = 2) {
   return Object.is(r, -0) ? 0 : r;
 }
 
-/** Histogramme trié par clé : {valeur: occurrences}. */
-export function histogramme(valeurs) {
-  const compte = new Map();
-  for (const v of valeurs) compte.set(String(v), (compte.get(String(v)) ?? 0) + 1);
-  return Object.fromEntries([...compte.keys()].sort(comparerCles).map((cle) => [cle, compte.get(cle)]));
+/** Comparaison en ordre d'octets (jamais localeCompare : le résultat ne doit pas dépendre de LANG). */
+export function comparerOctets(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
 }
 
-/** Tri des clés : numérique si les deux le sont, sinon alphabétique stable. */
-export function comparerCles(a, b) {
-  const na = Number.parseFloat(a);
-  const nb = Number.parseFloat(b);
-  const deuxNombres = String(na) === String(a).replace(/px$/, '') && String(nb) === String(b).replace(/px$/, '');
-  if (deuxNombres && na !== nb) return na - nb;
-  return a < b ? -1 : a > b ? 1 : 0;
+/** Attente, en millisecondes. */
+export const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Nombre écrit avec la virgule décimale française, sans autre mise en forme (preuves, détails). */
+export const virgule = (n) => String(n).replace('.', ',');
+
+const ENTITES = Object.freeze({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' });
+
+/** Échappe un texte pour le HTML ou le SVG (contenu et attributs). Tout texte venu d'un site audité passe ici. */
+export function esc(valeur) {
+  return String(valeur ?? '').replace(/[&<>"']/g, (c) => ENTITES[c]);
+}
+
+/** Coupe un texte trop long, espaces réduits, avec points de suspension. */
+export function couper(texte, max = 120) {
+  const t = String(texte ?? '').replace(/\s+/g, ' ').trim();
+  return t.length > max ? `${t.slice(0, max - 1)}…` : t;
+}
+
+/** Indice de Jaccard de deux ensembles (Set). */
+export function jaccard(a, b) {
+  let commun = 0;
+  for (const x of a) if (b.has(x)) commun += 1;
+  return commun / (a.size + b.size - commun);
 }
 
 /** Lit un fichier JSON ; message clair s'il manque ou s'il est invalide. */
@@ -99,11 +114,6 @@ export function ecrireJson(chemin, valeur) {
   const temporaire = `${chemin}.tmp-${process.pid}`;
   writeFileSync(temporaire, `${JSON.stringify(valeur, null, 2)}\n`, 'utf8');
   renameSync(temporaire, chemin);
-}
-
-/** Lit un fichier du référentiel du plugin (referentiel/{nom}.json). */
-export function lireReferentiel(nom) {
-  return lireJson(join(RACINE_PLUGIN, 'referentiel', `${nom}.json`));
 }
 
 /** Version du plugin, lue dans plugin.json. */

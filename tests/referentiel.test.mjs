@@ -140,10 +140,16 @@ test('les seuils ont la forme du contrat et sont absents des règles jugées', (
     for (const cat of Object.values(s.categories ?? {})) {
       for (const g of GRAVITES) assert.ok(g in cat, `${r.id} : categories.${g}`);
     }
-    // Le moteur accepte la règle : premier seuil atteint donne un écart, plafonné.
+    assert.ok(s.strict === undefined || s.strict === true, `${r.id} : seuils.strict vaut true ou est absent`);
+    for (const [cle, v] of Object.entries(r.parametres ?? {})) assert.equal(typeof v, 'number', `${r.id} : parametres.${cle}`);
+    // Le moteur accepte la règle : premier seuil atteint donne un écart, plafonné. Un seuil strict est exclu :
+    // la valeur égale au seuil reste sans écart, la valeur juste au delà en donne un.
     const premier = nombres[0];
-    const resultat = evaluer(r, { valeur: premier }, { typeProduit: 'b2b', publicDeveloppeur: 'non' });
+    const contexte = { typeProduit: 'b2b', publicDeveloppeur: 'non' };
+    const pas = s.sens === 'plus-est-pire' ? 0.01 : -0.01;
+    const resultat = evaluer(r, { valeur: s.strict ? premier + pas : premier }, contexte);
     assert.equal(resultat.statut, 'ecart', `${r.id} : évaluation au premier seuil`);
+    if (s.strict) assert.equal(evaluer(r, { valeur: premier }, contexte).statut, 'sans-ecart', `${r.id} : seuil strict exclu`);
   }
 });
 
@@ -155,6 +161,7 @@ test('les règles jugées et confirmées portent une grille fermée cohérente',
     const j = r.juge;
     assert.ok(['mura', 'muri', 'muda'].includes(j.agent), `${r.id} : agent ${j.agent}`);
     assert.ok(typeof j.entree === 'string' && j.entree.length, `${r.id} : entree`);
+    assert.ok(Array.isArray(j.consignes) && j.consignes.length && j.consignes.every((c) => typeof c === 'string' && c.length), `${r.id} : consignes de jugement (les mêmes pour l'analyste et Jidoka)`);
     const reponses = new Map(j.questions.map((q) => [q.id, q.reponses]));
     assert.equal(reponses.size, j.questions.length, `${r.id} : questions uniques`);
     for (const q of j.questions) {
@@ -200,7 +207,10 @@ test('les textes pour le lecteur n\'emploient que les accolades admises', () => 
   for (const r of regles) {
     for (const [cle, texte] of Object.entries(r.lecteur)) {
       for (const a of accolades(texte)) {
-        const admise = ACCOLADES_LECTEUR.includes(a) || /^valeur\.[a-zA-Z]+$/.test(a);
+        const [racine, cle] = a.split('.');
+        const admise = ACCOLADES_LECTEUR.includes(a) || /^valeur\.[a-zA-Z]+$/.test(a)
+          || (racine === 'parametres' && typeof r.parametres?.[cle] === 'number')
+          || (racine === 'seuils' && GRAVITES.includes(cle) && typeof r.seuils?.[cle] === 'number');
         assert.ok(admise, `${r.id} : accolade {${a}} dans lecteur.${cle}`);
       }
     }

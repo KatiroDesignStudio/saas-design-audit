@@ -21,17 +21,27 @@ export function numeroter(regle, candidats) {
   });
 }
 
-/** Limite les images envoyées à un agent : 12 au plus par règle (les suivantes sont retirées et comptées). */
-function plafonnerImages(candidats) {
-  let restantes = IMAGES_MAX;
+/**
+ * Limite les images envoyées à un agent : 12 au plus par règle. Un candidat qui avait des images et n'en garde
+ * aucune est retiré (un agent ne juge pas sans voir) ; le nombre de retirés est inscrit dans le fichier à juger.
+ */
+export function plafonnerImages(candidats, max = IMAGES_MAX) {
+  let restantes = max;
   const vues = new Set();
-  return candidats.map((c) => {
-    const nouvelles = (c.images ?? []).filter((img) => !vues.has(img));
-    const gardees = nouvelles.slice(0, Math.max(0, restantes));
-    restantes -= gardees.length;
-    for (const img of gardees) vues.add(img);
-    return { ...c, images: (c.images ?? []).filter((img) => vues.has(img)) };
-  });
+  const gardes = [];
+  let retires = 0;
+  for (const c of candidats) {
+    const images = c.images ?? [];
+    const nouvelles = images.filter((img) => !vues.has(img));
+    if (images.length > 0 && nouvelles.length > restantes) {
+      retires += 1;
+      continue;
+    }
+    restantes -= nouvelles.length;
+    for (const img of nouvelles) vues.add(img);
+    gardes.push(c);
+  }
+  return { candidats: gardes, retires };
 }
 
 /** Retire tous les web/a-juger/*.json : une règle qui n'est plus à juger ne laisse pas d'ancien fichier. */
@@ -43,7 +53,7 @@ export function viderAJuger(dossierWeb) {
 
 /**
  * Écrit web/a-juger/{REGLE}.json pour chaque règle en « a-juger », après avoir retiré ceux d'une agrégation
- * précédente. Renvoie {regle: nombre de candidats}.
+ * précédente. Renvoie {regle: {agent, candidats, retires}}.
  */
 export function fichiersAJuger(ctx, regles, resultats) {
   viderAJuger(ctx.dossierWeb);
@@ -51,11 +61,12 @@ export function fichiersAJuger(ctx, regles, resultats) {
   const bilan = {};
   for (const regle of regles) {
     if (!regle.juge || statut.get(regle.id) !== 'a-juger') continue;
-    const candidats = plafonnerImages(numeroter(regle.id, ctx.candidats.get(regle.id) ?? []));
+    const { candidats, retires } = plafonnerImages(numeroter(regle.id, ctx.candidats.get(regle.id) ?? []));
+    const agent = regle.juge.agent ?? null;
     ecrireJson(join(ctx.dossierWeb, 'a-juger', `${regle.id}.json`), sceller({
-      version: 1, regle: regle.id, agent: regle.juge.agent ?? null, grille: regle.juge, candidats,
+      version: 1, regle: regle.id, agent, grille: regle.juge, candidats, ...(retires ? { retires } : {}),
     }));
-    bilan[regle.id] = candidats.length;
+    bilan[regle.id] = { agent, candidats: candidats.length, retires };
   }
   return bilan;
 }

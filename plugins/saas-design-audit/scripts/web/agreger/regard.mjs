@@ -4,7 +4,7 @@
 // surface), puis textes visibles (titres, liens, boutons sans fond, textes) par poids typographique. Aucun cadre
 // ne chevauche un autre : un concurrent qui touche un cadre déjà posé est sauté.
 
-import { accent, actionPrincipale } from './composants.mjs';
+import { accent, actionPrincipale, destructeurs } from './composants.mjs';
 
 export const PREMIER_ECRAN = Object.freeze([1440, 900]);
 const CONCURRENTS_MAX = 4;
@@ -53,7 +53,7 @@ function textesConcurrents(v) {
 function cadresFixes(ctx, v) {
   const rect = (e) => ctx.element(v, e)?.rect;
   const h1 = (v.titres ?? []).find((t) => t.niveau === 1 && !t.masque && dansEcran(rect(t.e)));
-  const p = actionPrincipale(v);
+  const p = actionPrincipale(v, destructeurs(ctx));
   return [
     ...(h1 ? [{ lettre: 'T', e: h1.e, rect: rect(h1.e), sens: `titre principal « ${court(h1.texte)} »` }] : []),
     ...(p && dansEcran(rect(p.e)) ? [{ lettre: 'P', e: p.e, rect: rect(p.e), sens: `action principale « ${court(p.texte)} »` }] : []),

@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dossierAudit, erreurUsage, lireArguments, lireJson, sceauValide, terminer, verifierNode } from '../lib/commun.mjs';
 import { lireOptions, verifierFiltrePages } from './collecter.mjs';
+import { pagesRetenues } from '../lib/audit.mjs';
 
 /** Statuts qui rendent la collecte incomplète : la reprise les relance. */
 export const STATUTS_INCOMPLETS = Object.freeze(['erreur', 'session-perdue']);
@@ -41,11 +42,11 @@ function classer(dossier, page, vue) {
 export function verifier(dossier, { vues = ['desktop', 'mobile', 'reflow'], pages: filtre = null } = {}) {
   const fichierPages = join(dossier, 'web', 'pages.json');
   if (!existsSync(fichierPages)) throw erreurUsage('web/pages.json manque : rien à vérifier.');
-  const toutes = lireJson(fichierPages).pages;
-  verifierFiltrePages(toutes, filtre);
-  const pages = toutes.filter((p) => p.retenue !== false && (!filtre || filtre.includes(p.id)));
+  const contenu = lireJson(fichierPages);
+  verifierFiltrePages(contenu.pages, filtre);
+  const pages = pagesRetenues(contenu, filtre);
   const etat = { pages: pages.length, attendues: pages.length * vues.length, manquants: [], invalides: [], instables: [], nonCollectees: [] };
-  for (const page of [...pages].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+  for (const page of pages) {
     for (const vue of vues) {
       const cle = `${page.id}/${vue}`;
       const { classe, statut } = classer(dossier, page, vue);

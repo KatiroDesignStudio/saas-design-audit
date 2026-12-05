@@ -13,25 +13,28 @@
       "seuils": {
         "unite": "pourcent",
         "sens": "moins-est-pire",
-        "conseil": 89.9,
-        "mineur": 69.9,
-        "majeur": 39.9,
+        "strict": true,
+        "conseil": 90,
+        "mineur": 70,
+        "majeur": 40,
         "bloquant": null,
         "categories": {
           "typo": {
             "unite": "pourcent",
             "sens": "moins-est-pire",
-            "conseil": 89.9,
-            "mineur": 74.9,
-            "majeur": 49.9,
+            "strict": true,
+            "conseil": 90,
+            "mineur": 75,
+            "majeur": 50,
             "bloquant": null
           },
           "espacement": {
             "unite": "pourcent",
             "sens": "moins-est-pire",
-            "conseil": 89.9,
-            "mineur": 74.9,
-            "majeur": 49.9,
+            "strict": true,
+            "conseil": 90,
+            "mineur": 75,
+            "majeur": 50,
             "bloquant": null
           }
         }
@@ -191,9 +194,10 @@
       "seuils": {
         "unite": "pourcent",
         "sens": "moins-est-pire",
+        "strict": true,
         "conseil": null,
         "mineur": null,
-        "majeur": 99.9,
+        "majeur": 100,
         "bloquant": null
       },
       "graviteMax": "majeur",
@@ -231,9 +235,13 @@
         "majeur": 2,
         "bloquant": null,
         "niveaux": {
-          "1": "Deux implémentations d'un même composant (bouton ou champ), ou un taux d'usage du composant de base entre 60 et 90 %.",
-          "2": "Trois implémentations ou plus, ou un taux d'usage sous 60 %."
+          "1": "Deux implémentations d'un même composant (bouton ou champ), ou un taux d'usage du composant de base entre {parametres.tauxNiveau2Pourcent} et {parametres.tauxNiveau1Pourcent} %.",
+          "2": "Trois implémentations ou plus, ou un taux d'usage sous {parametres.tauxNiveau2Pourcent} %."
         }
+      },
+      "parametres": {
+        "tauxNiveau1Pourcent": 90,
+        "tauxNiveau2Pourcent": 60
       },
       "graviteMax": "majeur",
       "mesure": "Pour le bouton et le champ texte, une implémentation est un composant exporté nommé *Button, *Btn, *Input ou *Field qui rend une balise native et pas le composant de base (ui/button, ui/input, sinon le plus importé). Taux d'usage = balises du composant de base et de ses enveloppes, divisé par ce même nombre plus les balises natives hors implémentations. La valeur est un objet {implementations, taux} ; valeurSeuil porte le niveau.",
@@ -279,6 +287,10 @@
       "juge": {
         "agent": "muda",
         "entree": "Deux extraits de code de 60 lignes au plus, avec pour chacun le fichier, les numéros de lignes et le nom du composant ou de la fonction qui l'englobe (composant).",
+        "consignes": [
+          "Le contexte nomme le composant ou la fonction qui englobe chaque extrait (composant).",
+          "Deux extraits rendent le même composant s'ils produisent la même structure d'interface pour le même usage, même avec des noms de variables, des textes ou des classes un peu différents. Deux composants de structure voisine mais d'usages différents (une carte de projet et une carte de facture qui n'affichent pas les mêmes informations) ne sont pas des copies."
+        ],
         "questions": [
           {
             "id": "Q1",

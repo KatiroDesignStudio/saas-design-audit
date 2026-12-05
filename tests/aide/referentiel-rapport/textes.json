@@ -4,7 +4,10 @@
     "titre": "Relevé de l'interface de {site}",
     "perimetre": "{pages} pages, {vues}, {connexion}"
   },
-  "connexion": { "aucune": "sans connexion", "compte-test": "avec un compte de test" },
+  "connexion": {
+    "aucune": "sans connexion",
+    "compte-test": "avec un compte de test"
+  },
   "avertissements": {
     "accessibilite": "Ce document est un relevé automatisé d'indices d'accessibilité. Il ne constitue pas un audit de conformité au RGAA et ne permet ni de déclarer ni de contester la conformité du site (totalement, partiellement ou non conforme). Seule une évaluation selon la méthode officielle du RGAA, menée sur un échantillon de pages et sur l'ensemble des critères, y compris par des tests manuels, peut fonder une déclaration d'accessibilité. Ce relevé examine tout ou partie de {criteres} critères sur 106 ; les autres ne sont pas vérifiables par script. L'absence d'anomalie détectée ne signifie pas que le critère est respecté.",
     "couts": "Estimation par lecture du texte du code, sans compilation. Les chiffres portent sur les fichiers atteints depuis un point d'entrée ; la liste permet de les vérifier à la main.",
@@ -41,5 +44,70 @@
     "geometrie": "Positions et tailles : peuvent bouger d'un système à l'autre.",
     "pixels": "Lu dans la capture : sensible aux polices et au rendu.",
     "texte": "Lu dans le texte du code, sans l'exécuter."
+  },
+  "modes": {
+    "mesure": "Mesuré",
+    "deduit": "Comparé entre pages",
+    "juge": "Jugé sur capture"
+  },
+  "gravites": {
+    "bloquant": "Bloquant",
+    "majeur": "Majeur",
+    "mineur": "Mineur",
+    "conseil": "Conseil"
+  },
+  "verdicts": {
+    "ecart": "Écart",
+    "sans-ecart": "Aucun écart",
+    "a-verifier": "À vérifier",
+    "non-repondu": "Non répondu"
+  },
+  "statuts": {
+    "ecart": "Écart",
+    "sans-ecart": "Aucun écart relevé",
+    "non-applicable": "Non applicable",
+    "non-observe": "Non observé",
+    "non-mesurable": "Non mesurable",
+    "indetermine": "Indéterminé",
+    "a-juger": "En attente de jugement",
+    "a-verifier": "À vérifier",
+    "non-repondu": "Non répondu"
+  },
+  "domaines": {
+    "coherence": "Cohérence visuelle",
+    "composants": "Composants",
+    "redaction": "Rédaction",
+    "ergonomie": "Ergonomie",
+    "accessibilite": "Accessibilité",
+    "code": "Code",
+    "alertes": "Alertes"
+  },
+  "vues": {
+    "desktop": "bureau",
+    "mobile": "mobile",
+    "reflow": "zoom à 320 px"
+  },
+  "liens": {
+    "certain": "Certain",
+    "probable": "Probable",
+    "candidat": "Candidat",
+    "non-retrouve": "Non retrouvé"
+  },
+  "classesStabilite": {
+    "styles": "styles",
+    "geometrie": "géométrie",
+    "pixels": "pixels",
+    "texte": "texte"
+  },
+  "topologies": {
+    "un point": "un point",
+    "peu de points": "peu de points",
+    "disperse": "dispersé",
+    "inconnu": "inconnu"
+  },
+  "signature": {
+    "rapport": "Rapport produit par saas-design-audit, de Katiro Studio",
+    "web": "Cet audit a été produit par l'équipe d'agents de Katiro Studio. Pour aller plus loin (corriger ces écarts, poser un design system), [Katiro Studio](https://www.katiro.studio/) peut vous accompagner.",
+    "code": "Cet audit a été produit par l'équipe d'agents de Katiro Studio. Pour aller plus loin (réduire ces coûts, poser un design system), [Katiro Studio](https://www.katiro.studio/) peut vous accompagner."
   }
 }

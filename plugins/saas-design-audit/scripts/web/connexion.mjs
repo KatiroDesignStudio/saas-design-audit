@@ -7,21 +7,15 @@
 
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dossierAudit, lireArguments, sortirEnUsage, terminer, verifierNode } from '../lib/commun.mjs';
+import { RACINE_PLUGIN, dossierAudit, lireArguments, sortirEnUsage, terminer, verifierNode } from '../lib/commun.mjs';
+import { urlValide } from '../lib/formats.mjs';
+import { chargerLexiques, listeNoire } from './lexiques.mjs';
 import { lancerChrome } from './chrome.mjs';
 import { connecterCdp } from './cdp.mjs';
 import { aller, evaluer, ouvrirNavigateur, ouvrirOnglet, stabiliser } from './navigation.mjs';
 
 const PAGE_CONNEXION = /\/(login|signin|sign-in|connexion|se-connecter|auth|sso)(\/|\?|$)/i;
 const CHAMP_MOT_DE_PASSE = '[...document.querySelectorAll("input[type=password]")].some((e) => e.checkVisibility())';
-
-const urlValide = (u) => {
-  try {
-    return /^https?:$/.test(new URL(u).protocol);
-  } catch {
-    return false;
-  }
-};
 
 /** Ouvre la page de connexion dans une fenêtre visible et attend sa fermeture par l'utilisateur. */
 export async function ouvrirConnexion(dossier, url) {
@@ -48,7 +42,8 @@ const MOTIFS_REFUS = Object.freeze({
 export async function verifierSession(dossier, url) {
   const navigateur = await ouvrirNavigateur({ profil: join(dossier, 'navigateur') });
   try {
-    const onglet = await ouvrirOnglet(navigateur, { origine: new URL(url).origin });
+    const noire = listeNoire(chargerLexiques(join(RACINE_PLUGIN, 'referentiel')).lexiques);
+    const onglet = await ouvrirOnglet(navigateur, { listeNoire: noire, origine: new URL(url).origin });
     const nav = await aller(onglet, url);
     if (nav.bloquee) return { connecte: false, motif: MOTIFS_REFUS[nav.erreur] ?? MOTIFS_REFUS['liste-noire'] };
     if (nav.erreur) return { connecte: false, motif: `page inaccessible (${nav.erreur})` };

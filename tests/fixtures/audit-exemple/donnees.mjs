@@ -282,13 +282,23 @@ export const reponses = [
     ],
   },
   {
-    version: 1, agent: 'jidoka',
+    version: 1, agent: 'jidoka', relit: 'muri',
     reponses: [
       reponse('ERG-HIER-REGARD:P001:desktop:1', 'ERG-HIER-REGARD', { Q1: 'NON', Q2: 'NON' }),
       reponse('ERG-HIER-REGARD:P002:desktop:1', 'ERG-HIER-REGARD', { Q1: 'OUI', Q2: 'OUI' }),
       reponse('ERG-HIER-REGARD:P003:desktop:1', 'ERG-HIER-REGARD', { Q1: 'OUI', Q2: 'ABSENTE' }, 'titre lisible malgré le flou'),
       reponse('ERG-SIGN-ICONE-CONVENTION:P004:desktop:1', 'ERG-SIGN-ICONE-CONVENTION', { Q1: 'engrenage' }),
+    ],
+  },
+  {
+    version: 1, agent: 'jidoka', relit: 'mura',
+    reponses: [
       reponse('COH-VARIANTES-INCOHERENTES:P001:desktop:1', 'COH-VARIANTES-INCOHERENTES', { Q1: 'OUI', Q2: 'NON' }),
+    ],
+  },
+  {
+    version: 1, agent: 'jidoka', relit: 'muda',
+    reponses: [
       reponse('LIENS:1', 'LIENS', { Q1: 'NON' }),
       reponse('LIENS:2', 'LIENS', { Q1: 'OUI' }),
       reponse('LIENS:3', 'LIENS', { Q1: 'NON' }),

@@ -7,25 +7,18 @@
 import { corpsRequete, postPermis } from './lectures-post.mjs';
 
 /**
- * Liste interdite par défaut (docs/table-ronde/dev-web.md, section 7), complétée par referentiel/lexiques/urls-interdites.json.
+ * La liste interdite et les motifs de création viennent du seul référentiel (referentiel/lexiques/urls-interdites.json,
+ * lu par lexiques.mjs, qui refuse de démarrer s'il manque). Forme d'une entrée de liste interdite :
  * motif : comparé au chemin et aux paramètres normalisés (minuscules, sans accents, après décodage).
  * mot : vrai si le motif doit former un mot entier (« pay » refuse /pay et /pay-now, pas /pays ni /payroll ;
  * « order » refuse /order, pas /orders, liste de commandes).
  * portee : « toutes » (par défaut) ou « navigation » (documents seulement : /api/ en lecture sert à afficher la page).
  */
-export const LISTE_NOIRE_DEFAUT = Object.freeze([
-  ...['logout', 'log-out', 'log_out', 'logoff', 'log-off', 'signout', 'sign-out', 'sign_out', 'signoff', 'sign-off',
-    'disconnect', 'deconnexion', 'se-deconnecter', 'abmelden', 'cerrar-sesion', 'cerrar_sesion',
-    'delete', 'supprimer', 'remove', 'destroy', 'unsubscribe', 'desabonner', 'desinscrire', 'cancel', 'annuler',
-    'resilier', 'revoke', 'reset', 'archive', 'action=', 'confirm',
-    'checkout', 'billing', 'facturation', 'upgrade', 'acheter'].map((motif) => ({ motif })),
-  ...['pay', 'payment', 'paiement', 'purchase', 'buy', 'subscribe', 'abonnement', 'order', 'commande']
-    .map((motif) => ({ motif, mot: true })),
-  ...['/api/', 'token='].map((motif) => ({ motif, portee: 'navigation' })),
-].map(Object.freeze));
 
-/** URL qui pourraient créer quelque chose dès l'ouverture : découvertes mais décochées. */
-export const MOTIFS_CREATION = Object.freeze(['/new', '/nouveau', '/nouvelle', '/create', '/creer', '/invite']);
+/** Une liste de sécurité absente ou vide est une erreur de programmation : on s'arrête plutôt que de tout laisser passer. */
+function exigerListe(motifs, nom) {
+  if (!Array.isArray(motifs) || motifs.length === 0) throw new Error(`${nom} absente ou vide (referentiel/lexiques/urls-interdites.json)`);
+}
 
 const METHODES_PERMISES = new Set(['GET', 'HEAD']);
 /** Fichiers statiques : jamais une action, même si leur nom contient un motif (reset.css, delete-icon.svg). */
@@ -52,7 +45,7 @@ export function partieTestee(url) {
   }
 }
 
-const echapper = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const echapperRegex = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const motsCompiles = new Map();
 
 /** Entrée de liste normalisée : {motif, mot, portee}. Accepte une chaîne (ancien format). */
@@ -63,19 +56,21 @@ export function entreeListe(e) {
 
 function correspond(partie, { motif, mot }) {
   if (!mot) return partie.includes(motif);
-  if (!motsCompiles.has(motif)) motsCompiles.set(motif, new RegExp(`(?:^|[^\\p{L}\\p{N}])${echapper(motif)}(?:$|[^\\p{L}\\p{N}])`, 'u'));
+  if (!motsCompiles.has(motif)) motsCompiles.set(motif, new RegExp(`(?:^|[^\\p{L}\\p{N}])${echapperRegex(motif)}(?:$|[^\\p{L}\\p{N}])`, 'u'));
   return motsCompiles.get(motif).test(partie);
 }
 
 /** Vrai si l'URL correspond à un motif de la liste ; navigation faux : sous-ressource (motifs « navigation » ignorés). */
-export function estInterdite(url, motifs = LISTE_NOIRE_DEFAUT, { navigation = true } = {}) {
+export function estInterdite(url, motifs, { navigation = true } = {}) {
+  exigerListe(motifs, 'liste interdite');
   if (/^(about:|data:|blob:)/.test(url)) return false;
   const partie = partieTestee(url);
   return motifs.map(entreeListe).some((e) => (navigation || e.portee === 'toutes') && correspond(partie, e));
 }
 
 /** Vrai si l'URL ressemble à une page de création (décochée par défaut). */
-export function estCreation(url, motifs = MOTIFS_CREATION) {
+export function estCreation(url, motifs) {
+  exigerListe(motifs, 'motifs de création');
   const chemin = partieTestee(url).split('?')[0];
   return motifs.some((m) => chemin === m || chemin.endsWith(m) || chemin.includes(`${m}/`));
 }
@@ -97,7 +92,9 @@ const enTete = (entetes, nom) => Object.entries(entetes ?? {}).find(([k]) => k.t
  * Un POST passe seulement s'il est une lecture reconnue (lectures-post.mjs : renouvellement de jeton, query GraphQL).
  */
 export function motifRefus({ url, methode = 'GET', type = 'Document', entetes = {}, corps = '' }, regles = {}) {
-  const { listeNoire = LISTE_NOIRE_DEFAUT, origine = null } = regles;
+  const { listeNoire = null, origine = null } = regles;
+  // Sans liste interdite, rien ne part : le garde-fou échoue fermé.
+  if (!Array.isArray(listeNoire) || listeNoire.length === 0) return 'liste-noire';
   const preVol = methode === 'OPTIONS' && Boolean(enTete(entetes, 'access-control-request-method'));
   const lecture = postPermis({ url, methode, type, corps }, regles);
   if (!METHODES_PERMISES.has(methode) && !preVol && !lecture) return 'methode';

@@ -1,6 +1,8 @@
 // saas-design-audit : fonctions pures de la découverte : normaliser une URL, classer ses segments,
 // regrouper les URL en gabarits, attribuer les identifiants de page.
 
+import { comparerOctets } from '../lib/commun.mjs';
+
 const PARAMS_SUIVI = /^(utm_.*|gclid|fbclid|msclkid|mc_cid|mc_eid|ref|_ga)$/i;
 const FICHIERS = /\.(pdf|png|jpe?g|gif|svg|webp|avif|ico|zip|gz|rar|7z|csv|xlsx?|docx?|pptx?|mp3|mp4|mov|avi|webm|json|xml|txt|dmg|exe)$/i;
 const PROTOCOLES_EXCLUS = /^(mailto|tel|javascript|data|blob|sms|ftp):/i;
@@ -64,11 +66,6 @@ export function regrouper(entrees) {
   }
   for (const [g, urls] of groupes) groupes.set(g, [...urls].sort(comparerOctets));
   return new Map([...groupes.entries()].sort(([a], [b]) => comparerOctets(a, b)));
-}
-
-/** Comparaison en ordre octet (UTF-16 suffit pour des URL normalisées en ASCII). */
-export function comparerOctets(a, b) {
-  return a < b ? -1 : a > b ? 1 : 0;
 }
 
 /** Identifiants P001… attribués dans l'ordre octet des URL. */

@@ -107,7 +107,7 @@ test('TXT-ERREUR-CAUSE-SOLUTION : seuls les textes affichés comme messages sont
     ['P007', 'Adresse incomplète : saisissez une adresse au format nom@exemple.fr.', 'Votre e-mail'],
   ]);
   assert.deepEqual(fichier.grille.questions.find((q) => q.id === 'Q3').reponses, ['OUI', 'NON', 'SANS_OBJET']);
-  assert.match(readFileSync(join(AGENTS, 'muri.md'), 'utf8'), /Q3 vaut `SANS_OBJET`/);
+  assert.ok(fichier.grille.consignes.some((c) => /Q3 vaut SANS_OBJET/.test(c)), 'la consigne voyage dans la grille, pour Muri comme pour Jidoka');
 });
 
 test('ERG-ETAT-VIDE : un candidat par bloc entier, recadré sans couper de texte', { skip: sauter }, () => {

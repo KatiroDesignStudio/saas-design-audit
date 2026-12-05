@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "source": "Union de l'expression AIDE du collecteur de la v0.1 (collecteur-mesure.js), du groupe de synonymes FR-28 et du recours de TXT-ERREUR-GENERIQUE ; sert à ERG-NAV-AIDE (lien vers l'aide repéré dans la page) et à TXT-ERREUR-GENERIQUE (recours proposé)",
+  "entrees": [
+    {
+      "terme": "aide",
+      "langue": "fr"
+    },
+    {
+      "terme": "assistance",
+      "langue": "fr"
+    },
+    {
+      "terme": "support",
+      "langue": "fr"
+    },
+    {
+      "terme": "contact",
+      "langue": "fr"
+    },
+    {
+      "terme": "faq",
+      "langue": "fr"
+    },
+    {
+      "terme": "documentation",
+      "langue": "fr"
+    },
+    {
+      "terme": "centre d'aide",
+      "langue": "fr"
+    },
+    {
+      "terme": "besoin d'aide",
+      "langue": "fr"
+    },
+    {
+      "terme": "nous écrire",
+      "langue": "fr"
+    },
+    {
+      "terme": "nous contacter",
+      "langue": "fr"
+    },
+    {
+      "terme": "sav",
+      "langue": "fr"
+    },
+    {
+      "terme": "help",
+      "langue": "en"
+    },
+    {
+      "terme": "docs",
+      "langue": "en"
+    },
+    {
+      "terme": "contact us",
+      "langue": "en"
+    },
+    {
+      "terme": "help center",
+      "langue": "en"
+    }
+  ]
+}

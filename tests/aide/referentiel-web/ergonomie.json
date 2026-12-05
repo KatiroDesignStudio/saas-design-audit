@@ -131,6 +131,9 @@
       "actif": true,
       "calibre": false,
       "conditions": null,
+      "parametres": {
+        "distancePx": 8
+      },
       "seuils": {
         "unite": "occurrences",
         "sens": "plus-est-pire",
@@ -176,6 +179,10 @@
       "juge": {
         "agent": "muri",
         "entree": "Premier écran flouté et réduit, avec les cadres T (titre principal), P (action principale) et 1 à 4 (autres blocs visibles).",
+        "consignes": [
+          "L'image est floutée exprès : le texte y est illisible. Compare ce qui se détache du fond (taille, contraste, poids), pas ce que dit le texte.",
+          "Les cadres T, P et 1 à 4 sont posés par le script ; le contexte décrit chaque cadre posé. Un cadre absent de l'image donne SANS_OBJET aux questions qui le citent."
+        ],
         "questions": [
           {
             "id": "QT0",
@@ -513,11 +520,16 @@
       "actif": true,
       "calibre": false,
       "conditions": null,
+      "parametres": {
+        "plancherPx": 14,
+        "plancherGrandPublicPx": 16
+      },
       "seuils": {
         "unite": "pixels",
         "sens": "plus-est-pire",
+        "strict": true,
         "conseil": null,
-        "mineur": 0.01,
+        "mineur": 0,
         "majeur": null,
         "bloquant": null
       },
@@ -552,6 +564,10 @@
       "actif": true,
       "calibre": false,
       "conditions": null,
+      "parametres": {
+        "taillePx": 12,
+        "partPourcent": 5
+      },
       "seuils": {
         "unite": "niveau",
         "sens": "plus-est-pire",
@@ -560,7 +576,7 @@
         "majeur": null,
         "bloquant": null,
         "niveaux": {
-          "1": "Plus de 5 % des caractères sous 12 pixels en vue mobile, ou un contrôle (bouton, lien, champ) dont le texte est sous 12 pixels."
+          "1": "Plus de {parametres.partPourcent} % des caractères sous {parametres.taillePx} pixels en vue mobile, ou un contrôle (bouton, lien, champ) dont le texte est sous {parametres.taillePx} pixels."
         }
       },
       "graviteMax": "mineur",
@@ -568,9 +584,9 @@
       "juge": null,
       "lecteur": {
         "titre": "Une part du texte est très petite",
-        "valeur": "{valeur.part} % du texte sous 12 pixels, {valeur.controles} contrôles concernés",
-        "pourquoi": "Un texte sous 12 pixels se lit mal sur téléphone, et un bouton au texte minuscule se manque.",
-        "queFaire": "Remontez à 12 pixels au moins les textes relevés, en commençant par les boutons et les liens."
+        "valeur": "{valeur.part} % du texte sous {parametres.taillePx} pixels, {valeur.controles} contrôles concernés",
+        "pourquoi": "Un texte sous {parametres.taillePx} pixels se lit mal sur téléphone, et un bouton au texte minuscule se manque.",
+        "queFaire": "Remontez à {parametres.taillePx} pixels au moins les textes relevés, en commençant par les boutons et les liens."
       },
       "sources": [
         {
@@ -597,8 +613,9 @@
       "seuils": {
         "unite": "caracteres",
         "sens": "plus-est-pire",
+        "strict": true,
         "conseil": null,
-        "mineur": 81,
+        "mineur": 80,
         "majeur": null,
         "bloquant": null
       },
@@ -608,8 +625,8 @@
       "lecteur": {
         "titre": "Des lignes de texte sont trop longues",
         "valeur": "Jusqu'à {valeur} caractères par ligne",
-        "pourquoi": "Au delà de 80 caractères par ligne, l'œil peine à retrouver le début de la ligne suivante.",
-        "queFaire": "Limitez la largeur des blocs de texte pour rester sous 80 caractères par ligne."
+        "pourquoi": "Au delà de {seuils.mineur} caractères par ligne, l'œil peine à retrouver le début de la ligne suivante.",
+        "queFaire": "Limitez la largeur des blocs de texte pour rester sous {seuils.mineur} caractères par ligne."
       },
       "sources": [
         {
@@ -638,8 +655,9 @@
       "seuils": {
         "unite": "rapport",
         "sens": "moins-est-pire",
+        "strict": true,
         "conseil": null,
-        "mineur": 1.29,
+        "mineur": 1.3,
         "majeur": null,
         "bloquant": null
       },
@@ -815,14 +833,17 @@
         "majeur": null,
         "bloquant": null
       },
+      "parametres": {
+        "taillePx": 16
+      },
       "graviteMax": "mineur",
       "mesure": "En vue mobile, une occurrence est un champ de saisie (input, select, textarea) dont la taille de police calculée est inférieure à 16 pixels.",
       "juge": null,
       "lecteur": {
         "titre": "Sur iPhone, l'écran zoome à chaque champ",
-        "valeur": "{occurrences} champs sous 16 pixels en vue mobile, sur {pages} pages",
-        "pourquoi": "Sous 16 pixels, Safari sur iPhone agrandit la page à chaque champ touché, et il faut dézoomer pour continuer.",
-        "queFaire": "Portez la taille du texte des champs à 16 pixels en vue mobile."
+        "valeur": "{occurrences} champs sous {parametres.taillePx} pixels en vue mobile, sur {pages} pages",
+        "pourquoi": "Sous {parametres.taillePx} pixels, Safari sur iPhone agrandit la page à chaque champ touché, et il faut dézoomer pour continuer.",
+        "queFaire": "Portez la taille du texte des champs à {parametres.taillePx} pixels en vue mobile."
       },
       "sources": [
         {
@@ -1057,9 +1078,10 @@
       "seuils": {
         "unite": "pourcent",
         "sens": "plus-est-pire",
+        "strict": true,
         "conseil": null,
-        "mineur": 30.1,
-        "majeur": 50.1,
+        "mineur": 30,
+        "majeur": 50,
         "bloquant": null
       },
       "graviteMax": "mineur",
@@ -1095,6 +1117,9 @@
       "juge": {
         "agent": "muri",
         "entree": "Recadrage de la zone vide détectée par le script.",
+        "consignes": [
+          "Juge l'écran tel qu'il est montré : un message, une illustration ou une action qui explique l'absence de données et ce qu'on peut faire."
+        ],
         "questions": [
           {
             "id": "Q1",
@@ -1184,6 +1209,9 @@
       "juge": {
         "agent": "muri",
         "entree": "Icône seule recadrée et agrandie, sans le texte qui l'entoure.",
+        "consignes": [
+          "Choisis dans la liste fermée ; si l'icône n'est clairement aucune de la liste, AUTRE. Pas de « presque »."
+        ],
         "questions": [
           {
             "id": "Q1",

@@ -11,12 +11,18 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  RACINE_PLUGIN, ecrireJson, lireArguments, lireJson, sceauValide, sceller, verifierNode,
+  RACINE_PLUGIN, comparerOctets, ecrireJson, lireArguments, lireJson, sceauValide, sceller, verifierNode,
 } from './lib/commun.mjs';
+import { lireAJuger } from './lib/audit.mjs';
 import { chargerReferentiel, graviteDesSeuils, graviteMax, plafonner } from './lib/regles.mjs';
 
 export const AGENTS = Object.freeze(['mura', 'muri', 'muda', 'jidoka']);
-const CLES_FICHIER = new Set(['version', 'agent', 'reponses']);
+/** Analystes que Jidoka relit : un fichier reponses/jidoka-{analyste}.json par analyste, lancés en parallèle. */
+export const ANALYSTES = Object.freeze(['mura', 'muri', 'muda']);
+const CLES_FICHIER = new Set(['version', 'agent', 'relit', 'reponses']);
+
+/** Nom du fichier de réponses d'un agent : {agent}.json, ou jidoka-{analyste}.json pour Jidoka. */
+export const fichierReponses = (agent, relit = null) => (agent === 'jidoka' ? `jidoka-${relit}.json` : `${agent}.json`);
 const CLES_ENTREE = new Set(['candidat', 'regle', 'reponses', 'note']);
 const NOTE_MAX = 120;
 /**
@@ -85,6 +91,10 @@ function controlerEnTete(donnees) {
   if (donnees.version !== 1) erreurs.push('Champ « version » attendu : 1.');
   if (!AGENTS.includes(donnees.agent)) erreurs.push(`Agent inconnu : « ${donnees.agent} » (attendu : ${AGENTS.join(', ')}).`);
   if (!Array.isArray(donnees.reponses)) erreurs.push('Champ « reponses » attendu : une liste.');
+  if (donnees.agent === 'jidoka' && !ANALYSTES.includes(donnees.relit)) {
+    erreurs.push(`Champ « relit » attendu pour Jidoka : l'analyste dont il refait les jugements (${ANALYSTES.join(', ')}).`);
+  }
+  if (donnees.agent !== 'jidoka' && donnees.relit !== undefined) erreurs.push('Champ « relit » réservé à Jidoka.');
   for (const cle of Object.keys(donnees)) {
     if (!CLES_FICHIER.has(cle)) erreurs.push(`Clé non admise en tête de fichier : « ${cle} ».`);
   }
@@ -125,7 +135,7 @@ function controlerValeurs(reponses, grille, ou) {
   return erreurs;
 }
 
-function controlerEntree(entree, i, agent, index, vus) {
+function controlerEntree(entree, i, { agent, relit }, index, vus) {
   const ou = `Réponse ${i + 1}`;
   if (!entree || typeof entree !== 'object' || Array.isArray(entree)) return [`${ou} : objet attendu.`];
   const erreurs = Object.keys(entree).filter((cle) => !CLES_ENTREE.has(cle))
@@ -135,7 +145,12 @@ function controlerEntree(entree, i, agent, index, vus) {
   if (vus.has(entree.candidat)) erreurs.push(`${ou} : candidat « ${entree.candidat} » déjà répondu.`);
   vus.add(entree.candidat);
   if (entree.regle !== candidat.regle) erreurs.push(`${ou} : règle « ${entree.regle} » au lieu de « ${candidat.regle} ».`);
-  if (agent !== 'jidoka' && candidat.agent !== agent) erreurs.push(`${ou} : le candidat est confié à ${candidat.agent}, pas à ${agent}.`);
+  const attendu = agent === 'jidoka' ? relit : agent;
+  if (candidat.agent !== attendu) {
+    erreurs.push(agent === 'jidoka'
+      ? `${ou} : le candidat est confié à ${candidat.agent} ; ce fichier relit ${relit}.`
+      : `${ou} : le candidat est confié à ${candidat.agent}, pas à ${agent}.`);
+  }
   return [...erreurs, ...controlerValeurs(entree.reponses, candidat.grille, ou), ...controlerNote(entree.note, ou)];
 }
 
@@ -155,7 +170,7 @@ export function validerReponses(contenu, aJuger) {
   const index = indexerCandidats(aJuger);
   const vus = new Set();
   (Array.isArray(donnees.reponses) ? donnees.reponses : [])
-    .forEach((entree, i) => erreurs.push(...controlerEntree(entree, i, donnees.agent, index, vus)));
+    .forEach((entree, i) => erreurs.push(...controlerEntree(entree, i, donnees, index, vus)));
   return erreurs;
 }
 
@@ -165,7 +180,7 @@ export function candidatsManquants(contenu, aJuger) {
   if (!estObjet(donnees) || !Array.isArray(donnees.reponses)) return [];
   const vus = new Set(donnees.reponses.map((r) => r?.candidat));
   return [...indexerCandidats(aJuger).values()]
-    .filter((c) => donnees.agent === 'jidoka' || c.agent === donnees.agent)
+    .filter((c) => c.agent === (donnees.agent === 'jidoka' ? donnees.relit : donnees.agent))
     .map((c) => c.id).filter((id) => !vus.has(id)).sort();
 }
 
@@ -272,10 +287,13 @@ export function statutRegle(regle, verdicts) {
   };
 }
 
-/** Index des réponses : Map agent -> Map candidat -> réponses. */
+/** Index des réponses : Map agent -> Map candidat -> réponses (les fichiers de Jidoka, un par analyste, réunis). */
 function indexerReponses(fichiers) {
   const index = new Map();
-  for (const f of fichiers) index.set(f.agent, new Map(f.reponses.map((r) => [r.candidat, r.reponses ?? {}])));
+  for (const f of fichiers) {
+    const deja = index.get(f.agent) ?? new Map();
+    index.set(f.agent, new Map([...deja, ...f.reponses.map((r) => [r.candidat, r.reponses ?? {}])]));
+  }
   return index;
 }
 
@@ -320,25 +338,18 @@ class Refus extends Error {
   }
 }
 
-function lireDossierJson(dossier) {
-  if (!existsSync(dossier)) return [];
-  return readdirSync(dossier).filter((f) => f.endsWith('.json') && !f.endsWith('.diag.json')).sort()
-    .map((f) => ({ nom: f, chemin: join(dossier, f) }));
-}
-
 /**
  * Sceaux des fichiers à juger : objet {chemin relatif à .audit/ (`web/a-juger/R.json`): sceau}, clés triées.
  * Inscrits dans verdicts.json (champ aJuger) : Andon refuse des verdicts calculés sur d'autres candidats.
  */
 export function sceauxAJuger(fichiers) {
-  const tries = [...fichiers].sort((a, b) => (a.relatif < b.relatif ? -1 : a.relatif > b.relatif ? 1 : 0));
+  const tries = [...fichiers].sort((a, b) => comparerOctets(a.relatif, b.relatif));
   return Object.fromEntries(tries.map((f) => [f.relatif, f.donnees?.sceau ?? null]));
 }
 
 /** Fichiers à juger lus : [{relatif, donnees}]. Refus si un sceau est faux. */
 export function lireFichiersAJuger(audit) {
-  const fichiers = ['web', 'code'].flatMap((m) => lireDossierJson(join(audit, m, 'a-juger'))
-    .map((f) => ({ ...f, relatif: `${m}/a-juger/${f.nom}`, donnees: lireJson(f.chemin) })));
+  const fichiers = lireAJuger(audit);
   const invalides = fichiers.filter((f) => !sceauValide(f.donnees)).map((f) => f.chemin);
   if (invalides.length) throw new Refus('Fichier à juger altéré (sceau faux) : verdicts refusés.', invalides);
   return fichiers;
@@ -348,22 +359,27 @@ export function lireFichiersAJuger(audit) {
 function refusCandidatsInconnus(nom, erreurs) {
   const inconnus = erreurs.filter((e) => /candidat inconnu/.test(e));
   if (!inconnus.length) return null;
-  const agent = nom.replace(/\.json$/, '');
+  const analyste = nom.replace(/\.json$/, '').replace(/^jidoka-/, '');
   return new Refus(
-    `reponses/${nom} cite des candidats qui ne sont plus dans les fichiers à juger : l'agrégation ou les règles ont été relancées depuis. Relancez l'agent ${agent} (et Jidoka) sur les fichiers à juger actuels, puis verdicts.mjs.`,
+    `reponses/${nom} cite des candidats qui ne sont plus dans les fichiers à juger : l'agrégation ou les règles ont été relancées depuis. Relancez l'agent ${analyste} et Jidoka (relit : ${analyste}) sur les fichiers à juger actuels, puis verdicts.mjs.`,
     inconnus.slice(0, 12),
   );
 }
 
 function lireReponses(audit, aJuger) {
-  const fichiers = lireDossierJson(join(audit, 'reponses'));
+  const dossier = join(audit, 'reponses');
+  const fichiers = existsSync(dossier)
+    ? readdirSync(dossier).filter((nom) => nom.endsWith('.json')).sort().map((nom) => ({ nom, chemin: join(dossier, nom) }))
+    : [];
   return fichiers.map((f) => {
     const erreurs = validerReponses(readFileSync(f.chemin, 'utf8'), aJuger);
     const inconnus = refusCandidatsInconnus(f.nom, erreurs);
     if (inconnus) throw inconnus;
     if (erreurs.length) throw new Refus(`Réponses mal formées dans reponses/${f.nom}.`, erreurs.slice(0, 12));
     const donnees = lireJson(f.chemin);
-    if (`${donnees.agent}.json` !== f.nom) throw new Refus(`reponses/${f.nom} porte l'agent « ${donnees.agent} ».`);
+    if (fichierReponses(donnees.agent, donnees.relit) !== f.nom) {
+      throw new Refus(`reponses/${f.nom} porte l'agent « ${donnees.agent} »${donnees.relit ? ` qui relit ${donnees.relit}` : ''} : attendu reponses/${fichierReponses(donnees.agent, donnees.relit)}.`);
+    }
     return donnees;
   });
 }
@@ -386,7 +402,7 @@ export function executerVerdicts(audit, dossierReferentiel) {
   return {
     fichier: 'verdicts.json', candidats: resultat.verdicts.length,
     ecarts: compter('ecart'), sansEcart: compter('sans-ecart'), aVerifier: compter('a-verifier'), nonRepondus: compter('non-repondu'),
-    agents: reponses.map((r) => r.agent).sort(), referentielAbsent: absent,
+    agents: reponses.map((r) => (r.agent === 'jidoka' ? `jidoka-${r.relit}` : r.agent)).sort(), referentielAbsent: absent,
     regles: resultat.regles.map((r) => `${r.id} : ${r.statut}${r.gravite ? ` (${r.gravite})` : ''}`).slice(0, 20),
   };
 }

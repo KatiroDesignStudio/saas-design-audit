@@ -1,7 +1,7 @@
 // saas-design-audit : rédaction mesurée. Registre, forme des boutons, casse, typographie française, termes,
 // langue, jargon, liens, titres de page, messages d'erreur. Textes déjà masqués (chiffres en #) à la collecte.
 
-import { generiques, normaliserTexte, termes, verbes } from '../lexiques.mjs';
+import { generiques, motsAide, normaliserTexte, termes, verbes } from '../lexiques.mjs';
 import { occurrence } from './contexte.mjs';
 
 const NON_APPLICABLE_FR = { statut: 'non-applicable', valeur: null, occurrences: [], details: 'aucune page déclarée en français' };
@@ -13,6 +13,8 @@ const MOTS_OUTILS = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'ou', '
 export const estFrancais = (lang) => /^fr\b/i.test(lang ?? '');
 const mots = (t) => normaliserTexte(t).split(' ').filter(Boolean);
 const contient = (texte, terme) => ` ${normaliserTexte(texte)} `.includes(` ${terme} `);
+/** Recours d'un message d'erreur : réessayer, ou un lien vers l'aide (lexique liens-aide). */
+const RECOURS_REESSAI = Object.freeze(['reessayer', 'recommencer', 'retry']);
 
 /** Textes des vues bureau (ou mobile à défaut), avec leur vue. */
 const textes = (ctx, filtre = () => true) => ctx.principales().flatMap((v) => (v.textes ?? []).filter(filtre).map((t) => ({ v, t })));
@@ -275,7 +277,8 @@ export function erreurGenerique(ctx) {
   if (liste.length === 0) return NON_OBSERVE_ERREUR;
   const phrases = [...generiques(ctx.lexiques, 'erreur').keys()];
   const touchees = liste.filter(({ x }) => mots(x.texte).length <= 6 && phrases.some((p) => contient(x.texte, p)));
-  const recours = (v) => (v.textes ?? []).some((t) => ROLES_ACTION.has(t.role) && /\b(reessayer|recommencer|retry|contact|support|aide)\b/.test(normaliserTexte(t.texte)));
+  const motsRecours = [...RECOURS_REESSAI, ...motsAide(ctx.lexiques)];
+  const recours = (v) => (v.textes ?? []).some((t) => ROLES_ACTION.has(t.role) && motsRecours.some((m) => contient(t.texte, m)));
   const niveau = touchees.length === 0 ? 0 : touchees.every(({ v }) => recours(v)) ? 1 : 2;
   return { valeur: touchees.length, valeurSeuil: niveau, occurrences: touchees.map(({ v, x }) => occurrence(v, x.e, `« ${x.texte} »`)) };
 }

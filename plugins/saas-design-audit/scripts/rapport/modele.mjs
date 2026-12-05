@@ -1,6 +1,7 @@
 // Andon : modèle complet du rapport, calculé une fois puis rendu en HTML.
 // Tout ce qui est choisi ici l'est par script, de façon stable (D4) : même entrée, même modèle.
 
+import { pagesRetenues } from '../lib/audit.mjs';
 import { GRAVITES } from '../lib/regles.mjs';
 import { comparerConstats, construireConstats, creerContexte } from './constats.mjs';
 import { comparerTexte, dateFr, sansAccent } from './format.mjs';
@@ -35,10 +36,6 @@ export function identifiantSite(site) {
   const hote = site?.url ? hoteDe(site.url) : 'site';
   if (hote !== 'site') return hote;
   return sansAccent(site?.nom).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'site';
-}
-
-function pagesRetenues(pages) {
-  return (pages?.pages ?? []).filter((p) => p.retenue !== false);
 }
 
 function perimetre(donnees, textes) {

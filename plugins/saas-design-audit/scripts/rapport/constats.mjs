@@ -46,9 +46,10 @@ function seuilDe(seuils, gravite) {
 }
 
 /** Contexte des accolades d'un texte « lecteur ». */
-export function contexteLecteur(constat) {
+export function contexteLecteur(constat, regle = null) {
   const valeur = constat.valeur;
   return {
+    parametres: regle?.parametres ?? {}, seuils: constat.seuils ?? {},
     valeur: valeur && typeof valeur === 'object' ? (valeur.fichiers ?? null) : valeur,
     ...(valeur && typeof valeur === 'object' ? { valeur } : {}),
     seuil: seuilDe(constat.seuils, constat.gravite),
@@ -58,7 +59,7 @@ export function contexteLecteur(constat) {
 
 function textesLecteur(regle, constat) {
   const lecteur = regle?.lecteur ?? {};
-  const contexte = contexteLecteur(constat);
+  const contexte = contexteLecteur(constat, regle);
   return {
     titre: remplir(lecteur.titre, contexte) ?? constat.id,
     valeurTexte: remplir(lecteur.valeur, contexte),

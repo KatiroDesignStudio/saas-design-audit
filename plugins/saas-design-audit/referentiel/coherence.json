@@ -138,9 +138,10 @@
       "seuils": {
         "unite": "pourcent",
         "sens": "plus-est-pire",
+        "strict": true,
         "conseil": null,
-        "mineur": 5.1,
-        "majeur": 15.1,
+        "mineur": 5,
+        "majeur": 15,
         "bloquant": null
       },
       "graviteMax": "mineur",

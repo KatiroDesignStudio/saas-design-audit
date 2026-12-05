@@ -1,14 +1,9 @@
 // Andon : petites fonctions de mise en forme, sans dépendance à la locale de la machine
 // (le même rapport doit sortir à l'octet près sur tous les ordinateurs).
 
-import { arrondir } from '../lib/commun.mjs';
+import { arrondir, comparerOctets, couper, esc } from '../lib/commun.mjs';
 
-const ENTITES = Object.freeze({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' });
-
-/** Échappe un texte pour le HTML (contenu et attributs). Tout texte venu d'un site audité passe ici. */
-export function esc(valeur) {
-  return String(valeur ?? '').replace(/[&<>"']/g, (c) => ENTITES[c]);
-}
+export { couper, esc };
 
 /** Espace fine insécable, séparateur de milliers en français. */
 const ESPACE_FINE = ' ';
@@ -49,15 +44,7 @@ export function urlSure(url) {
 
 /** Comparaison octet de deux textes (indépendante de la locale). */
 export function comparerTexte(a, b) {
-  const x = String(a ?? '');
-  const y = String(b ?? '');
-  return x < y ? -1 : x > y ? 1 : 0;
-}
-
-/** Coupe un texte trop long sur une limite de caractères, avec points de suspension. */
-export function couper(texte, max = 120) {
-  const t = String(texte ?? '').replace(/\s+/g, ' ').trim();
-  return t.length > max ? `${t.slice(0, max - 1)}…` : t;
+  return comparerOctets(String(a ?? ''), String(b ?? ''));
 }
 
 /** Ancre HTML stable à partir d'un identifiant de règle. */

@@ -14,14 +14,16 @@
       "outil": "Didomi",
       "selecteurs": [
         "#didomi-host",
-        "#didomi-notice"
+        "#didomi-notice",
+        "#didomi-popup"
       ],
       "confirme": true
     },
     {
       "outil": "Axeptio",
       "selecteurs": [
-        "#axeptio_overlay"
+        "#axeptio_overlay",
+        "#axeptio_main_button"
       ],
       "confirme": true
     },
@@ -104,6 +106,18 @@
         "#truste-consent-track"
       ],
       "confirme": false
+    },
+    {
+      "outil": "generique",
+      "selecteurs": [
+        "[aria-label*=\"cookie\" i]",
+        "[id*=\"cookie-banner\" i]",
+        "[class*=\"cookie-banner\" i]",
+        "[id*=\"cookie-consent\" i]",
+        "[class*=\"cookie-consent\" i]"
+      ],
+      "generique": true,
+      "confirme": true
     }
   ]
 }

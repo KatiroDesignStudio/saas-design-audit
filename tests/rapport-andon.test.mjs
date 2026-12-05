@@ -49,6 +49,8 @@ test('le rapport est un seul fichier HTML écrit à côté de .audit/, et le ré
   assert.deepEqual(resume.premiers.map((p) => p.id), ['RGAA-3.2', 'TXT-REGISTRE-TU-VOUS', 'COH-COULEURS-PROCHES']);
   assert.equal(resume.comptes.majeur, 2);
   assert.equal(resume.comptes.aVerifier, 1);
+  assert.match(resume.signature, /^Cet audit a été produit .*\(réduire ces coûts/, 'signature du code, lue dans textes.json, que le skill recopie');
+  assert.ok(premier.html.includes('Rapport produit par saas-design-audit'), 'pied du rapport lu dans textes.json');
 });
 
 test('aucune ressource externe : seuls des liens <a href> sortent du fichier', () => {

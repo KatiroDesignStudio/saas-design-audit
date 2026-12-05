@@ -331,6 +331,10 @@
       "juge": {
         "agent": "mura",
         "entree": "Les deux libellés, avec pour chacun la page, le type d'élément (bouton, lien, onglet), son texte voisin (voisin.titre : titre de section ou de carte ; voisin.champ : libellé du champ le plus proche) et un recadrage de la capture autour de l'élément, fournis par le script.",
+        "consignes": [
+          "Deux libellés désignent la même action s'ils produisent le même effet sur le même type d'objet (« Supprimer le projet » et « Effacer le projet ») ; « Supprimer le projet » et « Effacer le filtre » désignent deux actions différentes.",
+          "L'objet visé se lit dans le texte voisin de chaque libellé (voisin.titre, voisin.champ) et sur son recadrage."
+        ],
         "questions": [
           {
             "id": "Q1",
@@ -809,6 +813,10 @@
       "juge": {
         "agent": "muri",
         "entree": "Texte exact du message fourni par le script (pas lu sur l'image), nom du champ ou de l'action concernés, recadrage du champ et du message.",
+        "consignes": [
+          "Le texte exact du message est dans le contexte : c'est lui qui fait foi, pas ce que tu lis sur l'image.",
+          "Q3 vaut SANS_OBJET quand aucun champ ni aucune action n'est concerné (champ null dans le contexte)."
+        ],
         "questions": [
           {
             "id": "Q1",

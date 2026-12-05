@@ -41,6 +41,7 @@ export function resumer(m, rendu, chemin) {
     recopiesConfirmees: p.recopiesConfirmees, causesRetrouvees: p.causesRetrouvees, alertes: p.alertes,
     manquants: m.nonVerifie.manquants, reglesInconnues: m.inconnues.slice(0, 10),
     textesAbsents: m.textes.absents().slice(0, 10),
+    signature: m.textes.t(m.code ? 'signature.code' : 'signature.web'),
   };
   const lignes = Object.entries(champs).map(([cle, valeur]) => (cle === 'premiers'
     ? ` "premiers": [\n${valeur.map((p) => `  ${JSON.stringify(p)}`).join(',\n')}\n ]`

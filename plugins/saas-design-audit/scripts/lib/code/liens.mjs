@@ -2,8 +2,9 @@
 // (docs/table-ronde/dev-code.md, section 3). Les ancres sont essayées de la plus sûre à la plus faible ;
 // la première qui trouve un site donne le niveau. Un lien « candidat » n'est jamais une cause.
 
+import { jaccard } from '../commun.mjs';
 import { deltaEHex } from '../couleurs.mjs';
-import { comparerOctets, hexDe, normaliserTexte } from './outils.mjs';
+import { comparerOctets, hexDe, reduireEspaces } from './outils.mjs';
 
 export const SITES_MAX = 5;
 const ATTRIBUTS_SOURCE = /^data-(lov-id|component-path)$/;
@@ -54,7 +55,7 @@ const classesDe = (ancres) => String(ancres.classes ?? '').split(/\s+/).filter(B
 
 /** Texte de l'élément : texte exact du dépôt, sinon clé de traduction puis ses appels. */
 function parTexte(ancres, index) {
-  const texte = normaliserTexte(ancres.texte ?? '');
+  const texte = reduireEspaces(ancres.texte ?? '');
   if (texte.length < 2) return null;
   const directs = index.textes.filter((t) => t.texte === texte);
   const cles = new Set(index.traductions.filter((t) => t.texte === texte).map((t) => t.cle));
@@ -75,10 +76,6 @@ export function frequencesClasses(index) {
   return frequence;
 }
 
-function jaccard(a, b) {
-  const commun = [...a].filter((x) => b.has(x)).length;
-  return commun / (a.size + b.size - commun);
-}
 
 /** Classes de l'élément : les 3 plus rares du dépôt ; chaînes qui les contiennent toutes, par score de Jaccard. */
 function parClasses(ancres, index, frequence) {

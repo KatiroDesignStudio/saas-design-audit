@@ -15,14 +15,14 @@ Formats communs à tous les lots. Un lot qui a besoin d'un champ absent le deman
 
 | Chemin | Écrit par | Lu par |
 |---|---|---|
-| `audit.json` | Genchi ou Kaizen | tous les scripts, Andon |
+| `audit.json` | `preparer.mjs`, avec les réponses de l'utilisateur | tous les scripts, Andon |
 | `navigateur/` | Chrome (profil dédié) | `scripts/web/` |
 | `web/navigateur.json` | `chrome.mjs` | Andon (fiabilité) |
 | `web/decouverte.json` | `decouvrir.mjs` | Genchi |
 | `web/pages-proposees.json` | `decouvrir.mjs` (même format que `pages.json`) | Genchi |
-| `web/pages.json` | Genchi, après validation par l'utilisateur | `collecter.mjs`, Andon |
+| `web/pages.json` | `web/choisir.mjs` (choix de l'utilisateur), ou `decouvrir.mjs` en mode `tout` | `collecter.mjs`, Andon |
 | `web/pages/{P}/{vue}.json`, `{vue}.diag.json` | `collecter.mjs` | `agreger.mjs` |
-| `web/brut/` | `collecter.mjs` | scripts seulement, supprimé à la fin |
+| `web/brut/` | `collecter.mjs` | scripts seulement, supprimé par `nettoyer.mjs` (avec `navigateur/`) |
 | `web/captures/` | `collecter.mjs`, `agreger.mjs` | agents (extraits désignés), Andon |
 | `web/regles.json` | `agreger.mjs` | `verdicts.mjs`, `relier.mjs`, Andon |
 | `web/portrait.json` | `agreger.mjs` | Andon |
@@ -32,10 +32,12 @@ Formats communs à tous les lots. Un lot qui a besoin d'un champ absent le deman
 | `code/regles.json` | `code/regles.mjs` | `verdicts.mjs`, Andon |
 | `code/liens.json` | `relier.mjs` | Andon |
 | `code/a-juger/{REGLE}.json` | `code/regles.mjs`, `relier.mjs` | Muda, Jidoka, `verdicts.mjs` |
-| `reponses/{agent}.json` | l'agent nommé (mura, muri, muda, jidoka) | `verdicts.mjs` |
+| `reponses/{agent}.json`, `reponses/jidoka-{analyste}.json` | l'agent nommé (mura, muri, muda) ; Jidoka, un fichier par analyste relu | `verdicts.mjs` |
 | `verdicts.json` | `verdicts.mjs` | Andon |
 
-Le rapport est écrit hors de `.audit/`, dans le dossier de l'audit : `rapport-audit-{hôte}.html`, ou, pour un audit du code seul (`site.url` null), `rapport-audit-{nom}.html` où `{nom}` est `site.nom` sans accents, en minuscules, mots reliés par des tirets. En cas d'erreur, Andon imprime `{"erreur":"…"}` (plus `fichiers` pour un refus) et sort en code 1, sans trace de pile.
+Rien ne s'écrit à la main dans `.audit/` : le filtre des outils refuse toute écriture de la conversation et nomme le script à lancer ; un agent n'y écrit que son fichier de réponses.
+
+Le rapport est écrit hors de `.audit/`, dans le dossier de l'audit : `rapport-audit-{hôte}.html`, ou, pour un audit du code seul (`site.url` null), `rapport-audit-{nom}.html` où `{nom}` est `site.nom` sans accents, en minuscules, mots reliés par des tirets. Le résumé d'Andon porte `signature` (texte de `textes.json`, `signature.web` ou `signature.code`), que le skill recopie tel quel en fin de conversation. En cas d'erreur, Andon imprime `{"erreur":"…"}` (plus `fichiers` pour un refus) et sort en code 1, sans trace de pile.
 
 ## 3. `audit.json`
 
@@ -49,11 +51,12 @@ Le rapport est écrit hors de `.audit/`, dans le dossier de l'audit : `rapport-a
  "rapide":false,
  "depot":{"chemin":null,"front":null}}
 ```
+Écrit par `node scripts/preparer.mjs --audit .audit (--url <adresse> | --sans-site) --nom <produit> [--connexion …] [--compte …] [--produit …] [--public …] [--langue …] [--pages …] [--rapide] [--noms-propres "A,B"] [--exclure "/a,/b"] [--depot <chemin>] [--front <dossier>]`. La date et la version du plugin viennent du script ; un `audit.json` existant est complété (seules les options données changent, la date reste). `nomsPropres` vaut `[site.nom]` par défaut. Dans un dépôt git, le script ajoute `.audit/` et `rapport-audit-*.html` au `.gitignore`.
 Valeurs fermées : `connexion` aucune | compte-test ; `compteTest` neuf | donnees | inconnu | null ; `typeProduit` b2b | grand-public | interne | site-et-app ; `publicDeveloppeur` non | oui | en-partie ; `pages.mode` choisir | tout | liste | aucune. `aucune` : audit du code seul, sans audit web ; `site.url` peut alors valoir `null` (seulement dans ce cas), `site.nom` (nom du produit) reste obligatoire. `depot.chemin` est relatif au dossier de l'audit quand c'est possible, sinon absolu (ce fichier n'est jamais publié).
 
 ## 4. Référentiel (`plugins/saas-design-audit/referentiel/`)
 
-Un fichier par domaine : `coherence.json`, `composants.json`, `redaction.json`, `ergonomie.json`, `accessibilite.json`, `code.json`, `alertes.json`. Plus `lexiques/` (verbes, synonymes, anglais d'interface, jargon, sélecteurs de bandeaux, URL interdites) et `textes.json` (textes fixes du rapport : avertissements, légendes, vocabulaire). Une entrée de `lexiques/urls-interdites.json` : `{"motif":"order","type":"interdite","mot":true}` ; `mot` (facultatif) : le motif doit former un mot entier ; `portee` (facultatif) : `navigation` pour ne refuser que les documents, toutes les requêtes sinon.
+Un fichier par domaine : `coherence.json`, `composants.json`, `redaction.json`, `ergonomie.json`, `accessibilite.json`, `code.json`, `alertes.json`. Plus `lexiques/` (verbes, synonymes, anglais d'interface, jargon, actions destructrices, sélecteurs de bandeaux, URL interdites, polices exclues des mesures de typographie, mots des liens d'aide ; ces cinq derniers sont la seule source : sans eux, les scripts refusent de travailler plutôt que de prendre une liste de secours) et `textes.json` (textes fixes du rapport : avertissements, légendes, vocabulaire des modes, domaines, vues, gravités, verdicts et statuts, signature du rapport et des résumés). Le vocabulaire n'a pas de copie dans les scripts : une clé absente de `textes.json` est notée et la clé brute s'affiche. Une entrée de `lexiques/urls-interdites.json` : `{"motif":"order","type":"interdite","mot":true}` ; `mot` (facultatif) : le motif doit former un mot entier ; `portee` (facultatif) : `navigation` pour ne refuser que les documents, toutes les requêtes sinon.
 
 ```json
 {"version":1,"domaine":"coherence","regles":[
@@ -70,7 +73,8 @@ Un fichier par domaine : `coherence.json`, `composants.json`, `redaction.json`, 
 ```
 
 - `mode` : mesure | deduit | juge. `stabilite` : styles | geometrie | pixels | texte (code).
-- `seuils` : la gravité est le plus haut niveau atteint (`valeur >= seuil` si `plus-est-pire`, `<=` si `moins-est-pire`) ; `null` = niveau non utilisé. Une règle « logique » (présence d'un défaut) porte `{"unite":"occurrences","sens":"plus-est-pire","mineur":1,…}`.
+- `seuils` : la gravité est le plus haut niveau atteint (`valeur >= seuil` si `plus-est-pire`, `<=` si `moins-est-pire`) ; `null` = niveau non utilisé. Une règle « logique » (présence d'un défaut) porte `{"unite":"occurrences","sens":"plus-est-pire","mineur":1,…}`. `"strict":true` exclut le seuil (`>` ou `<`) : « plus de 80 caractères », « moins de 90 % ». Les seuils appliqués recopiés dans le résultat portent alors `"strict":"plus"` ou `"moins"`, et le rapport écrit « plus de » ou « moins de » devant.
+- `parametres` (facultatif) : nombres de détection propres à la règle, lus par le script qui la mesure (`{"taillePx":16}` pour ERG-FRM-MOBILE-16, `{"plancherPx":14,"plancherGrandPublicPx":16}` pour ERG-TEXTE-CORPS). Un paramètre absent est une erreur : pas de valeur de secours dans les scripts.
 - `graviteMax` : plafond. Si `calibre` vaut `false`, le plafond effectif est mineur (sauf domaine `alertes`).
 - `conditions` : `{"typeProduit":["b2b","interne"]}`, `{"publicDeveloppeur":["non"]}`, ou `null`. Une règle dont la condition n'est pas remplie sort en `non-applicable`.
 - `juge` (règles jugées ou confirmées) :
@@ -81,7 +85,7 @@ Un fichier par domaine : `coherence.json`, `composants.json`, `redaction.json`, 
  "verdict":[{"si":{"Q1":"NON"},"gravite":"majeur"},{"si":{"Q2":"NON"},"gravite":"mineur"}]}
 ```
 `verdict` est lu dans l'ordre ; la première condition remplie donne l'écart et sa gravité ; aucune : sans écart. Une condition peut porter sur plusieurs questions (toutes doivent correspondre) ou sur un compte (`{"compte":{"reponse":"B","min":3}}` pour les grilles à paires).
-- `lecteur` : textes avec accolades remplies par Andon à partir du résultat (`{valeur}`, `{seuil}`, `{pages}`, `{pagesTotal}`, `{occurrences}`, et les champs de `valeur` quand c'est un objet, `{valeur.fichiers}`).
+- `lecteur` : textes avec accolades remplies par Andon à partir du résultat (`{valeur}`, `{seuil}`, `{pages}`, `{pagesTotal}`, `{occurrences}`, les champs de `valeur` quand c'est un objet, `{valeur.fichiers}`), et les nombres du référentiel de la règle (`{parametres.taillePx}`, `{seuils.mineur}`), pour qu'un texte ne recopie jamais un chiffre que le script lit ailleurs.
 
 ## 5. Résultat d'une règle (`web/regles.json` et `code/regles.json`)
 
@@ -128,23 +132,27 @@ Un fichier par domaine : `coherence.json`, `composants.json`, `redaction.json`, 
    "classes":[{"id":"T1","occurrences":40,"pages":12,"categorie":"reference","differences":[],"extrait":"captures/composants/T1.png"},
               {"id":"T4","occurrences":3,"pages":2,"categorie":"presque-pareil",
                "differences":[{"propriete":"rayon","valeur":"6px","reference":"8px"}],"extrait":"captures/composants/T4.png"}]}],
- "fiabilite":{"policesSysteme":[],"bandeaux":[],"zonesMouvantes":0,"vuesNonMesurees":[]},
+ "actionPrincipale":{"fond":"#2563EB","pages":12},
+ "fiabilite":{"policesSysteme":[],"bandeaux":[],"zonesMouvantes":0,"vuesNonMesurees":[],"clavierTronque":[]},
  "sceau":"…"}
 ```
+`pages.json` est écrit par `node scripts/web/choisir.mjs --audit .audit [--retirer P003,P007 | --liste <url1>,<url2>]` : la proposition de la découverte moins les pages retirées (`retenue: false`), ou une liste de l'utilisateur (même origine, hors liste interdite ; les autres adresses sont écartées et nommées). Son résumé donne `dureeMinutes`, la durée estimée de la collecte (pages retenues × 10 s, arrondie à la minute supérieure).
+`actionPrincipale` : le fond le plus fréquent de l'action principale entre les vues (`pages` : nombre de vues où elle l'a), ou null ; l'audit du code s'en sert comme couleur principale quand le dépôt n'a pas de variable `--primary`. `fiabilite.clavierTronque` : vues où le parcours au clavier s'est arrêté au plafond de tabulations (fin de page non vérifiée).
 `categorie` : reference | taille | variante | presque-pareil. Les catégories viennent du script ; Mura confirme seulement les « presque-pareil ».
 
 ## 7. Candidats à juger (`web/a-juger/{REGLE}.json`, `code/a-juger/{REGLE}.json`)
 
 ```json
 {"version":1,"regle":"ERG-HIER-REGARD","agent":"muri",
- "grille":{"…":"copie du champ juge du référentiel"},
+ "grille":{"…":"copie du champ juge du référentiel : agent, entree, consignes, questions, decisives, verdict"},
  "candidats":[{"id":"ERG-HIER-REGARD:P003:desktop:1","page":"P003","vue":"desktop",
    "images":["captures/a-juger/ERG-HIER-REGARD-P003-desktop.webp"],
    "contexte":{"cadres":{"T":"titre principal « Projets »","P":"action principale « Créer un projet »","1":"titre « Récents »"}}}],
  "sceau":"…"}
 ```
-Les noms et repères du `contexte` sont ceux écrits sur les images (cadres T, P, 1 à 4 de la planche floue ; étiquettes « T3 · presque pareille à T2 » des planches de spécimens), pris à la même source. Côté code, `images` est vide et `contexte` porte des extraits de texte avec le composant ou la fonction qui les englobe (`{"a":{"fichier":"…","composant":"CarteProjet","lignes":"10-42","extrait":"…"},"b":{…}}`), 60 lignes au plus par extrait.
+`grille.consignes` porte les consignes de jugement propres à la règle : l'analyste et Jidoka lisent les mêmes, dans le même fichier. Les noms et repères du `contexte` sont ceux écrits sur les images (cadres T, P, 1 à 4 de la planche floue ; étiquettes « T3 · presque pareille à T2 » des planches de spécimens), pris à la même source. Côté code, `images` est vide et `contexte` porte des extraits de texte avec le composant ou la fonction qui les englobe (`{"a":{"fichier":"…","composant":"CarteProjet","lignes":"10-42","extrait":"…"},"b":{…}}`), 60 lignes au plus par extrait.
 Pour `code/a-juger/LIENS.json`, chaque candidat porte aussi `cible` : `{"constat":"RGAA-3.2","exemple":2,"fichier":"src/x.tsx","ligne":88}`, le site jugé, pour qu'Andon applique le jugement sans dépendre de l'ordre.
+Côté web, au plus un nombre fixe d'images par fichier : un candidat qui perdrait toutes ses images est retiré plutôt que jugé sans elles, et le fichier porte `retires` (nombre de candidats retirés). Le résumé de `agreger.mjs` donne `aJuger.parAgent` (fichiers par analyste), `aJuger.candidats` et, s'il y en a, `aJuger.retires`.
 
 ## 8. Réponses d'un agent (`reponses/{agent}.json`)
 
@@ -153,7 +161,7 @@ Pour `code/a-juger/LIENS.json`, chaque candidat porte aussi `cible` : `{"constat
  "reponses":[{"candidat":"ERG-HIER-REGARD:P003:desktop:1","regle":"ERG-HIER-REGARD",
               "reponses":{"Q1":"A","Q2":"EGAL"},"note":"facultatif, 120 caractères au plus"}]}
 ```
-Une entrée par candidat qui lui est confié, sans en sauter. Seules les valeurs de la liste `reponses` de la question sont admises (`null`, `""`, `false` et tout nombre sont refusés, comme un fichier qui n'est pas un objet) ; un candidat illisible (image absente, extrait vide) reçoit `"reponses":{}` et une note. Pour décider, il faut une réponse aux questions décisives et à toutes celles que citent les lignes `verdict` (sinon le candidat sort `non-repondu`) ; seules les décisives sont comparées entre l'analyste et Jidoka. La note ne porte aucun mot de verdict (verdict, gravité, majeur, mineur, bloquant, sans écart, au féminin et au pluriel). Jidoka écrit `reponses/jidoka.json` pour tous les candidats de toutes les règles, sans lire les autres fichiers de `reponses/`. Aucun agent n'écrit un chiffre, un verdict ou une gravité.
+Une entrée par candidat qui lui est confié, sans en sauter. Seules les valeurs de la liste `reponses` de la question sont admises (`null`, `""`, `false` et tout nombre sont refusés, comme un fichier qui n'est pas un objet) ; un candidat illisible (image absente, extrait vide) reçoit `"reponses":{}` et une note. Pour décider, il faut une réponse aux questions décisives et à toutes celles que citent les lignes `verdict` (sinon le candidat sort `non-repondu`) ; seules les décisives sont comparées entre l'analyste et Jidoka. La note ne porte aucun mot de verdict (verdict, gravité, majeur, mineur, bloquant, sans écart, au féminin et au pluriel). Jidoka est lancé une fois par analyste : il écrit `reponses/jidoka-{analyste}.json` avec `"relit":"{analyste}"` (champ obligatoire pour lui, interdit aux autres), pour les seuls candidats confiés à cet analyste, sans lire aucun fichier de `reponses/`. Ses relectures d'un autre analyste, dans leurs propres fichiers, ne sont jamais réécrites. Aucun agent n'écrit un chiffre, un verdict ou une gravité.
 
 ## 9. `verdicts.json`
 

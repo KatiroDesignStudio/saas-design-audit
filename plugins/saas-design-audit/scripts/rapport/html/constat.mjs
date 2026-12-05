@@ -52,7 +52,7 @@ function preuve(constat, m, img) {
     ? img(premiere.capture, altPreuve(premiere, m), { rang: 0, classe: 'capture preuve-image' }) : '';
   const seuils = constat.seuils && typeof constat.seuils === 'object'
     ? Object.entries(constat.seuils).filter(([, v]) => typeof v === 'number')
-      .map(([g, v]) => `${m.textes.voc('gravites', g)} ${nombre(v)}`).join(', ') : '';
+      .map(([g, v]) => `${m.textes.voc('gravites', g)} ${constat.seuils.strict ? `${m.textes.lib(constat.seuils.strict === 'moins' ? 'moinsDe' : 'plusDe')} ` : ''}${nombre(v)}`).join(', ') : '';
   if (!image && !constat.valeurTexte && !seuils) return '';
   return `<figure class="preuve">${image}<figcaption>
 ${constat.valeurTexte ? `<strong class="valeur">${esc(constat.valeurTexte)}</strong>` : ''}

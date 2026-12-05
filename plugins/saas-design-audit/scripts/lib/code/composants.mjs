@@ -1,7 +1,8 @@
 // saas-design-audit, mode code : composants bouton et champ (implémentations, taux d'usage)
 // et composants recopiés (signatures de structure, doublons exacts et candidats par Jaccard).
 
-import { comparerOctets } from './outils.mjs';
+import { jaccard } from '../commun.mjs';
+import { comparerOctets, nomDuFichier, pascal } from './outils.mjs';
 
 const TYPES = {
   bouton: { suffixe: /(Button|Btn)$/, natif: 'button', base: /(^|\/)ui\/button\.(tsx|jsx|ts|js|vue|svelte)$/ },
@@ -9,13 +10,11 @@ const TYPES = {
 };
 const TYPES_TEXTE = new Set(['text', 'email', 'password', 'search', 'tel', 'url', 'number']);
 
-const pascal = (nom) => nom.replace(/(^|[-_])(\w)/g, (_, __, l) => l.toUpperCase());
-const nomFichier = (chemin) => pascal(chemin.slice(chemin.lastIndexOf('/') + 1).replace(/\.[^.]+$/, ''));
 const estComposantFichier = (chemin) => /\.(vue|svelte)$/.test(chemin);
 
 /** Noms exportés d'un fichier qui correspondent au type (ou nom du fichier pour Vue et Svelte). */
 function nomsExportes(f, suffixe) {
-  const noms = estComposantFichier(f.chemin) ? [nomFichier(f.chemin)] : f.exports;
+  const noms = estComposantFichier(f.chemin) ? [nomDuFichier(f.chemin)] : f.exports;
   return noms.filter((n) => /^[A-Z]/.test(n) && suffixe.test(n));
 }
 
@@ -41,7 +40,7 @@ function choisirBase(faits, type, graphe) {
 /** Mesure d'un type de composant (bouton ou champ). */
 function mesurerType(faits, type, graphe) {
   const base = choisirBase(faits, type, graphe);
-  const nomsBase = new Set(base ? (nomsExportes(base, type.suffixe).length > 0 ? nomsExportes(base, type.suffixe) : [nomFichier(base.chemin)]) : []);
+  const nomsBase = new Set(base ? (nomsExportes(base, type.suffixe).length > 0 ? nomsExportes(base, type.suffixe) : [nomDuFichier(base.chemin)]) : []);
   const autres = faits.filter((f) => f !== base && nomsExportes(f, type.suffixe).length > 0);
   const enveloppes = autres.filter((f) => rend(f, nomsBase));
   const implementations = autres.filter((f) => !rend(f, nomsBase) && f.balises.some((b) => estNatif(b, type.natif)));
@@ -76,11 +75,6 @@ const trigrammes = (jetons) => {
   return t;
 };
 
-function jaccard(a, b) {
-  let commun = 0;
-  for (const x of a) if (b.has(x)) commun += 1;
-  return commun / (a.size + b.size - commun);
-}
 
 /** Unités comparables : racines JSX de 40 jetons au moins, hors dossier ui/. */
 function unites(faits, exclusion, min) {

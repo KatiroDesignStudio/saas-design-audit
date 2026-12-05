@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "agent": "jidoka",
+  "relit": "mura",
+  "reponses": [
+    {
+      "candidat": "COH-VARIANTES-INCOHERENTES:P001:desktop:1",
+      "regle": "COH-VARIANTES-INCOHERENTES",
+      "reponses": {
+        "Q1": "OUI",
+        "Q2": "NON"
+      }
+    }
+  ]
+}

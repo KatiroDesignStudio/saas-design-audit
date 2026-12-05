@@ -11,6 +11,9 @@
 //   encarts.fiabilite, encarts.ecrituresBloquees ({n}), encarts.nonVerifie, encarts.horsV1, encarts.aucunEcart, encarts.causeNonRetrouvee,
 //   encarts.methode.{mesure,deduit,juge}, encarts.liens.{certain,probable,candidat}
 //   stabilites.{styles,geometrie,pixels,texte}
+//   vocabulaire (fixé par la table ronde, D9) : modes, gravites, verdicts, statuts, domaines, vues, liens,
+//   classesStabilite, topologies ; un mot absent s'affiche par sa clé et est listé comme les autres textes absents
+//   signature.rapport (pied du rapport), signature.web et signature.code (fin de la présentation, par le résumé)
 //   libelles.* : remplace une étiquette de structure (mêmes clés que LIBELLES ci-dessous)
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -44,35 +47,16 @@ export const LIBELLES = Object.freeze({
   textesAbsents: 'Textes absents du référentiel', pages: 'Pages et gabarits', vues: 'Vues',
   versions: 'Versions', modes: 'Modes de vérification', capturesLimitees: 'Images limitées',
   chrome: 'Chrome', systeme: 'Système', vuesInstables: 'Vues instables', policesSysteme: 'Vues en police de repli',
-  bandeaux: 'Bandeaux masqués', zonesMouvantes: 'Zones mouvantes exclues', stabilite: 'Classe de stabilité',
+  bandeaux: 'Bandeaux masqués', clavierTronque: 'Parcours au clavier arrêté au plafond (fin de page non vérifiée)', zonesMouvantes: 'Zones mouvantes exclues', stabilite: 'Classe de stabilité',
   aucun: 'aucun', aucune: 'aucune', plugin: 'Plugin', referentiel: 'Référentiel', site: 'Site',
-  captureAbsente: 'Capture absente', signature: 'Rapport produit par saas-design-audit, de Katiro Studio',
+  captureAbsente: 'Capture absente',
   nonApplicable: 'Non applicable à ce produit', portraitChiffres: 'Le portrait en chiffres',
   constatsParGravite: 'Constats par gravité', premiersTrois: 'Les 3 constats à traiter en premier',
   occurrences: 'occurrences', surPages: 'sur', fichiersAtteints: 'Fichiers atteints', tousFichiers: 'Tous les fichiers',
   endroits: 'endroits', exemple: 'Exemple', sites: 'Emplacements', constat: 'Constat', auLieuDe: 'au lieu de',
   ligne: 'ligne', echelle: 'Échelle', ratio: 'ratio', deltaE: 'ΔE', styles: 'styles', page: 'Page', vue: 'Vue',
+  plusDe: 'plus de', moinsDe: 'moins de',
   adresse: 'Adresse', gabarit: 'Gabarit', titrePage: 'Titre', reglesConcernees: 'règles', candidatsAutres: 'Autres candidats',
-});
-
-/** Libellés par défaut du vocabulaire fixé par la table ronde (D9). */
-const VOCABULAIRE = Object.freeze({
-  gravites: { bloquant: 'Bloquant', majeur: 'Majeur', mineur: 'Mineur', conseil: 'Conseil' },
-  modes: { mesure: 'Mesuré', deduit: 'Comparé entre pages', juge: 'Jugé sur capture' },
-  verdicts: { ecart: 'Écart', 'sans-ecart': 'Aucun écart', 'a-verifier': 'À vérifier', 'non-repondu': 'Non répondu' },
-  statuts: {
-    'non-observe': 'Non observé', 'non-mesurable': 'Non mesurable', indetermine: 'Indéterminé',
-    'a-juger': 'En attente de jugement', 'non-repondu': 'Non répondu', 'non-applicable': 'Non applicable',
-    'a-verifier': 'À vérifier', 'sans-ecart': 'Aucun écart relevé', ecart: 'Écart',
-  },
-  domaines: {
-    coherence: 'Cohérence visuelle', composants: 'Composants', redaction: 'Rédaction', ergonomie: 'Ergonomie',
-    accessibilite: 'Accessibilité', code: 'Code', alertes: 'Alertes',
-  },
-  vues: { desktop: 'bureau', mobile: 'mobile', reflow: 'zoom à 320 px' },
-  liens: { certain: 'Certain', probable: 'Probable', candidat: 'Candidat', 'non-retrouve': 'Non retrouvé' },
-  classesStabilite: { styles: 'styles', geometrie: 'géométrie', pixels: 'pixels', texte: 'texte' },
-  topologies: { 'un point': 'un point', 'peu de points': 'peu de points', disperse: 'dispersé', inconnu: 'inconnu' },
 });
 
 function lire(objet, chemin) {
@@ -109,7 +93,12 @@ export function creerTextes(textesJson = {}) {
       return remplir(modele, contexte);
     },
     lib: (cle) => libelles[cle] ?? cle,
-    voc: (famille, cle) => lire(textesJson, `${famille}.${cle}`) ?? VOCABULAIRE[famille]?.[cle] ?? cle,
+    voc(famille, cle) {
+      const mot = lire(textesJson, `${famille}.${cle}`);
+      if (typeof mot === 'string') return mot;
+      absents.add(`${famille}.${cle}`);
+      return cle;
+    },
     absents: () => [...absents].sort(),
   };
 }

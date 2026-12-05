@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "source": "Union des verbes destructeurs de la v0.1 (composants.mjs) et du thème « suppression » des lexiques de synonymes ; sert à ERG-ACTION-PRIMAIRE-UNIQUE, ERG-ACTION-DOMINANCE, ERG-COH-STYLE-BOUTON, ERG-HIER-REGARD et ERG-ETAT-DESTRUCTIF-IDENT",
+  "entrees": [
+    {
+      "terme": "supprimer",
+      "langue": "fr"
+    },
+    {
+      "terme": "effacer",
+      "langue": "fr"
+    },
+    {
+      "terme": "détruire",
+      "langue": "fr"
+    },
+    {
+      "terme": "éliminer",
+      "langue": "fr"
+    },
+    {
+      "terme": "enlever",
+      "langue": "fr"
+    },
+    {
+      "terme": "retirer",
+      "langue": "fr"
+    },
+    {
+      "terme": "vider",
+      "langue": "fr"
+    },
+    {
+      "terme": "purger",
+      "langue": "fr"
+    },
+    {
+      "terme": "résilier",
+      "langue": "fr"
+    },
+    {
+      "terme": "se désabonner",
+      "langue": "fr"
+    },
+    {
+      "terme": "désabonnement",
+      "langue": "fr"
+    },
+    {
+      "terme": "annuler l'abonnement",
+      "langue": "fr"
+    },
+    {
+      "terme": "mettre fin",
+      "langue": "fr"
+    },
+    {
+      "terme": "supprimer le compte",
+      "langue": "fr"
+    },
+    {
+      "terme": "fermer le compte",
+      "langue": "fr"
+    },
+    {
+      "terme": "clôturer le compte",
+      "langue": "fr"
+    },
+    {
+      "terme": "désactiver le compte",
+      "langue": "fr"
+    },
+    {
+      "terme": "delete",
+      "langue": "en"
+    },
+    {
+      "terme": "remove",
+      "langue": "en"
+    },
+    {
+      "terme": "erase",
+      "langue": "en"
+    },
+    {
+      "terme": "discard",
+      "langue": "en"
+    },
+    {
+      "terme": "trash",
+      "langue": "en"
+    },
+    {
+      "terme": "destroy",
+      "langue": "en"
+    },
+    {
+      "terme": "purge",
+      "langue": "en"
+    },
+    {
+      "terme": "unsubscribe",
+      "langue": "en"
+    },
+    {
+      "terme": "cancel subscription",
+      "langue": "en"
+    },
+    {
+      "terme": "close account",
+      "langue": "en"
+    },
+    {
+      "terme": "deactivate account",
+      "langue": "en"
+    }
+  ]
+}

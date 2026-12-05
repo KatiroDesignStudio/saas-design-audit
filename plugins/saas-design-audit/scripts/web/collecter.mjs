@@ -5,15 +5,15 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dossierAudit, ecrireJson, erreurUsage, lireArguments, lireJson, RACINE_PLUGIN, sceauValide, terminer, verifierNode } from '../lib/commun.mjs';
-import { chargerLexiques, listeNoire, selecteursBandeaux } from './lexiques.mjs';
+import { dossierAudit, ecrireJson, erreurUsage, lireArguments, lireJson, pause, RACINE_PLUGIN, sceauValide, terminer, verifierNode } from '../lib/commun.mjs';
+import { chargerLexiques, listeNoire, motsAide, selecteursBandeaux } from './lexiques.mjs';
+import { lireAudit, pagesRetenues } from '../lib/audit.mjs';
 import { VUES, ouvrirNavigateur, ouvrirOnglet } from './navigation.mjs';
 import { consignerNavigateur } from './chrome.mjs';
 import { collecterVue } from './collecte/vue.mjs';
 
 const VUES_DEFAUT = Object.freeze(['desktop', 'mobile', 'reflow']);
 const ECART_NAVIGATIONS = 1000;
-const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Lit et vérifie les options ; lève une erreur d'usage (code 2). */
 export function lireOptions(options) {
@@ -38,9 +38,7 @@ export function lirePages(dossier, filtre) {
   if (!existsSync(fichier)) throw erreurUsage('web/pages.json manque : lancez decouvrir.mjs puis validez les pages.');
   const pages = lireJson(fichier);
   verifierFiltrePages(pages.pages, filtre);
-  const retenues = pages.pages.filter((p) => p.retenue !== false && (!filtre || filtre.includes(p.id)))
-    .sort((a, b) => (a.id < b.id ? -1 : 1));
-  return { origine: pages.origine, retenues };
+  return { origine: pages.origine, retenues: pagesRetenues(pages, filtre) };
 }
 
 /** Statuts d'une vue faite : la reprise relance les autres (erreur, session perdue, hors origine). */
@@ -63,7 +61,7 @@ function contexte(dossier, audit, navigateur, origine, lexiques) {
   return {
     dossierWeb: join(dossier, 'web'), majeure: navigateur.majeure, produit: navigateur.produit, userAgent: navigateur.userAgent,
     langue: audit.langue ?? 'fr-FR', fuseau: audit.fuseau ?? 'Europe/Paris', bandeaux: selecteursBandeaux(lexiques),
-    origine, connexion: audit.connexion ?? 'aucune',
+    motsAide: motsAide(lexiques), origine, connexion: audit.connexion ?? 'aucune',
   };
 }
 
@@ -98,7 +96,7 @@ async function boucle(onglet, pages, opts, ctx) {
 
 /** Collecte complète ; utilisable depuis les tests. */
 export async function collecter(dossier, opts, { referentiel = join(RACINE_PLUGIN, 'referentiel') } = {}) {
-  const audit = existsSync(join(dossier, 'audit.json')) ? lireJson(join(dossier, 'audit.json')) : {};
+  const audit = lireAudit(dossier);
   const { origine, retenues } = lirePages(dossier, opts.pages);
   const { lexiques } = chargerLexiques(referentiel);
   const navigateur = await ouvrirNavigateur({ profil: join(dossier, 'navigateur'), langue: audit.langue ?? 'fr-FR', horsLigne: opts.horsLigne });
