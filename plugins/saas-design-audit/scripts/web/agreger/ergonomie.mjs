@@ -26,7 +26,7 @@ export function medianePonderee(liste) {
 
 /** ERG-H1-PRESENT : pages sans titre de niveau 1 visible, ou avec plusieurs. */
 export function h1Present(ctx) {
-  const occurrences = ctx.vuesOk('desktop').flatMap((v) => {
+  const occurrences = ctx.vuesReference().flatMap((v) => {
     const h1 = (v.titres ?? []).filter((t) => t.niveau === 1 && !t.masque);
     if (h1.length === 1) return [];
     return [occurrence(v, h1[1]?.e ?? null, h1.length === 0 ? 'aucun titre de niveau 1' : `${h1.length} titres de niveau 1`)];
@@ -36,7 +36,7 @@ export function h1Present(ctx) {
 
 /** ERG-TITRES-ORDRE : saut de plus d'un niveau par rapport au titre précédent. */
 export function titresOrdre(ctx) {
-  const occurrences = ctx.vuesOk('desktop').flatMap((v) => {
+  const occurrences = ctx.vuesReference().flatMap((v) => {
     const titres = (v.titres ?? []).filter((t) => !t.masque);
     return titres.slice(1).filter((t, i) => t.niveau > titres[i].niveau + 1)
       .map((t) => occurrence(v, t.e, `niveau ${t.niveau} après un niveau ${titres[titres.indexOf(t) - 1].niveau}`));
@@ -49,7 +49,7 @@ const corpsDe = (v) => medianePonderee((v.textes ?? []).filter((t) => t.role ===
 
 /** ERG-TITRES-TAILLE : titre plus petit (ou pareil) qu'un titre de niveau inférieur, ou plus petit que le texte courant. */
 export function titresTaille(ctx) {
-  const occurrences = ctx.vuesOk('desktop').flatMap((v) => {
+  const occurrences = ctx.vuesReference().flatMap((v) => {
     const titres = (v.titres ?? []).filter((t) => !t.masque);
     const corps = corpsDe(v);
     return titres.flatMap((t) => {
@@ -63,9 +63,9 @@ export function titresTaille(ctx) {
 
 // ---------- lisibilité ----------
 
-/** ERG-TEXTE-CORPS : médiane pondérée du texte courant (bureau) face au plancher du type de produit. */
+/** ERG-TEXTE-CORPS : médiane pondérée du texte courant (vue de référence) face au plancher du type de produit. */
 export function texteCorps(ctx, regle) {
-  const textes = ctx.vuesOk('desktop').flatMap((v) => (v.textes ?? []).filter((t) => t.role === 'texte' && t.taille && t.zone !== 'pied').map((t) => ({ v, t })));
+  const textes = ctx.vuesReference().flatMap((v) => (v.textes ?? []).filter((t) => t.role === 'texte' && t.taille && t.zone !== 'pied').map((t) => ({ v, t })));
   if (textes.length === 0) return NON_OBSERVE('aucun texte courant');
   const mediane = medianePonderee(textes.map(({ t }) => ({ x: t.taille, poids: t.longueur ?? 0 })));
   const plancher = ['grand-public', 'site-et-app'].includes(ctx.audit?.typeProduit)
@@ -92,8 +92,8 @@ export function texteMin(ctx, regle) {
   return { valeur: { part, controles: controles.length }, valeurSeuil: part > partMax || controles.length > 0 ? 1 : 0, occurrences };
 }
 
-/** Blocs de texte courant d'au moins n lignes (bureau). */
-const blocs = (ctx, minLignes) => ctx.vuesOk('desktop').flatMap((v) => (v.textes ?? [])
+/** Blocs de texte courant d'au moins n lignes (vue de référence). */
+const blocs = (ctx, minLignes) => ctx.vuesReference().flatMap((v) => (v.textes ?? [])
   .filter((t) => t.role === 'texte' && (t.lignes ?? 0) >= minLignes && t.zone !== 'pied').map((t) => ({ v, t })));
 
 /** ERG-TEXTE-LIGNE-LONGUEUR : caractères par ligne des blocs de 3 lignes et plus ; valeur = le plus grand. */

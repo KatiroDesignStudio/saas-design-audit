@@ -63,7 +63,7 @@ export const champsSansNom = (ctx) => sansNom(ctx, ROLES_CHAMP, (v) => new Map((
 
 /** RGAA-11.5 : groupe de boutons radio ou de cases sans question annoncée ; niveau 2 si des boutons radio sont touchés. */
 export function groupesSansQuestion(ctx) {
-  const touches = ctx.vuesOk('desktop').flatMap((v) => (v.groupes ?? []).filter((g) => !g.regroupe).map((g) => ({ v, g })));
+  const touches = ctx.vuesReference().flatMap((v) => (v.groupes ?? []).filter((g) => !g.regroupe).map((g) => ({ v, g })));
   const occurrences = touches.map(({ v, g }) => occurrence(v, g.membres[0], `${g.type === 'radio' ? 'boutons radio' : 'cases'} « ${g.nom} » (${g.membres.length}) sans légende`));
   const niveau = touches.length === 0 ? 0 : touches.some(({ g }) => g.type === 'radio') ? 2 : 1;
   return { valeur: occurrences.length, valeurSeuil: niveau, occurrences };
@@ -71,7 +71,7 @@ export function groupesSansQuestion(ctx) {
 
 /** RGAA-1.1 : image porteuse d'information sans alternative (attribut alt absent, pas de nom). */
 export function imagesSansAlternative(ctx) {
-  const occurrences = ctx.vuesOk('desktop').flatMap((v) => (v.images ?? [])
+  const occurrences = ctx.vuesReference().flatMap((v) => (v.images ?? [])
     .filter((i) => !i.decoratif && i.alt === null && !i.nom && Math.max(...(i.taille ?? [17])) > 16).map((i) => occurrence(v, i.e, `${i.balise} ${i.fichier || ''} sans alt`.trim())));
   return { valeur: occurrences.length, occurrences };
 }
@@ -81,7 +81,7 @@ const ALT_VIDE_DE_SENS = /^(image|img|photo|picture|icon|icône|icone|logo|graph
 /** RGAA-1.3 (volet mesuré) : alternative qui est un nom de fichier, un mot vide de sens, ou un doublon du texte voisin. */
 export function alternativesSuspectes(ctx) {
   const occurrences = [];
-  for (const v of ctx.vuesOk('desktop')) {
+  for (const v of ctx.vuesReference()) {
     for (const i of v.images ?? []) {
       const alt = (i.alt ?? '').trim();
       if (!alt || i.decoratif) continue;
@@ -111,7 +111,7 @@ export function langue(ctx) {
 
 /** RGAA-2.1 : cadre sans titre. */
 export function cadresSansTitre(ctx) {
-  const occurrences = ctx.vuesOk('desktop').flatMap((v) => (v.cadres ?? []).filter((c) => !c.masque && !c.titre)
+  const occurrences = ctx.vuesReference().flatMap((v) => (v.cadres ?? []).filter((c) => !c.masque && !c.titre)
     .map((c) => occurrence(v, c.e, 'iframe sans attribut title')));
   return { valeur: occurrences.length, occurrences };
 }
@@ -129,21 +129,21 @@ const avecDetails = (resultat, ...details) => {
 
 /** RGAA-10.7 : au clavier, aucun changement visible quand l'élément prend le focus (pixels identiques). */
 export function focusInvisible(ctx) {
-  const vues = ctx.vuesOk('desktop').filter((v) => v.focus);
-  if (vues.length === 0) return { statut: 'non-mesurable', valeur: null, occurrences: [], details: 'parcours clavier non fait (vue desktop absente)' };
+  const vues = ctx.vuesReference().filter((v) => v.focus);
+  if (vues.length === 0) return { statut: 'non-mesurable', valeur: null, occurrences: [], details: 'parcours clavier non fait (vue de référence absente)' };
   const occurrences = vues.flatMap((v) => v.focus.elements.filter((x) => x.indicateur === false).map((x) => occurrence(v, x.e, 'aucun indicateur de focus visible', 'outline')));
   return avecDetails({ valeur: occurrences.length, occurrences }, plafondClavier(vues));
 }
 
 /** RGAA-12.8 (volet tabindex positif). */
 export function tabindexPositifs(ctx) {
-  const occurrences = ctx.vuesOk('desktop').flatMap((v) => (v.document?.tabindexPositifs ?? []).map((e) => occurrence(v, e, 'tabindex supérieur à 0')));
+  const occurrences = ctx.vuesReference().flatMap((v) => (v.document?.tabindexPositifs ?? []).map((e) => occurrence(v, e, 'tabindex supérieur à 0')));
   return { valeur: occurrences.length, occurrences };
 }
 
 /** RGAA-12.9 : piège clavier probable (cycle sans sortie, hors modales), signalé comme à vérifier à la main. */
 export function piegeClavier(ctx) {
-  const vues = ctx.vuesOk('desktop').filter((v) => v.focus);
+  const vues = ctx.vuesReference().filter((v) => v.focus);
   if (vues.length === 0) return { statut: 'non-mesurable', valeur: null, occurrences: [], details: 'parcours clavier non fait' };
   const occurrences = vues.filter((v) => v.focus.piege).map((v) => occurrence(v, v.focus.piege, 'la tabulation tourne en rond à partir de cet élément'));
   return avecDetails({ valeur: occurrences.length, occurrences }, occurrences.length ? 'piège probable, à vérifier à la main' : null, plafondClavier(vues));
@@ -151,7 +151,7 @@ export function piegeClavier(ctx) {
 
 /** RGAA-12.7 : pas de lien d'évitement en tête de page. */
 export function lienEvitement(ctx) {
-  const occurrences = ctx.vuesOk('desktop').filter((v) => !(v.focus?.evitement ?? v.document?.lienEvitement))
+  const occurrences = ctx.vuesReference().filter((v) => !(v.focus?.evitement ?? v.document?.lienEvitement))
     .map((v) => occurrence(v, v.focus?.premier ?? null, 'aucun lien d\'évitement parmi les trois premiers éléments atteints au clavier'));
   return { valeur: occurrences.length, occurrences };
 }
@@ -181,7 +181,7 @@ export function zoomBloque(ctx) {
 /** RGAA-10.6 : lien dans un texte repérable à la couleur seule (contraste avec le texte sous 3:1, sans autre indice). */
 export function liensCouleurSeule(ctx) {
   const occurrences = [];
-  for (const v of ctx.vuesOk('desktop')) {
+  for (const v of ctx.vuesReference()) {
     for (const l of v.liens ?? []) {
       if (!l.dansTexte || l.distinct !== false || !l.couleurs) continue;
       const ratio = contraste(depuisHex(l.couleurs[0]), depuisHex(l.couleurs[1]));
@@ -202,7 +202,7 @@ export function ciblesPetites(ctx) {
 
 /** ERG-FRM-ERREUR-STRUCTURE : message d'erreur ni lié au champ ni annoncé. Conditionnel : non observé sans erreur visible. */
 export function erreursStructure(ctx) {
-  const erreurs = ctx.vuesOk('desktop').flatMap((v) => (v.erreurs ?? []).map((x) => ({ v, x })));
+  const erreurs = ctx.vuesReference().flatMap((v) => (v.erreurs ?? []).map((x) => ({ v, x })));
   if (erreurs.length === 0) return { statut: 'non-observe', valeur: null, occurrences: [], details: 'aucun message d\'erreur visible sans agir' };
   const occurrences = erreurs.filter(({ x }) => x.champ && !x.lie && !x.annonce).map(({ v, x }) => occurrence(v, x.e, 'erreur ni liée au champ ni annoncée'));
   return { valeur: occurrences.length, occurrences };

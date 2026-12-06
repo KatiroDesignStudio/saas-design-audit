@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { composerAudit, completerGitignore, dateDuJour, preparer } from '../plugins/saas-design-audit/scripts/preparer.mjs';
 import { choisir, depuisListe, dureeEstimee } from '../plugins/saas-design-audit/scripts/web/choisir.mjs';
 import { nettoyer } from '../plugins/saas-design-audit/scripts/nettoyer.mjs';
-import { primaireDuPortrait } from '../plugins/saas-design-audit/scripts/lib/audit.mjs';
+import { primaireDuPortrait, vueReference, vuesDeLAudit } from '../plugins/saas-design-audit/scripts/lib/audit.mjs';
 import { controlerAudit } from '../plugins/saas-design-audit/scripts/lib/formats.mjs';
 import { ecrireJson, sceller } from '../plugins/saas-design-audit/scripts/lib/commun.mjs';
 import { creerContexte } from '../plugins/saas-design-audit/scripts/web/agreger/contexte.mjs';
@@ -63,6 +63,26 @@ test('preparer : audit du code seul, et refus clair sans adresse', () => {
   assert.throws(() => preparer(projet().audit, { nom: 'X' }, CONTEXTE), /--url <adresse> attendu/);
   assert.throws(() => preparer(projet().audit, { url: 'https://x.test/', nom: 'X', produit: 'saas' }, CONTEXTE), /typeProduit/);
   assert.match(dateDuJour(new Date(2026, 0, 5)), /^2026-01-05$/);
+});
+
+test('preparer --vues : téléphone seulement, vue de référence mobile, vues refusées sans bureau ni mobile', () => {
+  const { audit } = projet();
+  const resume = preparer(audit, { url: 'https://app.exemple.test/', nom: 'Exemple', vues: 'reflow,mobile' }, CONTEXTE);
+  assert.deepEqual(resume.vues, ['mobile', 'reflow']);
+  const ecrit = JSON.parse(readFileSync(join(audit, 'audit.json'), 'utf8'));
+  assert.equal(vueReference(vuesDeLAudit(ecrit)), 'mobile');
+  assert.deepEqual(preparer(audit, { langue: 'fr-CA' }, CONTEXTE).vues, ['mobile', 'reflow'], 'les vues restent quand une autre option change');
+  assert.deepEqual(vuesDeLAudit({}), ['desktop', 'mobile', 'reflow']);
+  assert.equal(vueReference(vuesDeLAudit({})), 'desktop');
+  assert.throws(() => preparer(projet().audit, { url: 'https://x.test/', nom: 'X', vues: 'reflow' }, CONTEXTE), /avec desktop ou mobile/);
+  assert.throws(() => preparer(projet().audit, { url: 'https://x.test/', nom: 'X', vues: 'tablette' }, CONTEXTE), /vues/);
+});
+
+test('choisir --liste : les écrans en #/ sont des pages distinctes, la route interdite est écartée', () => {
+  const noire = listeNoire(lexiques);
+  const { pages, ecartees } = depuisListe(['/ecrans#/accueil', '/ecrans#/entreprise', '/ecrans#/deconnexion', '/ecrans#/accueil/'], 'https://app.exemple.test', noire);
+  assert.deepEqual(pages.map((p) => p.gabarit), ['/ecrans#/accueil', '/ecrans#/entreprise']);
+  assert.deepEqual(ecartees.map((e) => e.motif), ['liste-interdite']);
 });
 
 const PROPOSITION = {

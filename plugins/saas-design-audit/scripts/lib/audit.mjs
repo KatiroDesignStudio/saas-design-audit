@@ -11,6 +11,23 @@ export function lireAudit(dossier) {
   return existsSync(chemin) ? lireJson(chemin) : {};
 }
 
+/** Vues que l'audit sait collecter, dans l'ordre des mesures : bureau 1440 px, mobile 390 px, reflow 320 px. */
+export const VUES_AUDIT = Object.freeze(['desktop', 'mobile', 'reflow']);
+
+/** Vues demandées par audit.json (`vues`, option --vues de preparer.mjs), dans l'ordre de VUES_AUDIT ; toutes par défaut. */
+export function vuesDeLAudit(audit) {
+  const demandees = Array.isArray(audit?.vues) ? audit.vues : [];
+  return demandees.length ? VUES_AUDIT.filter((v) => demandees.includes(v)) : [...VUES_AUDIT];
+}
+
+/**
+ * Vue de référence des règles mesurées sur une seule vue (formulaires, navigation, clavier, hiérarchie du regard…) :
+ * le bureau s'il est collecté, sinon le mobile (audit d'une application mobile).
+ */
+export function vueReference(vues) {
+  return vues.includes('desktop') ? 'desktop' : 'mobile';
+}
+
 /** Pages retenues d'un contenu de pages.json (filtrées par identifiants si demandé), triées par identifiant. */
 export function pagesRetenues(pagesJson, filtre = null) {
   return (pagesJson?.pages ?? []).filter((p) => p.retenue !== false && (!filtre || filtre.includes(p.id)))

@@ -30,7 +30,7 @@ const majoritaire = (valeurs) => {
 
 /** ERG-COH-ENTETE : pages dont la navigation persistante diffère de la majorité ; niveau 2 si les entrées changent. */
 export function entetes(ctx) {
-  const vues = ctx.vuesOk('desktop').filter((v) => v.navigation?.entete || v.navigation?.pied);
+  const vues = ctx.vuesReference().filter((v) => v.navigation?.entete || v.navigation?.pied);
   if (vues.length < 2) return { statut: 'non-observe', valeur: null, occurrences: [], details: 'moins de deux pages avec une navigation persistante' };
   const sig = vues.map((v) => ({ v, s: signatures(v) }));
   const ref = { entrees: majoritaire(sig.map((x) => x.s.entrees)), forme: majoritaire(sig.map((x) => x.s.forme)) };
@@ -41,7 +41,7 @@ export function entetes(ctx) {
 
 /** ERG-NAV-ACTIF : entrée de la page courante non distinguée (2) ou distinguée sans aria-current (1). */
 export function navigationActive(ctx) {
-  const vues = ctx.vuesOk('desktop').filter((v) => v.navigation?.actif?.trouve);
+  const vues = ctx.vuesReference().filter((v) => v.navigation?.actif?.trouve);
   if (vues.length === 0) return { statut: 'non-observe', valeur: null, occurrences: [], details: 'aucune page atteinte par sa propre navigation' };
   const touchees = vues.map((v) => {
     const a = v.navigation.actif;
@@ -55,7 +55,7 @@ export function navigationActive(ctx) {
 
 /** ERG-NAV-ACCUEIL : logo de l'en-tête qui ne mène pas à l'accueil (racine ou page de départ de l'audit). */
 export function logoAccueil(ctx) {
-  const vues = ctx.vuesOk('desktop').filter((v) => v.navigation?.logo);
+  const vues = ctx.vuesReference().filter((v) => v.navigation?.logo);
   if (vues.length === 0) return { statut: 'non-observe', valeur: null, occurrences: [], details: 'aucun logo repéré dans l\'en-tête' };
   const depart = ctx.pages[0] ? new URL(ctx.pages[0].url).pathname.replace(/\/$/, '') || '/' : '/';
   const accueil = new Set(['/', depart]);
@@ -66,7 +66,7 @@ export function logoAccueil(ctx) {
 
 /** ERG-NAV-AIDE : pages sans accès à l'aide ou au contact ; niveau 2 dans un espace connecté. */
 export function accesAide(ctx) {
-  const vues = ctx.vuesOk('desktop');
+  const vues = ctx.vuesReference();
   const occurrences = vues.filter((v) => v.navigation && !v.navigation.aide).map((v) => occurrence(v, null, 'aucun lien vers l\'aide, le contact ou le support'));
   const niveau = occurrences.length === 0 ? 0 : ctx.audit?.connexion === 'compte-test' ? 2 : 1;
   return { valeur: occurrences.length, valeurSeuil: niveau, occurrences };
@@ -75,7 +75,7 @@ export function accesAide(ctx) {
 /** ERG-COH-LIBELLES : destinations de navigation atteintes par plusieurs libellés. */
 export function libellesParDestination(ctx) {
   const parChemin = new Map();
-  for (const v of ctx.vuesOk('desktop')) {
+  for (const v of ctx.vuesReference()) {
     const logo = v.navigation?.logo?.e;
     for (const l of v.liens ?? []) {
       const texte = normaliserTexte(l.texte);

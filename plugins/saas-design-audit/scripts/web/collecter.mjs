@@ -7,21 +7,21 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dossierAudit, ecrireJson, erreurUsage, lireArguments, lireJson, pause, RACINE_PLUGIN, sceauValide, terminer, verifierNode } from '../lib/commun.mjs';
 import { chargerLexiques, listeNoire, motsAide, selecteursBandeaux } from './lexiques.mjs';
-import { lireAudit, pagesRetenues } from '../lib/audit.mjs';
+import { lireAudit, pagesRetenues, VUES_AUDIT, vueReference, vuesDeLAudit } from '../lib/audit.mjs';
 import { VUES, ouvrirNavigateur, ouvrirOnglet } from './navigation.mjs';
 import { consignerNavigateur } from './chrome.mjs';
 import { collecterVue } from './collecte/vue.mjs';
 
-const VUES_DEFAUT = Object.freeze(['desktop', 'mobile', 'reflow']);
 const ECART_NAVIGATIONS = 1000;
 
-/** Lit et vérifie les options ; lève une erreur d'usage (code 2). */
+/** Lit et vérifie les options ; lève une erreur d'usage (code 2). vues vaut null sans --vues : celles d'audit.json. */
 export function lireOptions(options) {
-  const vues = String(options.vues ?? VUES_DEFAUT.join(',')).split(',').filter(Boolean);
-  const inconnues = vues.filter((v) => !VUES[v]);
-  if (inconnues.length) throw erreurUsage(`Vue inconnue : ${inconnues.join(', ')} (desktop, mobile, reflow).`);
+  const demandees = options.vues === undefined ? null : String(options.vues).split(',').filter(Boolean);
+  const inconnues = (demandees ?? []).filter((v) => !VUES[v]);
+  if (inconnues.length) throw erreurUsage(`Vue inconnue : ${inconnues.join(', ')} (${VUES_AUDIT.join(', ')}).`);
   const pages = options.pages ? String(options.pages).split(',').filter(Boolean) : null;
-  return { vues: VUES_DEFAUT.filter((v) => vues.includes(v)), pages, reprise: Boolean(options.reprise), horsLigne: Boolean(options['hors-ligne']) };
+  const vues = demandees ? VUES_AUDIT.filter((v) => demandees.includes(v)) : null;
+  return { vues, pages, reprise: Boolean(options.reprise), horsLigne: Boolean(options['hors-ligne']) };
 }
 
 /** Erreur d'usage si --pages cite un identifiant absent de web/pages.json. */
@@ -59,6 +59,7 @@ export function dejaFaite(dossierWeb, page, vue) {
 /** Contexte commun à toutes les vues. */
 function contexte(dossier, audit, navigateur, origine, lexiques) {
   return {
+    vueReference: vueReference(vuesDeLAudit(audit)),
     dossierWeb: join(dossier, 'web'), majeure: navigateur.majeure, produit: navigateur.produit, userAgent: navigateur.userAgent,
     langue: audit.langue ?? 'fr-FR', fuseau: audit.fuseau ?? 'Europe/Paris', bandeaux: selecteursBandeaux(lexiques),
     motsAide: motsAide(lexiques), origine, connexion: audit.connexion ?? 'aucune',
@@ -97,6 +98,7 @@ async function boucle(onglet, pages, opts, ctx) {
 /** Collecte complète ; utilisable depuis les tests. */
 export async function collecter(dossier, opts, { referentiel = join(RACINE_PLUGIN, 'referentiel') } = {}) {
   const audit = lireAudit(dossier);
+  opts = { ...opts, vues: opts.vues ?? vuesDeLAudit(audit) };
   const { origine, retenues } = lirePages(dossier, opts.pages);
   const { lexiques } = chargerLexiques(referentiel);
   const navigateur = await ouvrirNavigateur({ profil: join(dossier, 'navigateur'), langue: audit.langue ?? 'fr-FR', horsLigne: opts.horsLigne });

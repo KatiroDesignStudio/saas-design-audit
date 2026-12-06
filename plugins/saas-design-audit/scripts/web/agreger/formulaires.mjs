@@ -28,7 +28,7 @@ export function donneePersonnelle(champ) {
 
 /** ERG-FRM-LIBELLE-VISIBLE : champ sans libellé visible ; niveau 1 si seuls des champs de recherche sont touchés. */
 export function libelleVisible(ctx) {
-  const touches = ctx.vuesOk('desktop').flatMap((v) => saisies(v).filter((c) => !c.libelle).map((c) => ({ v, c })));
+  const touches = ctx.vuesReference().flatMap((v) => saisies(v).filter((c) => !c.libelle).map((c) => ({ v, c })));
   const occurrences = touches.map(({ v, c }) => occurrence(v, c.e, c.placeholder ? `seul le texte indicatif « ${c.placeholder} »` : 'aucun libellé visible'));
   const niveau = touches.length === 0 ? 0 : touches.every(({ c }) => c.recherche) ? 1 : 2;
   return { valeur: occurrences.length, valeurSeuil: niveau, occurrences };
@@ -44,7 +44,7 @@ function obligatoiresSignales(form, champs) {
 export function obligatoires(ctx) {
   const occurrences = [];
   let formulairesAvecRequis = 0;
-  for (const v of ctx.vuesOk('desktop')) {
+  for (const v of ctx.vuesReference()) {
     for (const f of v.formulaires ?? []) {
       const champs = (v.champs ?? []).filter((c) => c.form === f.e);
       if (!champs.some((c) => c.requis)) continue;
@@ -58,7 +58,7 @@ export function obligatoires(ctx) {
 
 /** ERG-FRM-TYPE-AUTOCOMPLETE : donnée personnelle sans autocomplete pertinent, ou au type de champ inadapté. */
 export function typeAutocomplete(ctx) {
-  const occurrences = ctx.vuesOk('desktop').flatMap((v) => saisies(v).flatMap((c) => {
+  const occurrences = ctx.vuesReference().flatMap((v) => saisies(v).flatMap((c) => {
     const d = donneePersonnelle(c);
     if (!d) return [];
     const [nom, , attendus, types] = d;
@@ -87,7 +87,7 @@ const chevauchentX = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2];
 
 /** ERG-FRM-PROXIMITE : libellé au-dessus de son champ, au moins aussi proche du champ précédent. */
 export function proximite(ctx) {
-  const occurrences = ctx.vuesOk('desktop').flatMap((v) => {
+  const occurrences = ctx.vuesReference().flatMap((v) => {
     const champs = saisies(v).filter((c) => c.rect && c.rect[3] > 0);
     return champs.filter((c) => c.position === 'dessus' && c.rectLibelle).flatMap((c) => {
       const precedents = champs.filter((p) => p !== c && p.form === c.form && chevauchentX(p.rect, c.rect) && p.rect[1] + p.rect[3] <= c.rectLibelle[1] + 1);
@@ -103,7 +103,7 @@ export function proximite(ctx) {
 
 /** ERG-FRM-SOUMISSION : formulaire de plus d'un champ sans bouton d'envoi visible. */
 export function soumission(ctx) {
-  const formulaires = ctx.vuesOk('desktop').flatMap((v) => (v.formulaires ?? []).filter((f) => f.champs > 1).map((f) => ({ v, f })));
+  const formulaires = ctx.vuesReference().flatMap((v) => (v.formulaires ?? []).filter((f) => f.champs > 1).map((f) => ({ v, f })));
   if (formulaires.length === 0) return NON_OBSERVE('aucun formulaire de plusieurs champs');
   const occurrences = formulaires.filter(({ f }) => !f.soumission).map(({ v, f }) => occurrence(v, f.e, `${f.champs} champs sans bouton d'envoi`));
   return { valeur: occurrences.length, occurrences };

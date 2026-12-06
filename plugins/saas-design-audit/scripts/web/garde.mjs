@@ -4,6 +4,7 @@
 // refusée avant l'envoi (Fetch.failRequest, BlockedByClient). Tout le reste repart aussitôt (Fetch.continueRequest).
 // Seules exceptions d'écriture : les POST de lecture reconnus par lectures-post.mjs.
 
+import { routeDuFragment } from './gabarits.mjs';
 import { corpsRequete, postPermis } from './lectures-post.mjs';
 
 /**
@@ -35,11 +36,11 @@ function decoder(texte) {
   }
 }
 
-/** Partie de l'URL comparée à la liste : chemin et paramètres, sans l'hôte, décodés puis normalisés. */
+/** Partie de l'URL comparée à la liste : chemin, paramètres et route du fragment (« #/ecran »), sans l'hôte, décodés puis normalisés. */
 export function partieTestee(url) {
   try {
     const u = new URL(url);
-    return normaliserAdresse(decoder(`${u.pathname}${u.search}`));
+    return normaliserAdresse(decoder(`${u.pathname}${u.search}${routeDuFragment(u.hash)}`));
   } catch {
     return normaliserAdresse(decoder(String(url)));
   }

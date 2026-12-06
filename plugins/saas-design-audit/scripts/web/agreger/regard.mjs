@@ -4,16 +4,23 @@
 // surface), puis textes visibles (titres, liens, boutons sans fond, textes) par poids typographique. Aucun cadre
 // ne chevauche un autre : un concurrent qui touche un cadre déjà posé est sauté.
 
+import { VUES } from '../navigation.mjs';
 import { accent, actionPrincipale, destructeurs } from './composants.mjs';
 
-export const PREMIER_ECRAN = Object.freeze([1440, 900]);
+/** Premier écran du bureau (1440 × 900) ; celui d'une vue se lit dans VUES. */
+export const PREMIER_ECRAN = Object.freeze([VUES.desktop.largeur, VUES.desktop.hauteur]);
+/** Largeur de la planche floue, au plus celle de l'écran mesuré. */
+const LARGEUR_PLANCHE = 720;
+
+/** Premier écran [largeur, hauteur] de la vue mesurée. */
+export const premierEcran = (v) => (VUES[v?.vue] ? [VUES[v.vue].largeur, VUES[v.vue].hauteur] : [...PREMIER_ECRAN]);
 const CONCURRENTS_MAX = 4;
 const GRAS = 600;
 const TEXTE_MAX = 40;
 const ACCENT_MIN = 1.5;
 
 /** Rectangle visible (au moins en partie) dans le premier écran. */
-export const dansEcran = (r) => Boolean(r) && r[2] > 0 && r[3] > 0 && r[0] < PREMIER_ECRAN[0] && r[1] < PREMIER_ECRAN[1]
+export const dansEcran = (r, ecran = PREMIER_ECRAN) => Boolean(r) && r[2] > 0 && r[3] > 0 && r[0] < ecran[0] && r[1] < ecran[1]
   && r[0] + r[2] > 0 && r[1] + r[3] > 0;
 
 /** Vrai si deux rectangles [x, y, l, h] ont une surface commune. */
@@ -52,11 +59,12 @@ function textesConcurrents(v) {
 /** Titre principal et action principale visibles au premier écran. */
 function cadresFixes(ctx, v) {
   const rect = (e) => ctx.element(v, e)?.rect;
-  const h1 = (v.titres ?? []).find((t) => t.niveau === 1 && !t.masque && dansEcran(rect(t.e)));
+  const ecran = premierEcran(v);
+  const h1 = (v.titres ?? []).find((t) => t.niveau === 1 && !t.masque && dansEcran(rect(t.e), ecran));
   const p = actionPrincipale(v, destructeurs(ctx));
   return [
     ...(h1 ? [{ lettre: 'T', e: h1.e, rect: rect(h1.e), sens: `titre principal « ${court(h1.texte)} »` }] : []),
-    ...(p && dansEcran(rect(p.e)) ? [{ lettre: 'P', e: p.e, rect: rect(p.e), sens: `action principale « ${court(p.texte)} »` }] : []),
+    ...(p && dansEcran(rect(p.e), ecran) ? [{ lettre: 'P', e: p.e, rect: rect(p.e), sens: `action principale « ${court(p.texte)} »` }] : []),
   ];
 }
 
@@ -69,21 +77,22 @@ export function cadresRegard(ctx, v) {
   const autres = file.reduce((choisis, x) => {
     const r = rect(x.e);
     const poses = [...pris, ...choisis];
-    if (choisis.length >= CONCURRENTS_MAX || vus.has(x.e) || !dansEcran(r) || poses.some((c) => c.e === x.e || chevauche(c.rect, r))) return choisis;
+    if (choisis.length >= CONCURRENTS_MAX || vus.has(x.e) || !dansEcran(r, premierEcran(v)) || poses.some((c) => c.e === x.e || chevauche(c.rect, r))) return choisis;
     return [...choisis, { lettre: String(choisis.length + 1), e: x.e, rect: r, sens: x.sens }];
   }, []);
   return [...pris, ...autres];
 }
 
-/** ERG-HIER-REGARD : premier écran bureau flouté (8 px), réduit à 720 px, cadres T, P, 1 à 4. */
+/** ERG-HIER-REGARD : premier écran de la vue de référence flouté (8 px), réduit à 720 px au plus, cadres T, P, 1 à 4. */
 export function hierRegard(ctx) {
   const candidats = [];
-  for (const v of ctx.vuesOk('desktop')) {
+  for (const v of ctx.vuesReference()) {
     const cadres = cadresRegard(ctx, v);
     if (!cadres.some((c) => c.lettre === 'T' || c.lettre === 'P') || !v.captures?.brute) continue;
-    const chemin = `captures/a-juger/ERG-HIER-REGARD-${v.page}-desktop.webp`;
-    ctx.planches.push({ chemin, sorte: 'regard', brute: v.captures.brute, fenetre: [...PREMIER_ECRAN], flou: 8, largeur: 720, cadres: cadres.map(({ lettre, rect }) => ({ lettre, rect })) });
-    candidats.push({ page: v.page, vue: 'desktop', images: [chemin], contexte: { cadres: Object.fromEntries(cadres.map((c) => [c.lettre, c.sens])) } });
+    const chemin = `captures/a-juger/ERG-HIER-REGARD-${v.page}-${v.vue}.webp`;
+    const fenetre = premierEcran(v);
+    ctx.planches.push({ chemin, sorte: 'regard', brute: v.captures.brute, fenetre, flou: 8, largeur: Math.min(LARGEUR_PLANCHE, fenetre[0]), cadres: cadres.map(({ lettre, rect }) => ({ lettre, rect })) });
+    candidats.push({ page: v.page, vue: v.vue, images: [chemin], contexte: { cadres: Object.fromEntries(cadres.map((c) => [c.lettre, c.sens])) } });
   }
   ctx.candidats.set('ERG-HIER-REGARD', candidats);
   if (candidats.length === 0) return { statut: 'non-applicable', valeur: null, occurrences: [], details: 'aucune page avec un titre principal ou une action principale au premier écran' };

@@ -2,6 +2,8 @@
 // qui les écrivent (preparer.mjs, web/choisir.mjs). Chaque contrôle rend `null` si le contenu est valide,
 // sinon la liste des écarts en une phrase.
 
+import { VUES_AUDIT } from './audit.mjs';
+
 const VALEURS_AUDIT = Object.freeze({
   connexion: ['aucune', 'compte-test'],
   compteTest: ['neuf', 'donnees', 'inconnu', null],
@@ -24,6 +26,9 @@ function lire(contenu) {
 
 const estTexte = (v) => typeof v === 'string' && v.trim() !== '';
 const estListeDeTextes = (v) => Array.isArray(v) && v.every((x) => typeof x === 'string');
+/** vues (facultatif) : vues connues, sans doublon, avec au moins le bureau ou le mobile (vue de référence). */
+const vuesValides = (v) => Array.isArray(v) && v.length > 0 && new Set(v).size === v.length
+  && v.every((x) => VUES_AUDIT.includes(x)) && (v.includes('desktop') || v.includes('mobile'));
 
 export function urlValide(texte) {
   try {
@@ -65,6 +70,7 @@ function ecartsAudit(d) {
   if (!estListeDeTextes(d.nomsPropres)) ecarts.push('nomsPropres est une liste de textes');
   if (typeof d.rapide !== 'boolean') ecarts.push('rapide vaut true ou false');
   if (!d.depot || !('chemin' in d.depot) || !('front' in d.depot)) ecarts.push('depot doit avoir chemin et front (null permis)');
+  if (d.vues !== undefined && !vuesValides(d.vues)) ecarts.push(`vues : liste parmi ${VUES_AUDIT.join(', ')}, avec desktop ou mobile`);
   return ecarts;
 }
 

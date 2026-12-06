@@ -175,7 +175,7 @@
       "conditions": null,
       "seuils": null,
       "graviteMax": "mineur",
-      "mesure": "Le script fournit à Muri le premier écran de la vue bureau (1440 sur 900 pixels), flouté (rayon 8 pixels) et réduit à 720 pixels de large, avec au plus 6 cadres : T (titre principal), P (action principale), puis 1 à 4 (images de plus de 10 % de l'écran, blocs de fond contrasté de plus de 5 %). Page sans titre principal ni action principale : non applicable.",
+      "mesure": "Le script fournit à Muri le premier écran de la vue de référence (bureau, 1440 sur 900 pixels ; mobile, 390 sur 844, pour une application mobile), flouté (rayon 8 pixels) et réduit à 720 pixels de large au plus, avec au plus 6 cadres : T (titre principal), P (action principale), puis 1 à 4 (images de plus de 10 % de l'écran, blocs de fond contrasté de plus de 5 %). Page sans titre principal ni action principale : non applicable.",
       "juge": {
         "agent": "muri",
         "entree": "Premier écran flouté et réduit, avec les cadres T (titre principal), P (action principale) et 1 à 4 (autres blocs visibles).",
@@ -534,7 +534,7 @@
         "bloquant": null
       },
       "graviteMax": "mineur",
-      "mesure": "Le script calcule la taille médiane, pondérée par le nombre de caractères, du texte courant (paragraphes, cellules, éléments de liste) en vue bureau. Le plancher vaut 14 pixels pour un produit b2b ou interne, 16 pour un produit grand public ou un site avec application. La valeur est un objet {mediane, plancher} ; valeurSeuil vaut plancher moins médiane.",
+      "mesure": "Le script calcule la taille médiane, pondérée par le nombre de caractères, du texte courant (paragraphes, cellules, éléments de liste) en vue de référence (bureau, ou mobile pour une application mobile). Le plancher vaut 14 pixels pour un produit b2b ou interne, 16 pour un produit grand public ou un site avec application. La valeur est un objet {mediane, plancher} ; valeurSeuil vaut plancher moins médiane.",
       "juge": null,
       "lecteur": {
         "titre": "Le texte courant est petit",
@@ -620,7 +620,7 @@
         "bloquant": null
       },
       "graviteMax": "mineur",
-      "mesure": "Pour chaque bloc de texte courant d'au moins 3 lignes en vue bureau, le script divise le nombre de caractères par le nombre de lignes rendues. La valeur est le plus grand résultat ; une occurrence est un bloc qui dépasse 80 caractères par ligne.",
+      "mesure": "Pour chaque bloc de texte courant d'au moins 3 lignes en vue de référence (bureau, ou mobile pour une application mobile), le script divise le nombre de caractères par le nombre de lignes rendues. La valeur est le plus grand résultat ; une occurrence est un bloc qui dépasse 80 caractères par ligne.",
       "juge": null,
       "lecteur": {
         "titre": "Des lignes de texte sont trop longues",

@@ -15,7 +15,7 @@ import { fiabiliteMachine, portrait } from './agreger/portrait.mjs';
 import { inventaireComposants } from './agreger/composants.mjs';
 import { ecrireExtraits } from './agreger/preuves.mjs';
 import { fichiersAJuger } from './agreger/ajuger.mjs';
-import { lireAudit, pagesRetenues } from '../lib/audit.mjs';
+import { lireAudit, pagesRetenues, vuesDeLAudit } from '../lib/audit.mjs';
 import { produirePlanches } from './planches.mjs';
 
 const DOMAINES_WEB = new Set(['coherence', 'composants', 'redaction', 'ergonomie', 'accessibilite']);
@@ -45,7 +45,7 @@ function lireEntrees(dossier) {
 export async function agreger(dossier, { referentiel = join(RACINE_PLUGIN, 'referentiel'), planches = true } = {}) {
   const dossierWeb = join(dossier, 'web');
   const { audit, pages, navigateur } = lireEntrees(dossier);
-  const { vues, invalides, manquantes } = chargerVues(dossierWeb, pages);
+  const { vues, invalides, manquantes } = chargerVues(dossierWeb, pages, vuesDeLAudit(audit));
   const ref = chargerReferentiel(referentiel);
   const lex = chargerLexiques(referentiel);
   const ctx = { ...creerContexte({ dossierWeb, pages, vues, audit, lexiques: lex.lexiques }), extraits: new Map(), planches: [], candidats: new Map(), erreurs: [] };

@@ -2,17 +2,18 @@
 
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { VUES_AUDIT, vueReference, vuesDeLAudit } from '../../lib/audit.mjs';
 import { lireJson, sceauValide } from '../../lib/commun.mjs';
 
-export const ORDRE_VUES = Object.freeze(['desktop', 'mobile', 'reflow']);
+export const ORDRE_VUES = VUES_AUDIT;
 
-/** Lit les vues des pages retenues ; écarte les sceaux invalides et note les vues manquantes. */
-export function chargerVues(dossierWeb, pages) {
+/** Lit les vues demandées des pages retenues ; écarte les sceaux invalides et note les vues manquantes. */
+export function chargerVues(dossierWeb, pages, demandees = ORDRE_VUES) {
   const vues = [];
   const invalides = [];
   const manquantes = [];
   for (const page of pages) {
-    for (const vue of ORDRE_VUES) {
+    for (const vue of demandees) {
       const fichier = join(dossierWeb, 'pages', page.id, `${vue}.json`);
       if (!existsSync(fichier)) {
         manquantes.push(`${page.id}/${vue}`);
@@ -44,7 +45,8 @@ export function comparerOccurrences(a, b) {
 
 /**
  * Contexte partagé par toutes les règles.
- * vuesOk(nom) : vues mesurées d'un nom ; principales() : une vue par page (desktop, sinon mobile) ;
+ * vuesOk(nom) : vues mesurées d'un nom ; vuesReference() : celles de la vue de référence (desktop, sinon mobile
+ * pour l'audit d'une application mobile) ; principales() : une vue par page (desktop, sinon mobile) ;
  * element(vue, e) : description d'un élément cité.
  */
 export function creerContexte({ dossierWeb, pages, vues, audit = {}, lexiques = {} }) {
@@ -53,10 +55,12 @@ export function creerContexte({ dossierWeb, pages, vues, audit = {}, lexiques = 
   const parPage = new Map();
   for (const v of ok) parPage.set(v.page, { ...(parPage.get(v.page) ?? {}), [v.vue]: v });
   const principales = pages.map((p) => parPage.get(p.id)?.desktop ?? parPage.get(p.id)?.mobile).filter(Boolean);
+  const reference = vueReference(vuesDeLAudit(audit));
   return {
     dossierWeb, pages, audit, lexiques, toutes: vues, vues: ok, parPage,
-    pagesTotal: pages.length,
+    pagesTotal: pages.length, vueReference: reference,
     vuesOk: (nom) => ok.filter((v) => v.vue === nom),
+    vuesReference: () => ok.filter((v) => v.vue === reference),
     principales: () => principales,
     element: (vue, e) => elements.get(`${vue.page}/${vue.vue}`)?.get(e) ?? null,
     memo: new Map(),

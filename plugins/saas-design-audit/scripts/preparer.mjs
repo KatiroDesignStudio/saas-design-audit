@@ -8,13 +8,14 @@
 //   [--connexion aucune|compte-test] [--compte neuf|donnees|inconnu] [--produit b2b|grand-public|interne|site-et-app]
 //   [--public non|oui|en-partie] [--langue fr-FR] [--pages choisir|tout|liste] [--rapide]
 //   [--noms-propres "Nom1,Nom2"] [--exclure "/chemin1,/chemin2"] [--depot <chemin>] [--front <dossier>]
+//   [--vues desktop,mobile,reflow] (par défaut les trois ; mobile,reflow pour une application mobile)
 // Sortie : résumé JSON (fichier écrit, nom du rapport, état du .gitignore). Codes : 0 fait, 2 erreur d'usage.
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dossierAudit, ecrireJson, erreurUsage, lireArguments, terminer, verifierNode, versionPlugin } from './lib/commun.mjs';
-import { lireAudit } from './lib/audit.mjs';
+import { lireAudit, vuesDeLAudit } from './lib/audit.mjs';
 import { controlerAudit } from './lib/formats.mjs';
 import { identifiantSite } from './rapport/modele.mjs';
 import { nomRapport } from './rapport/andon.mjs';
@@ -64,6 +65,7 @@ export function composerAudit(options, existant = {}, { date = dateDuJour(), plu
       chemin: typeof options.depot === 'string' ? resolve(options.depot) : base.depot.chemin,
       front: typeof options.front === 'string' ? options.front : base.depot.front,
     },
+    ...(typeof options.vues === 'string' ? { vues: liste(options.vues) } : existant.vues ? { vues: existant.vues } : {}),
   };
 }
 
@@ -91,7 +93,7 @@ export function preparer(dossier, options, contexte = {}) {
   mkdirSync(dossier, { recursive: true });
   ecrireJson(join(dossier, 'audit.json'), audit);
   return {
-    ecrit: 'audit.json', site: audit.site, pages: audit.pages.mode, connexion: audit.connexion,
+    ecrit: 'audit.json', site: audit.site, pages: audit.pages.mode, vues: vuesDeLAudit(audit), connexion: audit.connexion,
     rapport: nomRapport(identifiantSite(audit.site)), gitignore: completerGitignore(dirname(dossier)),
   };
 }

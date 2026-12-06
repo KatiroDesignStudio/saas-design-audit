@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dossierAudit, erreurUsage, lireArguments, lireJson, sceauValide, terminer, verifierNode } from '../lib/commun.mjs';
 import { lireOptions, verifierFiltrePages } from './collecter.mjs';
-import { pagesRetenues } from '../lib/audit.mjs';
+import { lireAudit, pagesRetenues, vuesDeLAudit } from '../lib/audit.mjs';
 
 /** Statuts qui rendent la collecte incomplète : la reprise les relance. */
 export const STATUTS_INCOMPLETS = Object.freeze(['erreur', 'session-perdue']);
@@ -39,7 +39,8 @@ function classer(dossier, page, vue) {
  * Une vue scellée dont l'état n'est pas « ok » (refusée, erreur, hors origine, session perdue) est listée à part ;
  * erreur et session perdue rendent la collecte incomplète.
  */
-export function verifier(dossier, { vues = ['desktop', 'mobile', 'reflow'], pages: filtre = null } = {}) {
+export function verifier(dossier, { vues: demandees = null, pages: filtre = null } = {}) {
+  const vues = demandees ?? vuesDeLAudit(lireAudit(dossier));
   const fichierPages = join(dossier, 'web', 'pages.json');
   if (!existsSync(fichierPages)) throw erreurUsage('web/pages.json manque : rien à vérifier.');
   const contenu = lireJson(fichierPages);

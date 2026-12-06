@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { attribuerIds, classerSegment, dansPerimetre, gabaritDe, normaliserUrl, regrouper } from '../plugins/saas-design-audit/scripts/web/gabarits.mjs';
+import { attribuerIds, classerSegment, dansPerimetre, gabaritDe, normaliserUrl, regrouper, routeDuFragment } from '../plugins/saas-design-audit/scripts/web/gabarits.mjs';
 import { estCreation, estInterdite } from '../plugins/saas-design-audit/scripts/web/navigation.mjs';
 import { chargerLexiques, generiques, listeNoire, motifsCreation, normaliserTexte, selecteursBandeaux, synonymes, verbes } from '../plugins/saas-design-audit/scripts/web/lexiques.mjs';
 import { agrandir, decoderPng, encoderPng, memesPixels, recadrer, reduire, zoneUniforme } from '../plugins/saas-design-audit/scripts/web/images.mjs';
@@ -26,6 +26,18 @@ test('normaliserUrl retire fragment, / final et paramètres de suivi, trie les a
   assert.equal(normaliserUrl('/fichier.pdf', 'http://exemple.test'), null);
 });
 
+test('routage par fragment : chaque route « #/ecran » est une page, une ancre ne l\'est pas', () => {
+  assert.equal(routeDuFragment('#/tr-01-accueil/'), '/tr-01-accueil');
+  assert.equal(routeDuFragment('#!/projets/12'), '/projets/12');
+  for (const ancre of ['', '#', '#/', '#haut', '#section/2']) assert.equal(routeDuFragment(ancre), '', ancre);
+  const url = normaliserUrl('https://App.test/ecrans.html?utm_source=x&scenario=a#/tr-01-accueil/');
+  assert.equal(url, 'https://app.test/ecrans.html?scenario=a#/tr-01-accueil');
+  assert.equal(gabaritDe(url), '/ecrans.html#/tr-01-accueil');
+  assert.equal(normaliserUrl('https://app.test/#!/projets/12'), 'https://app.test/#!/projets/12');
+  assert.equal(gabaritDe('https://app.test/#!/projets/12'), '/#/projets/:id');
+  assert.notEqual(normaliserUrl('https://app.test/e#/a'), normaliserUrl('https://app.test/e#/b'), 'deux écrans, deux pages');
+});
+
 test('gabarits : segments classés, fratries regroupées en :slug, identifiants en ordre octet', () => {
   assert.equal(classerSegment('42'), ':id');
   assert.equal(classerSegment('2026-12-03'), ':date');
@@ -42,6 +54,9 @@ test('liste noire : chemin et requête testés, l\'hôte jamais ; lexique lu par
   assert.ok(estInterdite('http://x.test/compte/logout', noire));
   assert.ok(estInterdite('http://x.test/p?action=delete', noire));
   assert.ok(!estInterdite('http://logout.test/', noire));
+  assert.ok(estInterdite('http://x.test/ecrans#/tr-03-deconnexion', noire), 'la route d\'un écran est testée aussi');
+  assert.ok(!estInterdite('http://x.test/ecrans#/tr-01-accueil', noire));
+  assert.ok(!estInterdite('http://x.test/aide#deconnexion', noire), 'une ancre n\'est pas une route');
   assert.ok(!noire.includes('/new'), 'un motif de création n\'est pas un motif interdit');
   assert.ok(estCreation('http://x.test/projets/new', motifsCreation(lexiques)));
   assert.equal(selecteursBandeaux(lexiques).at(-1)[0], 'generique');

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype mobile</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- Prototype à routage par fragment : un écran par adresse « #/ecran », rendu par le script, sans lien entre
+     écrans (on passe de l'un à l'autre par des boutons). « Écrans vus » compte les rendus depuis le chargement :
+     il vaut « un » sur chaque écran si la collecte recharge bien le document avant chaque écran (en lettres : la
+     collecte masque les chiffres des textes). -->
+<main id="app"></main>
+<script>
+  const ECRANS = {
+    '/accueil': '<h1>Bienvenue dans Prototype</h1><p>Numérisez vos factures en une photo.</p><button class="btn btn-primaire" data-vers="/entreprise">Commencer</button>',
+    '/entreprise': '<h1>Votre entreprise</h1><form><label for="nom">Nom de l\'entreprise</label><input id="nom" name="organization" autocomplete="organization"><button class="btn btn-primaire" type="button" data-vers="/accueil">Continuer</button></form>',
+    '/deconnexion': '<h1>Vous êtes déconnecté</h1>',
+  };
+  const NOMBRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq'];
+  let vus = 0;
+  function rendre() {
+    const route = location.hash.replace(/^#/, '') || '/accueil';
+    vus += 1;
+    document.getElementById('app').innerHTML = `${ECRANS[route] ?? '<h1>Écran inconnu</h1>'}<p class="compteur">Écrans vus : ${NOMBRES[vus] ?? 'beaucoup'}</p>`;
+  }
+  document.addEventListener('click', (e) => {
+    const cible = e.target.closest('[data-vers]');
+    if (cible) location.hash = `#${cible.dataset.vers}`;
+  });
+  window.addEventListener('hashchange', rendre);
+  rendre();
+</script>
+</body>
+</html>

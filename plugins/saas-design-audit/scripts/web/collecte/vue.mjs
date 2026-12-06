@@ -74,7 +74,7 @@ async function mesurer(onglet, vue, ctx, prefixe, exclus) {
   writeFileSync(join(ctx.dossierWeb, 'brut', `${prefixe}-sans-texte.png`), sansTexte.png);
   const contrastes = resumerContrastes(brut.contrastes, sansTexte.image);
   const ecrans = await capturesEcran(onglet, vue, ctx, prefixe);
-  const focus = vue.nom === 'desktop' ? await parcoursClavier(onglet) : null;
+  const focus = vue.nom === ctx.vueReference ? await parcoursClavier(onglet) : null;
   return { brut, contrastes, ecrans: ecrans.chemins, replis: ecrans.replis, focus, tronque: pleine.tronque };
 }
 

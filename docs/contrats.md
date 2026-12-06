@@ -51,8 +51,8 @@ Le rapport est écrit hors de `.audit/`, dans le dossier de l'audit : `rapport-a
  "rapide":false,
  "depot":{"chemin":null,"front":null}}
 ```
-Écrit par `node scripts/preparer.mjs --audit .audit (--url <adresse> | --sans-site) --nom <produit> [--connexion …] [--compte …] [--produit …] [--public …] [--langue …] [--pages …] [--rapide] [--noms-propres "A,B"] [--exclure "/a,/b"] [--depot <chemin>] [--front <dossier>]`. La date et la version du plugin viennent du script ; un `audit.json` existant est complété (seules les options données changent, la date reste). `nomsPropres` vaut `[site.nom]` par défaut. Dans un dépôt git, le script ajoute `.audit/` et `rapport-audit-*.html` au `.gitignore`.
-Valeurs fermées : `connexion` aucune | compte-test ; `compteTest` neuf | donnees | inconnu | null ; `typeProduit` b2b | grand-public | interne | site-et-app ; `publicDeveloppeur` non | oui | en-partie ; `pages.mode` choisir | tout | liste | aucune. `aucune` : audit du code seul, sans audit web ; `site.url` peut alors valoir `null` (seulement dans ce cas), `site.nom` (nom du produit) reste obligatoire. `depot.chemin` est relatif au dossier de l'audit quand c'est possible, sinon absolu (ce fichier n'est jamais publié).
+Écrit par `node scripts/preparer.mjs --audit .audit (--url <adresse> | --sans-site) --nom <produit> [--connexion …] [--compte …] [--produit …] [--public …] [--langue …] [--pages …] [--rapide] [--noms-propres "A,B"] [--exclure "/a,/b"] [--depot <chemin>] [--front <dossier>] [--vues mobile,reflow]`. La date et la version du plugin viennent du script ; un `audit.json` existant est complété (seules les options données changent, la date reste). `nomsPropres` vaut `[site.nom]` par défaut. Dans un dépôt git, le script ajoute `.audit/` et `rapport-audit-*.html` au `.gitignore`.
+Valeurs fermées : `connexion` aucune | compte-test ; `compteTest` neuf | donnees | inconnu | null ; `typeProduit` b2b | grand-public | interne | site-et-app ; `publicDeveloppeur` non | oui | en-partie ; `pages.mode` choisir | tout | liste | aucune. `aucune` : audit du code seul, sans audit web ; `site.url` peut alors valoir `null` (seulement dans ce cas), `site.nom` (nom du produit) reste obligatoire. `depot.chemin` est relatif au dossier de l'audit quand c'est possible, sinon absolu (ce fichier n'est jamais publié). `vues` (facultatif, absent = `["desktop","mobile","reflow"]`) : vues collectées, parmi ces trois, avec au moins `desktop` ou `mobile`. La vue de référence des règles mesurées sur une seule vue (formulaires, navigation, clavier, hiérarchie du regard, texte courant) est `desktop`, ou `mobile` sans elle (audit d'une application mobile : `--vues mobile,reflow`). Collecte, vérification et agrégation lisent ce champ ; `--vues` de collecter.mjs le remplace pour une passe.
 
 ## 4. Référentiel (`plugins/saas-design-audit/referentiel/`)
 
@@ -115,6 +115,7 @@ Un fichier par domaine : `coherence.json`, `composants.json`, `redaction.json`, 
 {"version":1,"origine":"https://app.exemple.test",
  "pages":[{"id":"P001","url":"https://app.exemple.test/","gabarit":"/","titre":"Accueil","retenue":true}]}
 ```
+Adresses normalisées : hôte en minuscules, sans `/` final, paramètres de suivi retirés et les autres triés, fragment retiré, sauf une route d'application (`#/ecran` ou `#!/ecran`) : chaque route est alors une page, au gabarit `/chemin#/route` (`/ecrans#/tr-01-accueil`). La liste interdite s'applique au chemin, aux paramètres et à la route. Avant un écran en `#/`, la collecte charge une page vide, pour que l'écran se charge entièrement et sans l'état du précédent.
 
 ```json
 {"version":1,

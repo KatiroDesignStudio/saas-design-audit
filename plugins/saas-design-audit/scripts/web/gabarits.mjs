@@ -8,7 +8,21 @@ const FICHIERS = /\.(pdf|png|jpe?g|gif|svg|webp|avif|ico|zip|gz|rar|7z|csv|xlsx?
 const PROTOCOLES_EXCLUS = /^(mailto|tel|javascript|data|blob|sms|ftp):/i;
 export const SEUIL_SLUG = 3;
 
-/** URL normalisée (hôte en minuscules, sans fragment ni / final, paramètres de suivi retirés et triés) ou null. */
+/**
+ * Route d'une application à routage par fragment (« #/ecran » ou « #!/ecran ») : « /ecran », sans / final ; '' pour un
+ * fragment ordinaire (ancre dans la page), qui n'est pas une page.
+ */
+export function routeDuFragment(hash) {
+  const m = /^#!?(\/[^#]*)$/.exec(String(hash ?? ''));
+  if (!m) return '';
+  const route = m[1].replace(/\/+$/, '');
+  return route.length > 0 ? route : '';
+}
+
+/**
+ * URL normalisée (hôte en minuscules, sans / final, paramètres de suivi retirés et triés) ou null. Le fragment est
+ * retiré, sauf une route d'application (« #/ecran ») : chaque écran est alors une page.
+ */
 export function normaliserUrl(href, base) {
   if (!href || PROTOCOLES_EXCLUS.test(String(href).trim())) return null;
   let u;
@@ -18,12 +32,15 @@ export function normaliserUrl(href, base) {
     return null;
   }
   if (!/^https?:$/.test(u.protocol) || FICHIERS.test(u.pathname)) return null;
+  const route = routeDuFragment(u.hash);
+  const bang = u.hash.startsWith('#!');
   u.hash = '';
   const params = [...u.searchParams.entries()].filter(([cle]) => !PARAMS_SUIVI.test(cle))
     .sort(([a, va], [b, vb]) => (a < b ? -1 : a > b ? 1 : va < vb ? -1 : va > vb ? 1 : 0));
   const chemin = u.pathname.length > 1 ? u.pathname.replace(/\/+$/, '') : '/';
   const requete = params.length ? `?${new URLSearchParams(params).toString()}` : '';
-  return `${u.protocol}//${u.host.toLowerCase()}${chemin}${requete}`;
+  const fragment = route ? `${bang ? '#!' : '#'}${route}` : '';
+  return `${u.protocol}//${u.host.toLowerCase()}${chemin}${requete}${fragment}`;
 }
 
 /** Classe un segment de chemin : :id, :uuid, :hash, :date, ou le segment lui-même. */
@@ -35,11 +52,14 @@ export function classerSegment(segment) {
   return segment;
 }
 
-/** Gabarit d'une URL normalisée : chemin aux segments classés (les paramètres sont ignorés). */
+const segmentsClasses = (chemin) => chemin.split('/').filter(Boolean).map(classerSegment).join('/');
+
+/** Gabarit d'une URL normalisée : chemin aux segments classés, puis route du fragment classée (paramètres ignorés). */
 export function gabaritDe(url) {
-  const { pathname } = new URL(url);
-  if (pathname === '/') return '/';
-  return `/${pathname.split('/').filter(Boolean).map(classerSegment).join('/')}`;
+  const { pathname, hash } = new URL(url);
+  const route = routeDuFragment(hash);
+  const base = pathname === '/' ? '/' : `/${segmentsClasses(pathname)}`;
+  return route ? `${base}#/${segmentsClasses(route)}` : base;
 }
 
 const parent = (gabarit) => gabarit.split('/').slice(0, -1).join('/') || '/';

@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { connecterCdp } from './cdp.mjs';
 import { lancerChrome, majeureDepuisProduit } from './chrome.mjs';
+import { routeDuFragment } from './gabarits.mjs';
 import { attacherEnfants, attacherTravailleurs, garderSession, motifRefus } from './garde.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
@@ -185,6 +186,28 @@ export async function evaluer(onglet, expression, delai = 30000) {
   return r.result.value;
 }
 
+/** Attente du document vide avant un écran en « #/ ». */
+const PLAFOND_DOCUMENT_VIDE = 5000;
+
+/**
+ * Charge un document vide. Avant un écran d'une application à routage par fragment (« #/ecran ») : sans lui, aller
+ * d'un écran à l'autre du même document ne recharge rien (pas d'événement load) et l'état de l'écran précédent reste.
+ */
+async function viderDocument(onglet) {
+  onglet.charge = false;
+  await onglet.envoyer('Page.navigate', { url: 'about:blank' });
+  const debut = Date.now();
+  while (!onglet.charge && Date.now() - debut < PLAFOND_DOCUMENT_VIDE) await pause(25);
+}
+
+const estRoute = (url) => {
+  try {
+    return routeDuFragment(new URL(url).hash) !== '';
+  } catch {
+    return false;
+  }
+};
+
 /** Résultat d'une navigation refusée par les garde-fous. */
 const refusee = (url, motif) => ({ http: null, urlFinale: url, bloquee: true, erreur: motif });
 
@@ -200,6 +223,7 @@ export async function aller(onglet, url) {
     onglet.refus.push({ url, motif, type: 'Document', methode: 'GET', principal: true });
     return refusee(url, motif);
   }
+  if (estRoute(url)) await viderDocument(onglet);
   onglet.charge = false;
   onglet.reponse = null;
   onglet.contexte = null;
