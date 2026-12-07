@@ -386,7 +386,7 @@
       "stabilite": "styles",
       "actif": true,
       "calibre": true,
-      "conditions": null,
+      "conditions": {"plateforme": ["web"]},
       "seuils": {
         "unite": "pages",
         "sens": "plus-est-pire",
@@ -433,7 +433,7 @@
       "stabilite": "styles",
       "actif": true,
       "calibre": true,
-      "conditions": null,
+      "conditions": {"plateforme": ["web"]},
       "seuils": {
         "unite": "occurrences",
         "sens": "plus-est-pire",
@@ -781,7 +781,7 @@
       "stabilite": "styles",
       "actif": true,
       "calibre": true,
-      "conditions": null,
+      "conditions": {"plateforme": ["web"]},
       "seuils": {
         "unite": "occurrences",
         "sens": "plus-est-pire",
@@ -824,7 +824,7 @@
       "stabilite": "styles",
       "actif": true,
       "calibre": false,
-      "conditions": null,
+      "conditions": {"plateforme": ["web"]},
       "seuils": {
         "unite": "occurrences",
         "sens": "plus-est-pire",
@@ -901,7 +901,7 @@
       "stabilite": "geometrie",
       "actif": true,
       "calibre": true,
-      "conditions": null,
+      "conditions": {"plateforme": ["web"]},
       "seuils": {
         "unite": "formulaires",
         "sens": "plus-est-pire",
@@ -990,7 +990,7 @@
       "stabilite": "styles",
       "actif": true,
       "calibre": true,
-      "conditions": null,
+      "conditions": {"plateforme": ["web"]},
       "seuils": {
         "unite": "pages",
         "sens": "plus-est-pire",

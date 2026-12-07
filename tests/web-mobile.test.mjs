@@ -56,6 +56,7 @@ test('téléphone seulement : vues mobile et reflow, rien en bureau, collecte co
   assert.equal(collecte.faites, 4);
   for (const id of ['P001', 'P002']) assert.ok(!existsSync(join(dossier, 'web', 'pages', id, 'desktop.json')), `${id} : pas de vue bureau`);
   assert.equal(verifier(dossier).complet, true);
+  assert.deepEqual(lire('progression.json'), { etat: 'fait', faites: 4, total: 4, enCours: null }, 'avancement final, relayé par suivi.mjs');
   assert.equal(agregation.manquantes.length, 0, 'les vues non demandées ne sont pas « manquantes »');
 });
 

@@ -86,6 +86,20 @@ const CONSTATS = `
 .chiffres-gravite .g-mineur{border-top-color:var(--g-mineur);background:#fff}
 .chiffres-gravite .g-conseil{border-top-color:var(--g-conseil);background:#fff}
 .chiffres-gravite .s-a-verifier{border-top:4px dashed var(--s-neutre)}
+.plan-liste{margin:2.5rem 0}
+.liste-plan{margin:0;padding:0;list-style:none;counter-reset:p}
+.liste-plan li{counter-increment:p;display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:1rem;padding:1rem 0;border-bottom:1px solid var(--filet)}
+.liste-plan li::before{content:counter(p);grid-row:1 / span 4;font-size:1.5rem;font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums}
+.liste-plan .etiquettes{margin-bottom:.35rem}
+.liste-plan a{font-weight:650;font-size:1.06rem;color:var(--encre)}
+.liste-plan .portee{display:block;font-size:.88rem;color:var(--doux)}
+.liste-plan .que-faire{margin:.4rem 0 0;max-width:70ch}
+.conclusions{margin:0 0 1.5rem;padding:0;list-style:none;display:grid;gap:.6rem}
+.conclusion{padding:.8rem 1rem;border-left:4px solid var(--filet);background:var(--papier)}
+.conclusion.c-ecart{border-left-color:var(--accent)}
+.conclusion p{margin:.3rem 0 0}
+.badge.s-en-ordre{color:#2F6B3A;border-style:solid}
+.badge.s-en-ordre .forme{background:currentColor;border:none;border-radius:50%}
 .liste-premiers{margin:0;padding:0;list-style:none;counter-reset:p}
 .liste-premiers li{counter-increment:p;display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:1rem;padding:1rem 0;border-bottom:1px solid var(--filet)}
 .liste-premiers li::before{content:counter(p);grid-row:1 / span 3;font-size:1.5rem;font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums}

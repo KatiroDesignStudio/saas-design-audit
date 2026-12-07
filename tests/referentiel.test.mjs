@@ -18,7 +18,7 @@ const CHAMPS = ['id', 'domaine', 'mode', 'stabilite', 'actif', 'calibre', 'condi
   'mesure', 'juge', 'lecteur', 'sources', 'rgaa', 'wcag', 'fauxPositifs'];
 const ACCOLADES_LECTEUR = ['valeur', 'seuil', 'pages', 'pagesTotal', 'occurrences'];
 const ACCOLADES_TEXTES = ['site', 'pages', 'vues', 'connexion', 'criteres', 'images', 'fichier', 'id', 'n'];
-const CLES_CONDITIONS = { typeProduit: ['b2b', 'grand-public', 'interne', 'site-et-app'], publicDeveloppeur: ['non', 'oui', 'en-partie'] };
+const CLES_CONDITIONS = { typeProduit: ['b2b', 'grand-public', 'interne', 'site-et-app'], publicDeveloppeur: ['non', 'oui', 'en-partie'], plateforme: ['web', 'native'] };
 
 const ATTENDUES = {
   coherence: ['COH-COULEURS-PROCHES', 'COH-COULEURS-DISTINCTES', 'COH-ECHELLE-TYPO', 'COH-ECHELLE-ESPACEMENT', 'COH-RAYONS', 'COH-OMBRES'],

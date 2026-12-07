@@ -138,9 +138,14 @@
   };
   O.icones = (liste) => liste.filter((el) => (el.localName === 'button' || el.getAttribute('role') === 'button'
     || (el.localName === 'a' && el.hasAttribute('href'))) && O.normaliser(el.innerText) === '' && el.querySelector('svg, img, i, span'))
-    .slice(0, 40).map((el) => ({
-      e: O.ref(el), nom: O.masquer(O.nomMaison(el)), infobulle: el.hasAttribute('title') || el.hasAttribute('aria-describedby'),
-    }));
+    .slice(0, 40).map((el) => {
+      // L'icône elle-même (svg, img…) : son recadrage montre le pictogramme, pas le centre d'un grand bouton.
+      const icone = el.querySelector('svg, img, i, span');
+      return {
+        e: O.ref(el), nom: O.masquer(O.nomMaison(el)), infobulle: el.hasAttribute('title') || el.hasAttribute('aria-describedby'),
+        ...(icone ? { icone: O.ref(icone) } : {}),
+      };
+    });
 
   // ---------- textes par rôle ----------
   function roleTexte(el) {
@@ -161,6 +166,12 @@
     const sommets = new Set([...r.getClientRects()].filter((x) => x.width > 1 && x.height > 1).slice(0, 400).map((x) => Math.round(x.bottom)));
     return sommets.size;
   }
+  /** Textes empilés d'un bouton ou d'un lien (« Langue » puis « Français ») : chacun, s'il y en a plusieurs. */
+  function partiesDe(porteur, brut) {
+    if (!porteur) return {};
+    const parties = String(brut).split(/\n+/).map((x) => O.normaliser(x)).filter(Boolean);
+    return parties.length > 1 ? { parties: parties.slice(0, 6).map((x) => O.couper(O.masquer(x), 80)) } : {};
+  }
   function decrireTexte(el, texte, brut, porteur) {
     const cs = getComputedStyle(el);
     const role = roleTexte(el);
@@ -173,6 +184,7 @@
       interligne, longueur: O.normaliser(brut).length, lignes, zone: O.zone(el),
       ...(nom && O.normaliser(nom) !== O.normaliser(O.masquer(brut)) ? { nom: O.couper(nom, 160) } : {}),
       ...(role === 'bouton' && el.closest('form') && el.closest('form').querySelector('textarea') ? { zoneTexte: true } : {}),
+      ...partiesDe(porteur, brut),
     };
   }
   O.textes = (liste, exclu) => {

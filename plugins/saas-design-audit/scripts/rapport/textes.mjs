@@ -9,11 +9,13 @@
 //   avertissements.fichierManquant ({fichier}), avertissements.regleInconnue ({id}), avertissements.aVerifier
 //   encarts.portrait, encarts.quasiDoublon, encarts.defautNavigateur, encarts.tokenUnique, encarts.alertes,
 //   encarts.fiabilite, encarts.ecrituresBloquees ({n}), encarts.nonVerifie, encarts.horsV1, encarts.aucunEcart, encarts.causeNonRetrouvee,
+//   plan.{chapeau,aucun,a-verifier,non-mesurable,indetermine,a-juger,non-repondu} (plan d'action)
 //   encarts.methode.{mesure,deduit,juge}, encarts.liens.{certain,probable,candidat}
 //   stabilites.{styles,geometrie,pixels,texte}
 //   vocabulaire (fixé par la table ronde, D9) : modes, gravites, verdicts, statuts, domaines, vues, liens,
 //   classesStabilite, topologies ; un mot absent s'affiche par sa clé et est listé comme les autres textes absents
-//   signature.rapport (pied du rapport), signature.web et signature.code (fin de la présentation, par le résumé)
+//   signature.rapport, signature.rapportCode et signature.rapportCodeSeul (pied du rapport : l'équipe de l'audit
+//   web, web et code, ou code seul), signature.web et signature.code (fin de la présentation, par le résumé)
 //   libelles.* : remplace une étiquette de structure (mêmes clés que LIBELLES ci-dessous)
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -24,7 +26,8 @@ import { nombre } from './format.mjs';
 /** Étiquettes de structure (pas des phrases) ; textes.json peut les remplacer par « libelles ». */
 export const LIBELLES = Object.freeze({
   sommaire: 'Sommaire', allerContenu: 'Aller au contenu',
-  essentiel: "L'essentiel", portrait: 'Le portrait', premiers: 'À traiter en premier',
+  essentiel: "L'essentiel", portrait: 'Inventaire UI', plan: "Plan d'action",
+  aCorriger: 'À corriger', aFaire: 'À faire', aVerifier: 'À vérifier', enOrdre: 'En ordre', queFaireCourt: 'Que faire :',
   parDomaine: 'Les constats par domaine', accessibilite: 'Accessibilité', code: 'Le code',
   nonVerifie: "Ce qui n'a pas été vérifié", methode: 'Méthode', fiabilite: 'Fiabilité de la mesure',
   pourquoi: 'Pourquoi ça compte', queFaire: 'Que faire', preuve: 'Preuve', exemples: 'Exemples',
@@ -50,7 +53,7 @@ export const LIBELLES = Object.freeze({
   bandeaux: 'Bandeaux masqués', clavierTronque: 'Parcours au clavier arrêté au plafond (fin de page non vérifiée)', zonesMouvantes: 'Zones mouvantes exclues', stabilite: 'Classe de stabilité',
   aucun: 'aucun', aucune: 'aucune', plugin: 'Plugin', referentiel: 'Référentiel', site: 'Site',
   captureAbsente: 'Capture absente',
-  nonApplicable: 'Non applicable à ce produit', portraitChiffres: 'Le portrait en chiffres',
+  nonApplicable: 'Non applicable à ce produit', portraitChiffres: "L'inventaire UI en chiffres",
   constatsParGravite: 'Constats par gravité', premiersTrois: 'Les 3 constats à traiter en premier',
   occurrences: 'occurrences', surPages: 'sur', fichiersAtteints: 'Fichiers atteints', tousFichiers: 'Tous les fichiers',
   endroits: 'endroits', exemple: 'Exemple', sites: 'Emplacements', constat: 'Constat', auLieuDe: 'au lieu de',

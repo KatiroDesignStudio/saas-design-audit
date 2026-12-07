@@ -48,9 +48,10 @@ test('le rapport est un seul fichier HTML écrit à côté de .audit/, et le ré
   assert.equal(resume.rapport, join(premier.dossier, NOM));
   assert.deepEqual(resume.premiers.map((p) => p.id), ['RGAA-3.2', 'TXT-REGISTRE-TU-VOUS', 'COH-COULEURS-PROCHES']);
   assert.equal(resume.comptes.majeur, 2);
-  assert.equal(resume.comptes.aVerifier, 1);
-  assert.match(resume.signature, /^Cet audit a été produit .*\(réduire ces coûts/, 'signature du code, lue dans textes.json, que le skill recopie');
-  assert.ok(premier.html.includes('Rapport produit par saas-design-audit'), 'pied du rapport lu dans textes.json');
+  // Constats qui ont au moins un point à vérifier : le constat à vérifier, et un écart dont un candidat l'est aussi.
+  assert.equal(resume.comptes.aVerifier, 2);
+  assert.match(resume.signature, /^Cet audit a été produit .*\(réduire ces coûts.*\[Olivier de Katiro Studio\]\(https:\/\/www\.linkedin\.com\/in\/olivierparant\/\)/, 'signature du code, lue dans textes.json, que le skill recopie');
+  assert.ok(premier.html.includes('Genchi (UX/UI Audit Lead), Kaizen (Front-end Audit Lead)'), 'pied du rapport : l\'équipe de l\'audit web et du code');
 });
 
 test('aucune ressource externe : seuls des liens <a href> sortent du fichier', () => {
@@ -67,7 +68,7 @@ test('aucune ressource externe : seuls des liens <a href> sortent du fichier', (
     assert.ok(dansLien || enTexte, `URL hors lien : ${html.slice(index, index + 60)}`);
   }
   assert.match(html, /href="https:\/\/www\.katiro\.studio\/"/);
-  assert.match(html, /Rapport produit par saas-design-audit, de Katiro Studio/);
+  assert.match(html, /Rapport produit par l(&#39;|')équipe d(&#39;|')agents de Katiro Studio : /);
 });
 
 test('vocabulaire : aucun mot interdit hors de l\'avertissement légal, aucun tiret cadratin', () => {
@@ -79,8 +80,8 @@ test('vocabulaire : aucun mot interdit hors de l\'avertissement légal, aucun ti
   assert.ok(!premier.html.includes('\u2014'));
 });
 
-test('les sections sont présentes et dans l\'ordre de designer.md', () => {
-  const ordre = ['essentiel', 'portrait', 'premiers', 'domaines', 'accessibilite', 'code', 'non-verifie', 'methode']
+test('les sections sont présentes et dans l\'ordre : l\'essentiel, le plan d\'action, puis l\'inventaire UI', () => {
+  const ordre = ['essentiel', 'plan', 'inventaire', 'domaines', 'accessibilite', 'code', 'non-verifie', 'methode']
     .map((id) => premier.html.indexOf(`<section id="${id}"`));
   assert.ok(ordre.every((i) => i > 0), JSON.stringify(ordre));
   assert.deepEqual([...ordre].sort((a, b) => a - b), ordre);
@@ -89,6 +90,9 @@ test('les sections sont présentes et dans l\'ordre de designer.md', () => {
   assert.equal((premier.html.match(/data-texte-legal/g) ?? []).length, 2);
   assert.match(premier.html, /Avec un token unique, ce serait 1 fichier\./);
   assert.match(premier.html, /<details class="replie"><summary>Voir les autres exemples \(3\)/);
+  for (const liste of ['aCorriger', 'aFaire', 'aVerifier']) assert.match(premier.html, new RegExp(`id="plan-${liste}"`), liste);
+  assert.match(premier.html, /<p class="que-faire">/, 'chaque ligne du plan dit quoi faire');
+  assert.match(premier.html, /<ul class="conclusions">/, 'l\'inventaire conclut chaque famille');
 });
 
 test('les candidats à vérifier sont montrés comme tels, jamais comme des écarts', () => {

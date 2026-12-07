@@ -51,22 +51,30 @@ export function viderAJuger(dossierWeb) {
   for (const f of readdirSync(dossier).filter((x) => x.endsWith('.json'))) rmSync(join(dossier, f), { force: true });
 }
 
+/** Retire les candidats dont une image est vide (aplat, bande blanche) : l'agent n'aurait rien à voir. */
+export function sansImagesVides(candidats, vides = new Set()) {
+  const gardes = candidats.filter((c) => !(c.images ?? []).some((img) => vides.has(img)));
+  return { candidats: gardes, vides: candidats.length - gardes.length };
+}
+
 /**
  * Écrit web/a-juger/{REGLE}.json pour chaque règle en « a-juger », après avoir retiré ceux d'une agrégation
- * précédente. Renvoie {regle: {agent, candidats, retires}}.
+ * précédente. `vides` : chemins des extraits vides, non écrits. Renvoie {regle: {agent, candidats, retires, vides}}.
  */
-export function fichiersAJuger(ctx, regles, resultats) {
+export function fichiersAJuger(ctx, regles, resultats, vides = new Set()) {
   viderAJuger(ctx.dossierWeb);
   const statut = new Map(resultats.map((r) => [r.id, r.statut]));
   const bilan = {};
   for (const regle of regles) {
     if (!regle.juge || statut.get(regle.id) !== 'a-juger') continue;
-    const { candidats, retires } = plafonnerImages(numeroter(regle.id, ctx.candidats.get(regle.id) ?? []));
+    const nets = sansImagesVides(ctx.candidats.get(regle.id) ?? [], vides);
+    const { candidats, retires } = plafonnerImages(numeroter(regle.id, nets.candidats));
     const agent = regle.juge.agent ?? null;
     ecrireJson(join(ctx.dossierWeb, 'a-juger', `${regle.id}.json`), sceller({
-      version: 1, regle: regle.id, agent, grille: regle.juge, candidats, ...(retires ? { retires } : {}),
+      version: 1, regle: regle.id, agent, grille: regle.juge, candidats,
+      ...(retires ? { retires } : {}), ...(nets.vides ? { vides: nets.vides } : {}),
     }));
-    bilan[regle.id] = { agent, candidats: candidats.length, retires };
+    bilan[regle.id] = { agent, candidats: candidats.length, retires, vides: nets.vides };
   }
   return bilan;
 }

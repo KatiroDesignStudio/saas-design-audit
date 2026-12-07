@@ -12,7 +12,7 @@ var barre=document.getElementById('filtres');
 if(barre){barre.hidden=false;var etat={gravite:'toutes',domaine:'tous'};
 var compte=document.getElementById('filtres-compte');
 var appliquer=function(){var n=0;document.querySelectorAll('article.constat').forEach(function(a){
-var ok=(etat.gravite==='toutes'||a.dataset.gravite===etat.gravite)&&(etat.domaine==='tous'||a.dataset.domaine===etat.domaine);
+var ok=(etat.gravite==='toutes'||(' '+a.dataset.gravite+' ').indexOf(' '+etat.gravite+' ')>=0)&&(etat.domaine==='tous'||a.dataset.domaine===etat.domaine);
 a.hidden=!ok;if(ok){n++;}});compte.textContent=n+' '+${libelleCompte};};
 barre.addEventListener('click',function(e){var b=e.target.closest('button[data-filtre]');if(!b){return;}
 etat[b.dataset.filtre]=b.dataset.valeur;
@@ -44,7 +44,7 @@ export function politiqueSecurite(scriptEnLigne) {
  * Page complète. sections : [{id, libelle, html}] déjà rendues, dans l'ordre du rapport.
  * Aucune ressource externe : style et script en ligne, images en data:.
  */
-export function rendrePage({ titreDocument, titreH1, meta, sections, textes }) {
+export function rendrePage({ titreDocument, titreH1, meta, sections, textes, cleSignature = 'signature.rapport' }) {
   const libelleCompte = JSON.stringify(String(textes.lib('constatsAffiches'))).replace(/</g, '\\u003c');
   const code = script(libelleCompte);
   return `<!DOCTYPE html>
@@ -71,7 +71,7 @@ ${sommaire(sections, textes)}
 ${sections.map((s) => s.html).join('\n')}
 </main>
 </div>
-<footer class="pied"><p>${esc(textes.t('signature.rapport') ?? '')}. <a href="https://www.katiro.studio/">www.katiro.studio</a></p></footer>
+<footer class="pied"><p>${esc(textes.t(cleSignature) ?? '')}. <a href="https://www.katiro.studio/">www.katiro.studio</a></p></footer>
 <script>${code}</script>
 </body>
 </html>

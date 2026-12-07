@@ -2,6 +2,7 @@
 // titre-phrase, étiquettes, preuve, pourquoi, que faire, exemples (5 visibles, le reste replié),
 // candidats jugés, source, identifiant.
 
+import { aPointsAVerifier } from '../constats.mjs';
 import { ancre, compte, couper, esc, nombre } from '../format.mjs';
 import {
   badgeConstat, badgeGravite, badgeStatut, libellePage, paragraphe, sources, tagMode, tagPortee, titre,
@@ -123,7 +124,9 @@ function explication(constat, m, niveau) {
 /** Rendu complet d'un constat ; niveau = niveau de titre du constat (3 ou 4). */
 export function rendreConstat(constat, m, img, niveau = 3) {
   const id = ancre(constat.id);
-  const filtre = constat.statut === 'ecart' ? constat.gravite : constat.statut;
+  // Valeurs de filtre séparées par des espaces : un écart qui a aussi des points à vérifier sort sous les deux filtres.
+  const base = constat.statut === 'ecart' ? constat.gravite : constat.statut;
+  const filtre = base !== 'a-verifier' && aPointsAVerifier(constat) ? `${base} a-verifier` : base;
   return `<article class="constat${constat.statut === 'a-verifier' ? ' constat-a-verifier' : ''}" id="${id}" data-gravite="${esc(filtre)}" data-domaine="${esc(constat.domaine)}" aria-labelledby="${id}-titre">
 ${etiquettes(constat, m)}
 ${titre(niveau, esc(constat.titre), `id="${id}-titre"`)}

@@ -105,9 +105,20 @@
     "disperse": "dispersé",
     "inconnu": "inconnu"
   },
+  "plan": {
+    "chapeau": "Trois listes, de la plus urgente à la moins urgente. Chaque ligne dit quoi faire et renvoie au constat détaillé.",
+    "aucun": "Rien dans cette liste.",
+    "a-verifier": "Les deux passes de jugement ne sont pas d'accord sur certains exemples : regardez ceux marqués « à vérifier » et tranchez.",
+    "non-mesurable": "La mesure n'a pas pu se faire sur ce point : vérifiez-le à la main.",
+    "indetermine": "Le résultat de cette règle est illisible : vérifiez ce point à la main.",
+    "a-juger": "Ce point attendait le jugement d'un agent, qui n'a pas eu lieu : relancez l'étape des jugements, ou vérifiez à la main.",
+    "non-repondu": "Un agent n'a pas répondu sur ce point : relancez l'audit, ou vérifiez à la main."
+  },
   "signature": {
-    "rapport": "Rapport produit par saas-design-audit, de Katiro Studio",
-    "web": "Cet audit a été produit par l'équipe d'agents de Katiro Studio. Pour aller plus loin (corriger ces écarts, poser un design system), [Katiro Studio](https://www.katiro.studio/) peut vous accompagner.",
-    "code": "Cet audit a été produit par l'équipe d'agents de Katiro Studio. Pour aller plus loin (réduire ces coûts, poser un design system), [Katiro Studio](https://www.katiro.studio/) peut vous accompagner."
+    "rapport": "Rapport produit par l'équipe d'agents de Katiro Studio : Genchi (UX/UI Audit Lead), Mura, Muri et Jidoka, avec les scripts Gemba, Pokayoke et Andon",
+    "rapportCode": "Rapport produit par l'équipe d'agents de Katiro Studio : Genchi (UX/UI Audit Lead), Kaizen (Front-end Audit Lead), Mura, Muri, Muda et Jidoka, avec les scripts Gemba, Pokayoke et Andon",
+    "rapportCodeSeul": "Rapport produit par l'équipe d'agents de Katiro Studio : Kaizen (Front-end Audit Lead), Muda et Jidoka, avec le script Andon",
+    "web": "Cet audit a été produit par l'équipe d'agents de Katiro Studio. Ce que l'écran ne montre pas (couleurs et espacements écrits en dur, composants recopiés, coût d'un changement de couleur ou de police), notre agent Kaizen (Front-end Audit Lead) de Katiro Studio peut le mesurer dans le code. Si vous avez besoin d'aller plus loin (corriger ces écarts, poser un design system), n'hésitez pas à contacter [Olivier de Katiro Studio](https://www.linkedin.com/in/olivierparant/) de ma part :)",
+    "code": "Cet audit a été produit par l'équipe d'agents de Katiro Studio. Si vous avez besoin d'aller plus loin (réduire ces coûts, poser un design system), n'hésitez pas à contacter [Olivier de Katiro Studio](https://www.linkedin.com/in/olivierparant/) de ma part :)"
   }
 }

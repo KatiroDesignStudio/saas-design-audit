@@ -9,15 +9,15 @@ import { rendreCode } from './html/code.mjs';
 import { section } from './html/commun.mjs';
 import { rendrePage } from './html/page.mjs';
 import { rendrePortrait } from './html/portrait.mjs';
-import { rendreAccessibilite, rendreDomaines, rendreEssentiel, rendrePremiers } from './html/sections.mjs';
+import { rendreAccessibilite, rendreDomaines, rendreEssentiel, rendrePlan } from './html/sections.mjs';
 
 /** Sections du rapport, dans l'ordre ; la partie code n'apparaît que si elle existe. */
 function sections(m, img, noteBudget, texteBudget) {
   const t = m.textes;
   const liste = [
     { id: 'essentiel', libelle: t.lib('essentiel'), rendre: () => rendreEssentiel(m, img, noteBudget) },
-    { id: 'portrait', libelle: t.lib('portrait'), rendre: () => rendrePortrait(m, img) },
-    { id: 'premiers', libelle: t.lib('premiers'), rendre: () => rendrePremiers(m) },
+    { id: 'plan', libelle: t.lib('plan'), rendre: () => rendrePlan(m) },
+    { id: 'inventaire', libelle: t.lib('portrait'), rendre: () => rendrePortrait(m, img) },
     { id: 'domaines', libelle: t.lib('parDomaine'), rendre: () => rendreDomaines(m, img) },
     { id: 'accessibilite', libelle: t.lib('accessibilite'), rendre: () => rendreAccessibilite(m, img) },
     { id: 'code', libelle: t.lib('code'), rendre: () => rendreCode(m, img) },
@@ -28,13 +28,20 @@ function sections(m, img, noteBudget, texteBudget) {
   return rendues.map((s, i) => ({ id: s.id, libelle: s.libelle, html: section(s.id, i + 1, s.libelle, s.contenu) }));
 }
 
+/** Pied du rapport : l'équipe qui a produit cet audit (web seul, web et code, ou code seul). */
+export function cleSignatureRapport(m) {
+  const web = m.constats.some((c) => c.origine === 'web');
+  if (!m.code) return 'signature.rapport';
+  return web ? 'signature.rapportCode' : 'signature.rapportCodeSeul';
+}
+
 function rendreUneFois(m, dossierAudit, options) {
   const images = creerImages(dossierAudit, options);
   const texteBudget = options.limiteExemples !== Infinity ? m.textes.t('avertissements.budgetImages', { images: options.plafonds?.images ?? BUDGET.images }) : null;
   const noteBudget = texteBudget ? `<p class="encart">${esc(texteBudget)}</p>` : '';
   const meta = `<p class="meta"><time datetime="${esc(m.date)}">${esc(m.dateTexte)}</time>${m.perimetre ? `<span aria-hidden="true"> · </span>${esc(m.perimetre)}` : ''}</p>`;
   const titreH1 = m.textes.t('rapport.titre', { site: m.site.nom }) ?? m.site.nom;
-  const html = rendrePage({ titreDocument: titreH1, titreH1, meta, sections: sections(m, images.img, noteBudget, texteBudget), textes: m.textes });
+  const html = rendrePage({ titreDocument: titreH1, titreH1, meta, sections: sections(m, images.img, noteBudget, texteBudget), textes: m.textes, cleSignature: cleSignatureRapport(m) });
   return { html, images: images.etat(), limite: options.limiteExemples !== Infinity };
 }
 

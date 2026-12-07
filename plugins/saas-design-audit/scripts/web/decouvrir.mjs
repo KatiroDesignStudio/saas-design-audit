@@ -8,7 +8,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { comparerOctets, dossierAudit, ecrireJson, erreurUsage, lireArguments, lireJson, pause, RACINE_PLUGIN, sceller, terminer, verifierNode } from '../lib/commun.mjs';
-import { attribuerIds, dansPerimetre, normaliserUrl, regrouper } from './gabarits.mjs';
+import { attribuerIds, choisirVaries, dansPerimetre, normaliserUrl, regrouper } from './gabarits.mjs';
 import { chargerLexiques, listeNoire, motifsCreation } from './lexiques.mjs';
 import { lireAudit } from '../lib/audit.mjs';
 import { aller, estCreation, estInterdite, evaluer, ouvrirNavigateur, ouvrirOnglet, preparerVue, stabiliser, VUES } from './navigation.mjs';
@@ -162,19 +162,22 @@ async function parcourir(onglet, opts, regles, sitemap) {
   return [...fiches.values()].sort((a, b) => comparerOctets(a.url, b.url));
 }
 
-/** Gabarits et représentants (premier en ordre octet, hors création et refus). */
+/**
+ * Gabarits et représentants (premier en ordre octet, hors création et refus). Au-delà de max gabarits, la sélection
+ * varie les familles (choisirVaries) plutôt que de prendre les premiers par ordre alphabétique.
+ */
 function gabarits(fiches, max) {
   const utiles = fiches.filter((f) => f.statut === 'visitee' || f.statut === 'trouvee' || f.statut === 'creation');
   const groupes = regrouper(utiles.map((f) => ({ url: f.url, structure: f.structure })));
   const parUrl = new Map(fiches.map((f) => [f.url, f]));
-  let retenus = 0;
-  return [...groupes.entries()].map(([gabarit, urls]) => {
+  const avecRepresentant = [...groupes.entries()].map(([gabarit, urls]) => {
     const candidats = urls.filter((u) => parUrl.get(u).statut === 'visitee' && !parUrl.get(u).redirigee);
-    const representant = candidats[0] ?? null;
-    const retenu = Boolean(representant) && retenus < max;
-    if (retenu) retenus += 1;
-    return { gabarit, urls: urls.length, representant, retenu, exemples: urls.slice(0, 5) };
+    return { gabarit, urls, representant: candidats[0] ?? null };
   });
+  const choisis = choisirVaries(avecRepresentant.filter((g) => g.representant).map((g) => g.gabarit), max);
+  return avecRepresentant.map(({ gabarit, urls, representant }) => ({
+    gabarit, urls: urls.length, representant, retenu: choisis.has(gabarit), exemples: urls.slice(0, 5),
+  }));
 }
 
 function pagesRetenues(origine, groupes, fiches) {

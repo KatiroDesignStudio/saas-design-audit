@@ -38,7 +38,10 @@ function auditSynthetique(audit = {}) {
     { id: 'P003', url: 'http://x.test/c', gabarit: '/c', retenue: false },
   ] });
   mkdirSync(join(dossier, 'web', 'brut'), { recursive: true });
-  writeFileSync(join(dossier, 'web', 'brut', 'P001-desktop.png'), encoderPng({ largeur: 400, hauteur: 300, donnees: Buffer.alloc(400 * 300 * 4, 255) }));
+  // Capture blanche, avec l'en-tête du tableau vide (lignes 104 à 111) : un recadrage d'une seule couleur serait écarté.
+  const capture = Buffer.alloc(400 * 300 * 4, 255);
+  for (let y = 104; y < 112; y += 1) capture.fill(40, (y * 400) * 4, (y * 400 + 300) * 4);
+  writeFileSync(join(dossier, 'web', 'brut', 'P001-desktop.png'), encoderPng({ largeur: 400, hauteur: 300, donnees: capture }));
   ecrire(join(dossier, 'web', 'pages', 'P001', 'desktop.json'), vue('P001', 'desktop', { etatsVides: [{ e: 'e9', motif: 'tableau' }], captures: { brute: 'brut/P001-desktop.png' } }));
   ecrire(join(dossier, 'web', 'pages', 'P001', 'mobile.json'), vue('P001', 'mobile'));
   ecrire(join(dossier, 'web', 'pages', 'P002', 'desktop.json'), vue('P002', 'desktop', { document: { lang: '', titre: 'Page P001' } }));

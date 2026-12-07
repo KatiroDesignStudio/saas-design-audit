@@ -25,7 +25,8 @@
         "titre": "Des couleurs presque identiques coexistent",
         "valeur": "{valeur} groupes de couleurs presque pareilles, sur {pages} pages",
         "pourquoi": "Deux couleurs que l'œil confond portent la même intention avec deux valeurs, et l'interface paraît assemblée à la main.",
-        "queFaire": "Gardez une seule valeur par groupe et remplacez les autres par celle-ci."
+        "queFaire": "Gardez une seule valeur par groupe et remplacez les autres par celle-ci.",
+        "enOrdre": "Aucune couleur n'en double presque une autre."
       },
       "sources": [
         {
@@ -64,7 +65,8 @@
         "titre": "L'interface affiche beaucoup de couleurs différentes",
         "valeur": "{valeur.total} couleurs distinctes, dont {valeur.neutres} neutres",
         "pourquoi": "Plus il y a de couleurs, moins chacune porte un sens clair, et plus chaque nouvel écran demande de choisir.",
-        "queFaire": "Listez les couleurs par rôle (texte, fond, bordure, accent) et ramenez chaque rôle à quelques valeurs nommées."
+        "queFaire": "Listez les couleurs par rôle (texte, fond, bordure, accent) et ramenez chaque rôle à quelques valeurs nommées.",
+        "enOrdre": "Le nombre de couleurs reste raisonnable."
       },
       "sources": [
         {
@@ -107,7 +109,8 @@
         "titre": "Trop de tailles de texte ou de polices",
         "valeur": "{valeur.tailles} tailles de texte et {valeur.familles} familles de polices",
         "pourquoi": "Quand les tailles se multiplient, la hiérarchie se brouille et chaque écran se règle à la main.",
-        "queFaire": "Choisissez une échelle de six à huit tailles et faites correspondre chaque texte à la plus proche."
+        "queFaire": "Choisissez une échelle de six à huit tailles et faites correspondre chaque texte à la plus proche.",
+        "enOrdre": "Les tailles de texte et les polices restent en nombre raisonnable."
       },
       "sources": [
         {
@@ -151,7 +154,8 @@
         "titre": "Les espacements ne suivent pas de base commune",
         "valeur": "{valeur} % des espacements hors de la base",
         "pourquoi": "Sans base commune, le rythme des écrans devient irrégulier et les blocs semblent flotter.",
-        "queFaire": "Adoptez une base de 4 ou 8 pixels et arrondissez chaque espacement au multiple le plus proche."
+        "queFaire": "Adoptez une base de 4 ou 8 pixels et arrondissez chaque espacement au multiple le plus proche.",
+        "enOrdre": "Les espacements suivent une base commune : {valeur} % seulement s'en écartent."
       },
       "sources": [
         {
@@ -190,7 +194,8 @@
         "titre": "Les coins arrondis varient d'un composant à l'autre",
         "valeur": "{valeur} arrondis différents",
         "pourquoi": "Des arrondis différents pour des éléments de même famille se voient vite et signalent une dérive.",
-        "queFaire": "Fixez trois ou quatre arrondis nommés (petit, moyen, grand, plein) et appliquez-les partout."
+        "queFaire": "Fixez trois ou quatre arrondis nommés (petit, moyen, grand, plein) et appliquez-les partout.",
+        "enOrdre": "Les arrondis restent peu nombreux."
       },
       "sources": [
         {
@@ -225,7 +230,8 @@
         "titre": "Les ombres ne suivent pas de logique commune",
         "valeur": "{valeur} ombres différentes",
         "pourquoi": "Des élévations multiples sans règle rendent la profondeur de l'interface difficile à lire.",
-        "queFaire": "Définissez trois niveaux d'élévation et associez chacun à un type d'élément (carte, menu, fenêtre)."
+        "queFaire": "Définissez trois niveaux d'élévation et associez chacun à un type d'élément (carte, menu, fenêtre).",
+        "enOrdre": "Les ombres restent peu nombreuses."
       },
       "sources": [
         {

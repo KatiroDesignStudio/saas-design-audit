@@ -35,8 +35,11 @@ const parLibelle = (liste) => uniques(liste, ({ t }) => normaliserTexte(t.texte)
 
 // ---------- registre et forme des boutons ----------
 
-const TU = /\b(tu|te|toi|ton|ta|tes)\b|\bt’|\bt'/i;
-const VOUS = /\b(vous|votre|vos)\b/i;
+// Bornes de mot Unicode : \b ne connaît que l'ASCII et trouverait « tes » dans « Êtes-vous ».
+const TU = /(?<![\p{L}\p{N}])(tu|te|toi|ton|ta|tes)(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])t[’'](?=\p{L})/iu;
+const VOUS = /(?<![\p{L}\p{N}])(vous|votre|vos)(?![\p{L}\p{N}])/iu;
+/** Premier mot terminé par « é » (participe : « Terminé ») : jamais un impératif, même si, sans accent, il en a la forme. */
+const PARTICIPE = /^[^\p{L}]*\p{L}*?(é|ée|és|ées)(?![\p{L}])/iu;
 
 /** TXT-REGISTRE-TU-VOUS : {tu, vous} textes ; valeurSeuil = le plus petit des deux. */
 export function registre(ctx) {
@@ -44,7 +47,8 @@ export function registre(ctx) {
   const v = verbes(ctx.lexiques);
   const premier = (t) => mots(t.texte)[0] ?? '';
   const liste = parLibelle(textesFr(ctx));
-  const tu = liste.filter(({ t }) => TU.test(t.texte) || (ROLES_ACTION.has(t.role) && v.imp2s.has(premier(t)) && !v.infinitifs.has(premier(t))));
+  const imperatifTu = (t) => ROLES_ACTION.has(t.role) && !PARTICIPE.test(t.texte) && v.imp2s.has(premier(t)) && !v.infinitifs.has(premier(t));
+  const tu = liste.filter(({ t }) => TU.test(t.texte) || imperatifTu(t));
   const vous = liste.filter(({ t }) => VOUS.test(t.texte) || (ROLES_ACTION.has(t.role) && v.imp2p.has(premier(t))));
   const minoritaire = tu.length <= vous.length ? tu : vous;
   const occurrences = minoritaire.length && tu.length && vous.length
@@ -101,11 +105,15 @@ export function boutonGenerique(ctx) {
 
 // ---------- casse ----------
 
+const CIVILITE = /^(M|MM|Mme|Mmes|Mlle|Mlles|Me|Dr|Pr)\.?$/;
+
 /** Style de casse d'un libellé de deux mots ou plus : phrase, chaqueMot, ou null (indécidable). */
 export function styleCasse(texte, nomsPropres = []) {
   const propres = new Set(nomsPropres.map((n) => n.toLowerCase()));
   const brut = String(texte).split(/[\s/·|–—-]+/).filter((m) => /\p{L}/u.test(m));
-  const significatifs = brut.slice(1).filter((m) => m.length >= 3 && !MOTS_OUTILS.has(m.toLowerCase())
+  // Un mot qui suit une civilité (« M. Martin ») est un nom propre.
+  const apresCivilite = new Set(brut.map((m, i) => (i > 0 && CIVILITE.test(brut[i - 1]) ? i : -1)).filter((i) => i > 0));
+  const significatifs = brut.slice(1).filter((m, i) => !apresCivilite.has(i + 1) && m.length >= 3 && !MOTS_OUTILS.has(m.toLowerCase())
     && !propres.has(m.toLowerCase().replace(/[^\p{L}]/gu, '')) && !(m === m.toUpperCase() && m.length <= 6));
   if (brut.length < 2 || significatifs.length === 0 || !/^\p{Lu}/u.test(brut[0])) return null;
   const majuscules = significatifs.filter((m) => /^\p{Lu}/u.test(m)).length;
@@ -114,7 +122,12 @@ export function styleCasse(texte, nomsPropres = []) {
 }
 
 const ROLES_CASSE = new Set(['bouton', 'lien', 'titre', 'onglet']);
-const libellesCasse = (ctx, fr) => parLibelle((fr ? textesFr : textes)(ctx, (t) => ROLES_CASSE.has(t.role)))
+/**
+ * Un bouton fait de plusieurs textes empilés (« Langue » puis « Français », « Épicerie Martin » puis le montant) est
+ * une ligne de données (nom, valeur), pas un libellé : sa casse ne se juge pas.
+ */
+const estLigneDeDonnees = (t) => Array.isArray(t.parties) && t.parties.length > 1;
+const libellesCasse = (ctx, fr) => parLibelle((fr ? textesFr : textes)(ctx, (t) => ROLES_CASSE.has(t.role) && !estLigneDeDonnees(t)))
   .map((x) => ({ ...x, style: styleCasse(x.t.texte, ctx.audit?.nomsPropres ?? []) })).filter((x) => x.style);
 
 /** TXT-CASSE-MIXTE : {phrase, chaqueMot} ; niveau 1 si chacun sur au moins 3 libellés. */
@@ -214,10 +227,16 @@ export function langueMelange(ctx) {
   };
 }
 
+/**
+ * Texte sans ses mots qui contiennent un chiffre masqué (« ID-#-# », numéro de facture) : la collecte remplace les
+ * chiffres par #, et ce qui reste d'un numéro n'est pas un terme technique.
+ */
+export const sansCodesMasques = (texte) => String(texte).split(/\s+/).filter((m) => !m.includes('#')).join(' ');
+
 /** TXT-JARGON-TECHNIQUE : textes visibles contenant un terme technique ; niveau selon le public déclaré. */
 export function jargon(ctx) {
   const liste = termes(ctx.lexiques, 'jargon');
-  const occurrences = parLibelle(textes(ctx, (t) => t.role !== 'placeholder')).filter(({ t }) => liste.some((m) => contient(t.texte, m)))
+  const occurrences = parLibelle(textes(ctx, (t) => t.role !== 'placeholder')).filter(({ t }) => liste.some((m) => contient(sansCodesMasques(t.texte), m)))
     .map(({ v, t }) => occurrence(v, t.e, `« ${t.texte.slice(0, 60)} »`));
   const niveau = occurrences.length === 0 ? 0 : ctx.audit?.publicDeveloppeur === 'en-partie' ? 1 : 2;
   return { valeur: occurrences.length, valeurSeuil: niveau, occurrences };

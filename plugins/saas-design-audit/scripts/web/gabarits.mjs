@@ -73,7 +73,8 @@ export function regrouper(entrees) {
   const premiers = entrees.map((e) => ({ ...e, gabarit: gabaritDe(e.url) }));
   const fratries = new Map();
   for (const e of premiers) {
-    if (e.gabarit === '/' || e.gabarit.split('/').pop().startsWith(':')) continue;
+    // Un écran d'application (« #/ecran ») est toujours un gabarit à lui seul : ses voisins ne sont pas des fiches d'une même liste.
+    if (e.gabarit === '/' || e.gabarit.includes('#/') || e.gabarit.split('/').pop().startsWith(':')) continue;
     const cle = `${parent(e.gabarit)}|${e.structure ?? ''}`;
     fratries.set(cle, [...(fratries.get(cle) ?? []), e]);
   }
@@ -86,6 +87,39 @@ export function regrouper(entrees) {
   }
   for (const [g, urls] of groupes) groupes.set(g, [...urls].sort(comparerOctets));
   return new Map([...groupes.entries()].sort(([a], [b]) => comparerOctets(a, b)));
+}
+
+/**
+ * Famille d'un gabarit, pour varier la sélection : la route d'un écran d'application jusqu'à son premier tiret
+ * (« #/tr-00-decouverte-1 » : « #/tr »), sinon le premier segment du chemin (« /blog/:slug » : « /blog »).
+ */
+export function familleDe(gabarit) {
+  const [chemin, route] = String(gabarit).split('#/');
+  if (route !== undefined) return `#/${route.split('/')[0].split(/[-_]/)[0]}`;
+  return `/${chemin.split('/').filter(Boolean)[0] ?? ''}`;
+}
+
+const profondeur = (gabarit) => String(gabarit).split(/[/#]/).filter(Boolean).length;
+
+/**
+ * Choisit au plus max gabarits parmi ceux qui ont un représentant, en variant les familles : le premier de chaque
+ * famille, puis le deuxième, etc. Dans une famille, le moins profond d'abord, puis l'ordre octet. Renvoie un Set.
+ */
+export function choisirVaries(gabarits, max) {
+  const familles = new Map();
+  for (const g of [...gabarits].sort((a, b) => profondeur(a) - profondeur(b) || comparerOctets(a, b))) {
+    const f = familleDe(g);
+    familles.set(f, [...(familles.get(f) ?? []), g]);
+  }
+  const ordre = [...familles.keys()].sort(comparerOctets);
+  const choisis = new Set();
+  for (let rang = 0; choisis.size < max && ordre.some((f) => familles.get(f).length > rang); rang += 1) {
+    for (const f of ordre) {
+      const g = familles.get(f)[rang];
+      if (g && choisis.size < max) choisis.add(g);
+    }
+  }
+  return choisis;
 }
 
 /** Identifiants P001… attribués dans l'ordre octet des URL. */

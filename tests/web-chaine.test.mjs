@@ -83,7 +83,7 @@ test('la collecte produit chaque vue demandée, sans erreur ni vue instable', { 
 });
 
 /** Fichiers JSON non scellés par contrat (docs/contrats.md, section 2). */
-const NON_SCELLES = new Set(['pages.json', 'pages-proposees.json', 'navigateur.json']);
+const NON_SCELLES = new Set(['pages.json', 'pages-proposees.json', 'navigateur.json', 'progression.json']);
 
 test('regles.json, portrait.json et les vues sont scellés, sans chemin absolu', { skip: sauter }, () => {
   const web = join(audits[0].dossier, 'web');

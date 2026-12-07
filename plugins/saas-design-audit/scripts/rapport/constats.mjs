@@ -6,6 +6,10 @@ import { comparerTexte, sansAccent } from './format.mjs';
 import { ID_LIENS } from './liens.mjs';
 import { remplir } from './textes.mjs';
 
+/** Vrai si le constat a au moins un point à vérifier : tout le constat, ou un candidat sur lequel les deux passes divergent. */
+export const aPointsAVerifier = (constat) => constat.statut === 'a-verifier'
+  || (constat.candidats ?? []).some((c) => c.verdict === 'a-verifier');
+
 const STATUTS_CONNUS = new Set([
   'ecart', 'sans-ecart', 'non-applicable', 'non-observe', 'non-mesurable', 'indetermine', 'a-juger',
   'a-verifier', 'non-repondu',

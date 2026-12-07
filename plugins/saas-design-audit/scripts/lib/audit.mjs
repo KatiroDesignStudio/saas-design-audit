@@ -11,6 +11,13 @@ export function lireAudit(dossier) {
   return existsSync(chemin) ? lireJson(chemin) : {};
 }
 
+/**
+ * Plateforme du produit audité : `web` (site ou application web, sur ordinateur ou téléphone), ou `native`
+ * (application mobile native, ou sa maquette web). Absente d'un audit.json ancien : `web`.
+ */
+export const PLATEFORMES = Object.freeze(['web', 'native']);
+export const PLATEFORME_PAR_DEFAUT = 'web';
+
 /** Vues que l'audit sait collecter, dans l'ordre des mesures : bureau 1440 px, mobile 390 px, reflow 320 px. */
 export const VUES_AUDIT = Object.freeze(['desktop', 'mobile', 'reflow']);
 

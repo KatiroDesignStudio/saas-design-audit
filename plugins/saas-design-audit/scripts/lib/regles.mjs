@@ -4,6 +4,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RACINE_PLUGIN, fnv1a } from './commun.mjs';
+import { PLATEFORME_PAR_DEFAUT } from './audit.mjs';
 
 export const GRAVITES = Object.freeze(['conseil', 'mineur', 'majeur', 'bloquant']);
 export const STATUTS = Object.freeze([
@@ -38,10 +39,13 @@ export function plafonner(regle, gravite) {
   return rang(gravite) > rang(max) ? max : gravite;
 }
 
+/** Valeur d'une clé absente d'un audit.json ancien, pour les conditions des règles. */
+const DEFAUTS_CONDITIONS = Object.freeze({ plateforme: PLATEFORME_PAR_DEFAUT });
+
 /** Vrai si les conditions de la règle sont remplies par audit.json (ou si elle n'en a pas). */
 export function conditionsRemplies(regle, audit = {}) {
   if (!regle.conditions) return true;
-  return Object.entries(regle.conditions).every(([cle, valeurs]) => valeurs.includes(audit[cle]));
+  return Object.entries(regle.conditions).every(([cle, valeurs]) => valeurs.includes(audit?.[cle] ?? DEFAUTS_CONDITIONS[cle]));
 }
 
 /**

@@ -8,21 +8,22 @@
 //   [--connexion aucune|compte-test] [--compte neuf|donnees|inconnu] [--produit b2b|grand-public|interne|site-et-app]
 //   [--public non|oui|en-partie] [--langue fr-FR] [--pages choisir|tout|liste] [--rapide]
 //   [--noms-propres "Nom1,Nom2"] [--exclure "/chemin1,/chemin2"] [--depot <chemin>] [--front <dossier>]
-//   [--vues desktop,mobile,reflow] (par défaut les trois ; mobile,reflow pour une application mobile)
+//   [--vues desktop,mobile,reflow] (par défaut les trois ; mobile,reflow pour un site sur téléphone, mobile pour une
+//   application native) [--plateforme web|native] (native : application mobile native ou sa maquette web)
 // Sortie : résumé JSON (fichier écrit, nom du rapport, état du .gitignore). Codes : 0 fait, 2 erreur d'usage.
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dossierAudit, ecrireJson, erreurUsage, lireArguments, terminer, verifierNode, versionPlugin } from './lib/commun.mjs';
-import { lireAudit, vuesDeLAudit } from './lib/audit.mjs';
+import { PLATEFORME_PAR_DEFAUT, lireAudit, vuesDeLAudit } from './lib/audit.mjs';
 import { controlerAudit } from './lib/formats.mjs';
 import { identifiantSite } from './rapport/modele.mjs';
 import { nomRapport } from './rapport/andon.mjs';
 
 const LIGNES_GITIGNORE = Object.freeze(['.audit/', 'rapport-audit-*.html']);
 const DEFAUTS = Object.freeze({
-  connexion: 'aucune', compteTest: null, typeProduit: 'b2b', publicDeveloppeur: 'non', langue: 'fr-FR',
+  connexion: 'aucune', compteTest: null, typeProduit: 'b2b', publicDeveloppeur: 'non', plateforme: PLATEFORME_PAR_DEFAUT, langue: 'fr-FR',
   pages: { mode: 'choisir', liste: [], exclusions: [] }, nomsPropres: [], rapide: false, depot: { chemin: null, front: null },
 });
 
@@ -57,6 +58,7 @@ export function composerAudit(options, existant = {}, { date = dateDuJour(), plu
     compteTest: connexion === 'compte-test' ? options.compte ?? base.compteTest ?? 'inconnu' : null,
     typeProduit: options.produit ?? base.typeProduit,
     publicDeveloppeur: options.public ?? base.publicDeveloppeur,
+    plateforme: options.plateforme ?? base.plateforme,
     langue: options.langue ?? base.langue,
     pages: { ...base.pages, mode: pagesMode, ...(options.exclure ? { exclusions: liste(options.exclure) } : {}) },
     nomsPropres: nomsPropres.length || !leSite.nom ? nomsPropres : [leSite.nom],
@@ -93,7 +95,7 @@ export function preparer(dossier, options, contexte = {}) {
   mkdirSync(dossier, { recursive: true });
   ecrireJson(join(dossier, 'audit.json'), audit);
   return {
-    ecrit: 'audit.json', site: audit.site, pages: audit.pages.mode, vues: vuesDeLAudit(audit), connexion: audit.connexion,
+    ecrit: 'audit.json', site: audit.site, pages: audit.pages.mode, vues: vuesDeLAudit(audit), plateforme: audit.plateforme, connexion: audit.connexion,
     rapport: nomRapport(identifiantSite(audit.site)), gitignore: completerGitignore(dirname(dossier)),
   };
 }

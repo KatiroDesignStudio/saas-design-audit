@@ -1,12 +1,44 @@
-// Andon : le portrait de l'interface, l'inventaire sans verdict (designer.md, section 3).
-// Nuanciers par rôle, échelle typographique rendue en vrai, règle des espacements, rayons et ombres.
+// Andon : l'inventaire UI. Chaque famille commence par sa conclusion, reprise des règles de cohérence (en ordre,
+// ou l'écart et ce qu'il faut faire), puis le détail : nuanciers par rôle, échelle typographique rendue en vrai, règle des espacements, rayons et ombres.
 
 import { depuisHex, luminance } from '../../lib/couleurs.mjs';
 import { comparerTexte, compte, couper, esc, hexValide, nombre } from '../format.mjs';
-import { paragraphe, titre } from './commun.mjs';
+import { badgeGravite, badgeStatut, lienConstat, paragraphe, titre } from './commun.mjs';
 import { rendreSpecimens } from './specimens.mjs';
+import { contexteLecteur } from '../constats.mjs';
+import { remplir } from '../textes.mjs';
 
 const ROLES = Object.freeze(['texte', 'fond', 'bordure']);
+
+/** Règles de cohérence qui concluent chaque famille de l'inventaire. */
+export const CONCLUSIONS = Object.freeze({
+  couleurs: ['COH-COULEURS-DISTINCTES', 'COH-COULEURS-PROCHES'],
+  typographie: ['COH-ECHELLE-TYPO'],
+  espacements: ['COH-ECHELLE-ESPACEMENT'],
+  rayonsOmbres: ['COH-RAYONS', 'COH-OMBRES'],
+  composants: ['COH-VARIANTES-INCOHERENTES', 'ERG-COH-STYLE-BOUTON'],
+});
+
+function ligneConclusion(c, m) {
+  if (c.statut === 'sans-ecart') {
+    const texte = remplir(c.lecteur?.enOrdre, contexteLecteur(c));
+    return `<li class="conclusion c-ordre"><span class="badge s-en-ordre"><span class="forme" aria-hidden="true"></span>${esc(m.textes.lib('enOrdre'))}</span>${texte ? `<p>${esc(texte)}</p>` : ''}</li>`;
+  }
+  if (c.statut === 'ecart') {
+    return `<li class="conclusion c-ecart">${badgeGravite(c.gravite, m.textes)} <a href="${lienConstat(c)}">${esc(c.titre)}</a>
+${c.valeurTexte ? `<p>${esc(c.valeurTexte)}</p>` : ''}${c.queFaire ? `<p><strong>${esc(m.textes.lib('queFaireCourt'))}</strong> ${esc(c.queFaire)}</p>` : ''}</li>`;
+  }
+  const lien = c.statut === 'a-verifier' ? lienConstat(c) : '#non-verifie';
+  return `<li class="conclusion">${badgeStatut(c.statut, m.textes)} <a href="${lien}">${esc(c.titre)}</a></li>`;
+}
+
+/** Conclusions d'une famille : une ligne par règle mesurée sur ce produit (les règles non applicables sont omises). */
+export function conclusions(famille, m) {
+  const ids = CONCLUSIONS[famille] ?? [];
+  const constats = ids.map((id) => m.constats.find((c) => c.id === id && c.origine === 'web'))
+    .filter((c) => c && c.statut !== 'non-applicable');
+  return constats.length ? `<ul class="conclusions">${constats.map((c) => ligneConclusion(c, m)).join('\n')}</ul>` : '';
+}
 
 /** Teinte HSL (0 à 360) d'une couleur hexadécimale. */
 function teinte(hex) {
@@ -67,12 +99,17 @@ function quasiDoublons(groupes, m) {
 function couleurs(portrait, m) {
   const c = portrait.couleurs;
   if (!c) return '';
-  return `<div class="bloc-portrait">${titre(3, esc(m.textes.lib('couleurs')))}
+  return `<div class="bloc-portrait">${titre(3, esc(m.textes.lib('couleurs')))}${conclusions('couleurs', m)}
 ${quasiDoublons(c.groupes, m)}${ROLES.map((r) => nuancier(r, c[r], m)).join('\n')}</div>`;
 }
 
 function liste(objet, unite = '') {
   return Object.entries(objet ?? {}).map(([k, v]) => `<li><span>${esc(k)}${unite}</span> <span class="compte">${nombre(v, 0)}</span></li>`).join('');
+}
+
+/** Exemple d'une taille de texte sans les mots dont la collecte a masqué les chiffres (« # $ ») : ils ne montrent rien. */
+export function exempleLisible(exemple) {
+  return String(exemple ?? '').split(/\s+/).filter((mot) => mot && !mot.includes('#') && /[\p{L}]/u.test(mot)).join(' ');
 }
 
 function typographie(portrait, m) {
@@ -84,30 +121,34 @@ function typographie(portrait, m) {
     const taille = Math.min(96, Math.max(8, x.px));
     return `<li class="taille${x.horsEchelle ? ' hors' : ''}"><div class="taille-meta"><strong>${nombre(x.px)} px</strong>
 <span>${compte(x.occurrences ?? 0, 'occurrence')}, ${compte(x.pages ?? 0, 'page')}</span>${hors}</div>
-<p class="specimen-typo" style="font-size:${taille}px">${esc(m.textes.lib('specimen'))} <span>${esc(couper(x.exemple ?? '', 48))}</span></p></li>`;
+<p class="specimen-typo" style="font-size:${taille}px">${esc(m.textes.lib('specimen'))} <span>${esc(couper(exempleLisible(x.exemple), 48))}</span></p></li>`;
   });
   const echelle = t.echelle?.type
     ? `<p class="petit">${esc(m.textes.lib('echelle'))} : ${esc(t.echelle.type)}${t.echelle.ratio ? `, ${esc(m.textes.lib('ratio'))} ${nombre(t.echelle.ratio)}` : ''}</p>` : '';
-  return `<div class="bloc-portrait">${titre(3, esc(m.textes.lib('typographie')))}
+  return `<div class="bloc-portrait">${titre(3, esc(m.textes.lib('typographie')))}${conclusions('typographie', m)}
 <div class="typo-grille"><ul class="echelle-typo">${lignes.join('\n')}</ul>
 <aside class="typo-cote">${titre(4, esc(m.textes.lib('familles')))}<ul class="liste-compte">${liste(t.familles)}</ul>
 ${titre(4, esc(m.textes.lib('graisses')))}<ul class="liste-compte">${liste(t.graisses)}</ul>${echelle}</aside></div></div>`;
 }
 
-/** Règle graduée : une marque par valeur, grise sur la base, foncée et pointillée hors échelle. */
-function regle(valeurs, base, m) {
-  const max = Math.max(...valeurs.map((v) => v.px), 16);
+/**
+ * Règle des espacements : une marque par valeur utilisée, à intervalles égaux et étiquetée de sa valeur (pas de
+ * graduation des multiples de la base, illisible quand une valeur isolée étire l'axe), étiquettes sur deux lignes en
+ * alternance pour ne pas se chevaucher. Hauteur selon la fréquence,
+ * grise sur la base, foncée et pointée hors échelle.
+ */
+export function regle(valeurs, m) {
   const largeur = 1000;
-  const x = (px) => Math.round(20 + (px / max) * (largeur - 40));
+  const pas = (largeur - 40) / Math.max(1, valeurs.length);
+  const x = (i) => Math.round(20 + (i + 0.5) * pas);
   const plusFrequente = Math.max(...valeurs.map((v) => v.occurrences ?? 1), 1);
-  const marques = valeurs.map((v) => {
+  const marques = valeurs.map((v, i) => {
     const h = 14 + Math.round(36 * Math.sqrt((v.occurrences ?? 1) / plusFrequente));
     const classe = v.horsEchelle ? 'hors' : 'base';
-    return `<line class="${classe}" x1="${x(v.px)}" x2="${x(v.px)}" y1="${60 - h}" y2="60"/>${v.horsEchelle ? `<circle class="hors" cx="${x(v.px)}" cy="${54 - h}" r="4"/>` : ''}`;
+    return `<line class="${classe}" x1="${x(i)}" x2="${x(i)}" y1="${60 - h}" y2="60"/>${v.horsEchelle ? `<circle class="hors" cx="${x(i)}" cy="${54 - h}" r="4"/>` : ''}<text x="${x(i)}" y="${i % 2 ? 96 : 80}">${nombre(v.px)}</text>`;
   }).join('');
-  const graduations = base ? Array.from({ length: Math.floor(max / base) + 1 }, (_, i) => `<line class="grad" x1="${x(i * base)}" x2="${x(i * base)}" y1="60" y2="66"/><text x="${x(i * base)}" y="80">${i * base}</text>`).join('') : '';
-  return `<svg class="regle" viewBox="0 0 ${largeur} 86" role="img" aria-label="${esc(m.textes.lib('espacements'))}" preserveAspectRatio="none">
-<line class="axe" x1="20" x2="${largeur - 20}" y1="60" y2="60"/>${graduations}${marques}</svg>`;
+  return `<svg class="regle" viewBox="0 0 ${largeur} 102" role="img" aria-label="${esc(m.textes.lib('espacements'))}" preserveAspectRatio="none">
+<line class="axe" x1="20" x2="${largeur - 20}" y1="60" y2="60"/>${marques}</svg>`;
 }
 
 function espacements(portrait, m) {
@@ -116,8 +157,8 @@ function espacements(portrait, m) {
   if (!valeurs.length) return '';
   const items = valeurs.map((v) => `<li class="${v.horsEchelle ? 'hors' : ''}"><strong>${nombre(v.px)} px</strong> <span class="compte">${nombre(v.occurrences ?? 0, 0)}</span>${v.horsEchelle ? ` <span class="tag tag-hors">${esc(m.textes.lib('horsEchelle'))}</span>` : ''}</li>`);
   const base = e.base ? `<p class="petit">${esc(m.textes.lib('base'))} : ${nombre(e.base)} px</p>` : '';
-  return `<div class="bloc-portrait">${titre(3, esc(m.textes.lib('espacements')))}${base}
-${regle(valeurs, e.base, m)}<ul class="liste-espacements">${items.join('')}</ul></div>`;
+  return `<div class="bloc-portrait">${titre(3, esc(m.textes.lib('espacements')))}${conclusions('espacements', m)}${base}
+${regle(valeurs, m)}<ul class="liste-espacements">${items.join('')}</ul></div>`;
 }
 
 /** Ombre des données vers CSS, seulement si chaque morceau est reconnu ; null sinon. */
@@ -147,7 +188,7 @@ function rayonsOmbres(portrait, m) {
     const css = ombreCss(x.valeur);
     return `<li><span class="forme-ombre"${css ? ` style="box-shadow:${css}"` : ''}></span><code>${esc(x.valeur)}</code><span class="compte">${nombre(x.occurrences ?? 0, 0)}</span></li>`;
   }).join('');
-  return `<div class="bloc-portrait">${titre(3, esc(m.textes.lib('rayonsOmbres')))}
+  return `<div class="bloc-portrait">${titre(3, esc(m.textes.lib('rayonsOmbres')))}${conclusions('rayonsOmbres', m)}
 <div class="deux-colonnes">${r ? `<div>${titre(4, esc(m.textes.lib('rayons')))}<ul class="formes">${r}</ul></div>` : ''}
 ${o ? `<div>${titre(4, esc(m.textes.lib('ombres')))}<ul class="formes">${o}</ul></div>` : ''}</div></div>`;
 }
@@ -158,6 +199,6 @@ export function rendrePortrait(m, img) {
   return [
     paragraphe(m.textes.t('encarts.portrait'), 'chapeau'),
     couleurs(m.portrait, m), typographie(m.portrait, m), espacements(m.portrait, m),
-    rayonsOmbres(m.portrait, m), rendreSpecimens(m, img),
+    rayonsOmbres(m.portrait, m), rendreSpecimens(m, img, conclusions('composants', m)),
   ].join('\n');
 }

@@ -1,11 +1,12 @@
-// Andon : sections L'essentiel, À traiter en premier, constats par domaine et Accessibilité.
+// Andon : sections L'essentiel, Plan d'action, constats par domaine et Accessibilité.
 
 import { GRAVITES } from '../../lib/regles.mjs';
 import { esc, nombre } from '../format.mjs';
 import {
-  badgeConstat, lienConstat, libellePage, paragraphe, tagMode, textePortee, titre,
+  badgeConstat, badgeStatut, lienConstat, libellePage, paragraphe, tagMode, textePortee, titre,
 } from './commun.mjs';
 import { rendreConstat } from './constat.mjs';
+import { aPointsAVerifier } from '../constats.mjs';
 
 /** Une carte des 3 constats à traiter en premier : rang, gravité, titre, capture, portée. */
 function carte(constat, rang, m, img) {
@@ -49,12 +50,33 @@ ${m.premiers3.length ? `${titre(3, esc(m.textes.lib('premiersTrois')))}<ol class
 ${portraitChiffres(m)}`;
 }
 
-/** Contenu de « À traiter en premier » : les 10 premiers, en liste compacte qui renvoie au constat. */
-export function rendrePremiers(m) {
-  if (!m.premiers10.length) return paragraphe(m.textes.t('encarts.aucunEcart'), 'encart');
-  const items = m.premiers10.map((c) => `<li><div class="etiquettes">${badgeConstat(c, m.textes)}<span class="tag tag-discret">${esc(m.textes.voc('domaines', c.domaine))}</span></div>
-<a href="${lienConstat(c)}">${esc(c.titre)}</a><span class="portee">${esc(textePortee(c.portee, m.textes))}</span></li>`);
-  return `<ol class="liste-premiers">${items.join('\n')}</ol>`;
+/** Une ligne du plan : étiquette, domaine, titre qui renvoie au constat, portée, puis ce qu'il faut faire. */
+function lignePlan(c, m, { badge, lien, action }) {
+  return `<li><div class="etiquettes">${badge}<span class="tag tag-discret">${esc(m.textes.voc('domaines', c.domaine))}</span></div>
+<a href="${lien}">${esc(c.titre)}</a>${c.portee?.occurrences ? `<span class="portee">${esc(textePortee(c.portee, m.textes))}</span>` : ''}
+${action ? `<p class="que-faire">${esc(action)}</p>` : ''}</li>`;
+}
+
+function listePlan(cle, lignes, m) {
+  const contenu = lignes.length ? `<ol class="liste-plan">${lignes.join('\n')}</ol>` : paragraphe(m.textes.t('plan.aucun'), 'petit');
+  return `<div class="plan-liste" id="plan-${cle}">${titre(3, `${esc(m.textes.lib(cle))} <span class="compte">${nombre(lignes.length, 0)}</span>`)}${contenu}</div>`;
+}
+
+/**
+ * Contenu du « Plan d'action » : à corriger (écarts du plus grave au moins grave), à faire (conseils), à vérifier
+ * (désaccords et points que la mesure ou le jugement n'a pas tranchés). Chaque ligne dit quoi faire.
+ */
+export function rendrePlan(m) {
+  const { aCorriger, aFaire, aVerifier } = m.plan;
+  const corriger = aCorriger.map((c) => lignePlan(c, m, { badge: badgeConstat(c, m.textes), lien: lienConstat(c), action: c.queFaire }));
+  const faire = aFaire.map((c) => lignePlan(c, m, { badge: badgeConstat(c, m.textes), lien: lienConstat(c), action: c.queFaire }));
+  const verifier = aVerifier.map((c) => {
+    const desaccord = aPointsAVerifier(c);
+    const statut = desaccord ? 'a-verifier' : c.statut;
+    return lignePlan(c, m, { badge: badgeStatut(statut, m.textes), lien: desaccord ? lienConstat(c) : '#non-verifie', action: m.textes.t(`plan.${statut}`) });
+  });
+  return `${paragraphe(m.textes.t('plan.chapeau'), 'chapeau')}
+${listePlan('aCorriger', corriger, m)}${listePlan('aFaire', faire, m)}${listePlan('aVerifier', verifier, m)}`;
 }
 
 /** Barre de filtres : cachée sans JavaScript (le rapport reste entièrement lisible sans). */

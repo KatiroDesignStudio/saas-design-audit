@@ -46,7 +46,7 @@ export function iconesSeules(ctx) {
   const vues = new Set();
   for (const v of ctx.vuesReference()) {
     for (const i of (v.icones ?? []).filter((x) => !x.infobulle)) {
-      const r = ctx.element(v, i.e)?.rect;
+      const r = (i.icone && ctx.element(v, i.icone)?.rect) || ctx.element(v, i.e)?.rect;
       const cle = `${i.nom}|${r?.[2]}x${r?.[3]}`;
       if (!r || !v.captures?.brute || vues.has(cle) || candidats.length >= MAX_CANDIDATS) continue;
       vues.add(cle);

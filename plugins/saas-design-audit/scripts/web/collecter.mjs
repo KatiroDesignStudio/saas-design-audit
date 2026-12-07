@@ -1,6 +1,7 @@
 // saas-design-audit : collecte de chaque page retenue et de chaque vue.
 // node collecter.mjs --audit <.audit> [--pages P001,P004] [--vues desktop,mobile,reflow] [--reprise] [--hors-ligne]
-// Sorties : web/pages/{P}/{vue}.json (scellé), {vue}.diag.json, web/brut/, web/captures/.
+// Sorties : web/pages/{P}/{vue}.json (scellé), {vue}.diag.json, web/brut/, web/captures/, et web/progression.json
+// (vues faites sur le total, réécrit après chaque vue) que suivi.mjs relaie à l'utilisateur.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -56,6 +57,11 @@ export function dejaFaite(dossierWeb, page, vue) {
   }
 }
 
+/** Avancement de la collecte, lu par suivi.mjs : etat en_cours, puis fait, incomplet ou interrompu. */
+export function ecrireProgression(dossierWeb, avancement) {
+  ecrireJson(join(dossierWeb, 'progression.json'), avancement);
+}
+
 /** Contexte commun à toutes les vues. */
 function contexte(dossier, audit, navigateur, origine, lexiques) {
   return {
@@ -69,12 +75,16 @@ function contexte(dossier, audit, navigateur, origine, lexiques) {
 /** Collecte toutes les vues demandées ; s'arrête si la session est perdue. */
 async function boucle(onglet, pages, opts, ctx) {
   const bilan = { faites: 0, reprises: 0, refusees: [], erreurs: [], instables: [], sessionPerdue: false, durees: [] };
+  const total = pages.length * opts.vues.length;
+  let vues = 0;
   for (const page of pages) {
     for (const vue of opts.vues) {
+      vues += 1;
       if (opts.reprise && dejaFaite(ctx.dossierWeb, page, vue)) {
         bilan.reprises += 1;
         continue;
       }
+      ecrireProgression(ctx.dossierWeb, { etat: 'en_cours', faites: vues - 1, total, enCours: `${page.id} ${vue}` });
       const debut = Date.now();
       const r = await collecterVue(onglet, page, vue, ctx).catch((erreur) => ({ erreur }));
       if (r.erreur) {
@@ -101,12 +111,24 @@ export async function collecter(dossier, opts, { referentiel = join(RACINE_PLUGI
   opts = { ...opts, vues: opts.vues ?? vuesDeLAudit(audit) };
   const { origine, retenues } = lirePages(dossier, opts.pages);
   const { lexiques } = chargerLexiques(referentiel);
-  const navigateur = await ouvrirNavigateur({ profil: join(dossier, 'navigateur'), langue: audit.langue ?? 'fr-FR', horsLigne: opts.horsLigne });
+  const dossierWeb = join(dossier, 'web');
+  const total = retenues.length * opts.vues.length;
+  ecrireProgression(dossierWeb, { etat: 'en_cours', faites: 0, total, enCours: null });
+  const navigateur = await ouvrirNavigateur({ profil: join(dossier, 'navigateur'), langue: audit.langue ?? 'fr-FR', horsLigne: opts.horsLigne })
+    .catch((erreur) => {
+      ecrireProgression(dossierWeb, { etat: 'interrompu', faites: 0, total, enCours: null });
+      throw erreur;
+    });
   try {
     consignerNavigateur(dossier, { chemin: navigateur.chrome.chemin, produit: navigateur.produit, majeure: navigateur.majeure });
     const onglet = await ouvrirOnglet(navigateur, { listeNoire: listeNoire(lexiques), origine });
     const bilan = await boucle(onglet, retenues, opts, contexte(dossier, audit, navigateur, origine, lexiques));
+    const faites = bilan.faites + bilan.reprises;
+    ecrireProgression(dossierWeb, { etat: bilan.erreurs.length || bilan.sessionPerdue ? 'incomplet' : 'fait', faites, total, enCours: null });
     return { ...bilan, pages: retenues.length, vues: opts.vues, bloquees: [...new Set(onglet.bloquees)].length };
+  } catch (erreur) {
+    ecrireProgression(dossierWeb, { etat: 'interrompu', faites: null, total, enCours: null });
+    throw erreur;
   } finally {
     await navigateur.fermer();
   }

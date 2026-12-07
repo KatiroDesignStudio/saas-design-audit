@@ -3,7 +3,7 @@
 
 import { pagesRetenues } from '../lib/audit.mjs';
 import { GRAVITES } from '../lib/regles.mjs';
-import { comparerConstats, construireConstats, creerContexte } from './constats.mjs';
+import { aPointsAVerifier, comparerConstats, construireConstats, creerContexte } from './constats.mjs';
 import { comparerTexte, dateFr, sansAccent } from './format.mjs';
 import { appliquerJugements } from './liens.mjs';
 import { avecAuditWeb, chiffresPresentation } from './presentation.mjs';
@@ -50,7 +50,8 @@ function perimetre(donnees, textes) {
 
 function comptes(ecarts, constats) {
   const parGravite = Object.fromEntries(GRAVITES.map((g) => [g, ecarts.filter((c) => c.gravite === g).length]));
-  return { ...parGravite, aVerifier: constats.filter((c) => c.statut === 'a-verifier').length };
+  // Constats qui ont au moins un point à vérifier, qu'ils soient aussi des écarts ou non : le même compte que le filtre.
+  return { ...parGravite, aVerifier: constats.filter(aPointsAVerifier).length };
 }
 
 function partieCode(constats) {
@@ -85,6 +86,31 @@ function parDomaine(constats, domaines) {
   }));
 }
 
+/** Statuts qui demandent une vérification à la main : la mesure ou le jugement n'a pas abouti. */
+export const STATUTS_A_REPRENDRE = Object.freeze(['non-mesurable', 'non-repondu', 'a-juger', 'indetermine']);
+
+/** Constats qui entrent dans le plan d'action : l'interface et le code, sans les alertes ni les coûts du code. */
+const dansLePlan = (c) => c.domaine !== 'alertes' && !String(c.id).startsWith('CODE-COUT-');
+
+/**
+ * Plan d'action, pour une personne qui n'est pas designer : à corriger (écarts bloquants, majeurs, mineurs),
+ * à faire (conseils), à vérifier (désaccord entre les deux passes, mesure ou jugement qui n'a pas abouti).
+ * Chaque liste est triée comme les constats (gravité, pages, occurrences, identifiant).
+ */
+export function planAction(constats) {
+  const plan = constats.filter(dansLePlan);
+  const ecarts = plan.filter((c) => c.statut === 'ecart').sort(comparerConstats);
+  const aVerifier = [
+    ...plan.filter(aPointsAVerifier).sort(comparerConstats),
+    ...plan.filter((c) => STATUTS_A_REPRENDRE.includes(c.statut)).sort((a, b) => comparerTexte(a.id, b.id)),
+  ];
+  return {
+    aCorriger: ecarts.filter((c) => c.gravite !== 'conseil'),
+    aFaire: ecarts.filter((c) => c.gravite === 'conseil'),
+    aVerifier,
+  };
+}
+
 /** Liens vers le code (jugements des candidats déjà appliqués), indexés par constat puis par numéro d'exemple (1 pour le premier). */
 function indexerLiens(liens) {
   const index = new Map();
@@ -116,7 +142,7 @@ export function construireModele(donnees, referentiel) {
     pages: new Map((donnees.pages?.pages ?? []).map((p) => [p.id, p])), listePages: donnees.pages?.pages ?? [],
     constats, ecarts, comptes: comptes(ecarts, constats.filter((c) => c.origine === 'web')),
     comptesCode: comptes(ecartsCode, constats.filter((c) => c.origine === 'code')),
-    premiers3: ecarts.slice(0, 3), premiers10: ecarts.slice(0, 10),
+    premiers3: ecarts.slice(0, 3), plan: planAction(constats),
     domaines: parDomaine(constats, DOMAINES_WEB), accessibilite: parDomaine(constats, ['accessibilite'])[0],
     code, alertes, presentation: chiffresPresentation({ donnees, pagesTotal, constats, code, liens, alertes }),
     liens: indexerLiens(liens), listeLiens: liens?.liens ?? [],

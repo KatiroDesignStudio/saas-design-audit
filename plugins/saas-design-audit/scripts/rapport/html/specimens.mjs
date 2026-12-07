@@ -46,8 +46,8 @@ function groupe(g, m, img) {
 }
 
 /** Bloc « Composants » du portrait. */
-export function rendreSpecimens(m, img) {
+export function rendreSpecimens(m, img, conclusion = '') {
   const groupes = [...(m.portrait?.composants ?? [])].sort((a, b) => comparerTexte(a.groupe, b.groupe));
-  if (!groupes.length) return '';
-  return `<div class="bloc-portrait">${titre(3, esc(m.textes.lib('composants')))}${groupes.map((g) => groupe(g, m, img)).join('\n')}</div>`;
+  if (!groupes.length && !conclusion) return '';
+  return `<div class="bloc-portrait">${titre(3, esc(m.textes.lib('composants')))}${conclusion}${groupes.map((g) => groupe(g, m, img)).join('\n')}</div>`;
 }

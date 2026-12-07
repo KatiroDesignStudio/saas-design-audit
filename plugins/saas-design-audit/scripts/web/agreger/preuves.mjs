@@ -3,11 +3,15 @@
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { agrandir, decoderPng, encoderPng, recadrer, reduire } from '../images.mjs';
+import { agrandir, decoderPng, encoderPng, recadrer, reduire, zoneUniforme } from '../images.mjs';
 import { comparerOccurrences } from './contexte.mjs';
 
 export const PREUVES_MAX = 20;
 const MARGE = 8;
+/** Écart de couleur sous lequel un extrait est tenu pour vide (aplat, bande blanche) : il ne montre rien à juger. */
+export const TOLERANCE_EXTRAIT_VIDE = 8;
+/** Extraits destinés aux agents : seuls ceux-là sont écartés s'ils sont vides (les preuves du rapport restent). */
+const DOSSIER_A_JUGER = 'captures/a-juger/';
 
 /** Ancres du mode code : balise, classes, data-*, texte, déclaration qui l'emporte pour la propriété en cause. */
 function ancres(element, propriete) {
@@ -52,7 +56,15 @@ export function extraire(image, [x, y, l, h], maxL = 600, maxH = 400, marge = MA
   return zone ? reduire(zone, maxL, maxH) : null;
 }
 
-/** Produit les extraits notés, une capture brute décodée à la fois. Renvoie le nombre d'extraits écrits. */
+/** Vrai si un extrait est d'une seule couleur, à la tolérance près : il ne montre rien. */
+export function extraitVide(extrait) {
+  return zoneUniforme(extrait, [0, 0, extrait.largeur, extrait.hauteur], TOLERANCE_EXTRAIT_VIDE).uniforme;
+}
+
+/**
+ * Produit les extraits notés, une capture brute décodée à la fois. Un extrait à juger vide n'est pas écrit.
+ * Renvoie {ecrits, vides} : nombre d'extraits écrits, chemins des extraits vides.
+ */
 export function ecrireExtraits(dossierWeb, extraits) {
   const parBrute = new Map();
   for (const [chemin, x] of extraits) {
@@ -60,6 +72,7 @@ export function ecrireExtraits(dossierWeb, extraits) {
     parBrute.set(x.brute, [...(parBrute.get(x.brute) ?? []), [chemin, x]]);
   }
   let ecrits = 0;
+  const vides = new Set();
   for (const [brute, liste] of [...parBrute.entries()].sort(([a], [b]) => (a < b ? -1 : 1))) {
     const fichier = join(dossierWeb, brute);
     if (!existsSync(fichier)) continue;
@@ -67,10 +80,14 @@ export function ecrireExtraits(dossierWeb, extraits) {
     for (const [chemin, x] of liste) {
       const extrait = extraire(image, x.rect, x.maxL ?? 600, x.maxH ?? 400, x.marge ?? MARGE);
       if (!extrait) continue;
+      if (chemin.startsWith(DOSSIER_A_JUGER) && extraitVide(extrait)) {
+        vides.add(chemin);
+        continue;
+      }
       mkdirSync(dirname(join(dossierWeb, chemin)), { recursive: true });
       writeFileSync(join(dossierWeb, chemin), encoderPng(x.agrandir ? agrandir(extrait, x.agrandir) : extrait));
       ecrits += 1;
     }
   }
-  return ecrits;
+  return { ecrits, vides };
 }

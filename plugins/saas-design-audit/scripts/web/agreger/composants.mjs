@@ -18,6 +18,14 @@ export const NOMS_PROPRIETES = Object.freeze({
 export const PROPRIETES_CSS = Object.freeze({ fs: 'font-size', fw: 'font-weight', ff: 'font-family', lh: 'line-height', c: 'color', bg: 'background-color', bw: 'border-width', bc: 'border-color', rad: 'border-radius', pad: 'padding', sh: 'box-shadow', h: 'height', tt: null });
 
 const enPx = (v) => (typeof v === 'number' ? `${v}px` : Array.isArray(v) ? v.map((x) => `${x}px`).join(' ') : String(v ?? 'aucun'));
+const SANS_UNITE = new Set(['fw']);
+
+/** Valeur lisible d'une propriété : la graisse sans unité (« 500 »), une couleur en « #0E6B50 », le reste en px. */
+export function valeurLisible(champ, v) {
+  if (SANS_UNITE.has(champ) && typeof v === 'number') return String(v);
+  if (COULEUR.has(champ) && typeof v === 'string' && /^[0-9a-f]{6}([0-9a-f]{2})?$/i.test(v)) return `#${v.toUpperCase()}`;
+  return enPx(v);
+}
 
 /** Vecteur normalisé : couleurs remplacées par le représentant de leur groupe ΔE. */
 function normaliser(v, representant) {
@@ -30,7 +38,7 @@ export function differences(a, b) {
   return CHAMPS.filter((c) => {
     if (c === 'h') return Math.abs(a.h - b.h) > 1;
     return jsonCanonique(a[c]) !== jsonCanonique(b[c]);
-  }).map((c) => ({ propriete: c, valeur: enPx(a[c]), reference: enPx(b[c]) }));
+  }).map((c) => ({ propriete: c, valeur: valeurLisible(c, a[c]), reference: valeurLisible(c, b[c]) }));
 }
 
 /** Catégorie d'une classe face à une référence. */

@@ -67,10 +67,6 @@
       "type": "interface"
     },
     {
-      "terme": "contact",
-      "type": "interface"
-    },
-    {
       "terme": "about",
       "type": "interface"
     },
@@ -124,10 +120,6 @@
     },
     {
       "terme": "filter",
-      "type": "interface"
-    },
-    {
-      "terme": "sort",
       "type": "interface"
     },
     {
@@ -199,15 +191,7 @@
       "type": "interface"
     },
     {
-      "terme": "stop",
-      "type": "interface"
-    },
-    {
       "terme": "play",
-      "type": "interface"
-    },
-    {
-      "terme": "pause",
       "type": "interface"
     },
     {
@@ -228,14 +212,6 @@
     },
     {
       "terme": "print",
-      "type": "interface"
-    },
-    {
-      "terme": "export",
-      "type": "interface"
-    },
-    {
-      "terme": "import",
       "type": "interface"
     },
     {

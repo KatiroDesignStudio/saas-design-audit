@@ -667,7 +667,7 @@
       "stabilite": "styles",
       "actif": true,
       "calibre": true,
-      "conditions": null,
+      "conditions": {"plateforme": ["web"]},
       "seuils": {
         "unite": "pages",
         "sens": "plus-est-pire",

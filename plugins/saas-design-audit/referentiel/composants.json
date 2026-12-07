@@ -64,7 +64,8 @@
         "titre": "Des composants presque pareils se côtoient",
         "valeur": "{valeur} paires de composants presque pareils",
         "pourquoi": "Deux versions d'un même composant, à un ou deux détails près, obligent à maintenir deux choses et brouillent l'interface.",
-        "queFaire": "Fusionnez chaque paire dans la version de référence et supprimez la variante."
+        "queFaire": "Fusionnez chaque paire dans la version de référence et supprimez la variante.",
+        "enOrdre": "Aucun composant presque pareil à un autre n'a été confirmé."
       },
       "sources": [
         {
@@ -103,7 +104,8 @@
         "titre": "L'action principale change d'apparence selon les écrans",
         "valeur": "{valeur} styles différents pour l'action principale",
         "pourquoi": "Quand l'action principale change d'aspect, l'utilisateur ne sait plus quel bouton compte.",
-        "queFaire": "Donnez un style unique au bouton d'action principale et utilisez-le sur tous les écrans."
+        "queFaire": "Donnez un style unique au bouton d'action principale et utilisez-le sur tous les écrans.",
+        "enOrdre": "L'action principale garde la même apparence d'un écran à l'autre."
       },
       "sources": [
         {

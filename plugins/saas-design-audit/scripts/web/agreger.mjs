@@ -56,9 +56,10 @@ export async function agreger(dossier, { referentiel = join(RACINE_PLUGIN, 'refe
   const composants = inventaireComposants(ctx);
   ecrireJson(join(dossierWeb, 'portrait.json'), portrait(ctx, { composants }));
   ecrireJson(join(dossierWeb, 'portrait.diag.json'), fiabiliteMachine(ctx, navigateur));
-  const aJuger = fichiersAJuger(ctx, regles, resultats);
   mkdirSync(join(dossierWeb, 'captures'), { recursive: true });
-  const extraits = ecrireExtraits(dossierWeb, ctx.extraits);
+  // Extraits d'abord : un candidat dont une image est vide n'est pas envoyé aux agents.
+  const { ecrits: extraits, vides } = ecrireExtraits(dossierWeb, ctx.extraits);
+  const aJuger = fichiersAJuger(ctx, regles, resultats, vides);
   const planchesFaites = planches && ctx.planches.length ? await produirePlanches(dossier, ctx.planches) : { faites: 0, echecs: [] };
   return { resultats, invalides, manquantes, aJuger, extraits, planches: planchesFaites, planchesDemandees: ctx.planches, erreurs: ctx.erreurs, pages: pages.length, vues: vues.length };
 }
@@ -68,13 +69,16 @@ export function aJugerParAgent(bilan) {
   const parAgent = {};
   const candidats = {};
   const retires = {};
-  for (const [regle, { agent, candidats: n, retires: r }] of Object.entries(bilan).sort(([a], [b]) => (a < b ? -1 : 1))) {
+  const vides = {};
+  for (const [regle, { agent, candidats: n, retires: r, vides: v }] of Object.entries(bilan).sort(([a], [b]) => (a < b ? -1 : 1))) {
     const chemin = `web/a-juger/${regle}.json`;
-    if (agent) parAgent[agent] = [...(parAgent[agent] ?? []), chemin];
+    // Un fichier sans candidat (tous écartés pour image vide) n'est confié à aucun agent.
+    if (agent && n > 0) parAgent[agent] = [...(parAgent[agent] ?? []), chemin];
     candidats[regle] = n;
     if (r) retires[regle] = r;
+    if (v) vides[regle] = v;
   }
-  return { parAgent, candidats, ...(Object.keys(retires).length ? { retires } : {}) };
+  return { parAgent, candidats, ...(Object.keys(retires).length ? { retires } : {}), ...(Object.keys(vides).length ? { vides } : {}) };
 }
 
 function resume(r) {
