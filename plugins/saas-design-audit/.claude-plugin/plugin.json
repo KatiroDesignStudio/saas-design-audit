@@ -1,6 +1,6 @@
 {
   "name": "saas-design-audit",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Audit UX/UI d'un outil en ligne et de son code, avec un rapport HTML local. Mode web (saas-design-audit:web) par l'agent Genchi (UX/UI Audit Lead) de Katiro Studio : cohérence visuelle, composants presque pareils, rédaction, ergonomie, accessibilité RGAA (une aide, pas un audit de conformité). Mode code (saas-design-audit:code) par l'agent Kaizen (Front-end Audit Lead) de Katiro Studio : cause de chaque écart dans le dépôt, valeurs en dur, composants recopiés, thème, coût d'un changement. Mesures par scripts fournis, mêmes résultats d'un ordinateur à l'autre. Agents : Gemba, Mura, Muri, Pokayoke, Muda et Jidoka, de Katiro Studio",
   "author": {
     "name": "Katiro Studio"

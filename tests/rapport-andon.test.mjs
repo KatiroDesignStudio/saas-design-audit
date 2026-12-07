@@ -54,6 +54,30 @@ test('le rapport est un seul fichier HTML écrit à côté de .audit/, et le ré
   assert.ok(premier.html.includes('Genchi (UX/UI Audit Lead), Kaizen (Front-end Audit Lead)'), 'pied du rapport : l\'équipe de l\'audit web et du code');
 });
 
+test('écrans détaillés : périmètre et chiffres le disent ; sans code, l\'avertissement est en tête', () => {
+  const { dossier, audit } = copierExemple();
+  try {
+    const fichier = join(audit, 'web', 'portrait.json');
+    const portrait = JSON.parse(readFileSync(fichier, 'utf8'));
+    writeFileSync(fichier, `${JSON.stringify(sceller({ ...portrait, pages: { ...portrait.pages, detaillees: 3 } }))}\n`);
+    rmSync(join(audit, 'code'), { recursive: true, force: true });
+    rmSync(join(audit, 'verdicts.json'));
+    const sortie = lancer(audit);
+    assert.equal(sortie.status, 0, sortie.stderr);
+    const resume = JSON.parse(sortie.stdout);
+    assert.equal(resume.perimetre.detaillees, 3);
+    assert.equal(resume.sansCode, true);
+    const html = readFileSync(join(dossier, NOM), 'utf8');
+    assert.match(html, /3 écrans audités en détail, 4 pages relevées pour la cohérence/);
+    assert.match(html, /pages relevées pour la cohérence/);
+    assert.match(html, /encart-sans-code/);
+    assert.equal(JSON.parse(premier.sortie.stdout).sansCode, false, 'avec le code, pas d\'avertissement');
+    assert.ok(!premier.html.includes('class="encart encart-sans-code"'));
+  } finally {
+    rmSync(dossier, { recursive: true, force: true });
+  }
+});
+
 test('aucune ressource externe : seuls des liens <a href> sortent du fichier', () => {
   const html = sansImages(premier.html);
   assert.doesNotMatch(html, /<link\b/i);
@@ -280,8 +304,8 @@ test('le résumé d\'Andon porte les chiffres de la présentation, et les skills
   assert.equal(sortie.status, 0, sortie.stderr);
   assert.ok(sortie.stdout.trim().split('\n').length <= 40);
   const r = JSON.parse(sortie.stdout);
-  assert.deepEqual(r.perimetre, { pages: 4, vues: ['desktop', 'mobile'], connexion: 'compte-test' });
-  assert.deepEqual(r.portrait, { pagesAuditees: 4, couleurs: 15, presquePareilles: 2, taillesTexte: 7, variantesBouton: 4 });
+  assert.deepEqual(r.perimetre, { pages: 4, detaillees: 4, vues: ['desktop', 'mobile'], connexion: 'compte-test' });
+  assert.deepEqual(r.portrait, { pagesAuditees: 4, ecransDetailles: 4, couleurs: 15, presquePareilles: 2, taillesTexte: 7, variantesBouton: 4 });
   assert.deepEqual(r.vuesInstables, { nombre: 1, liste: ['P002/mobile'] });
   assert.equal(r.ecrituresBloquees, 2);
   assert.deepEqual(r.pile, { cadriciel: 'react', tailwind: 3, shadcn: true, generateur: 'lovable', couverture: 'complet' });

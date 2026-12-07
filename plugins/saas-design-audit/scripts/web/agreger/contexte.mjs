@@ -47,7 +47,8 @@ export function comparerOccurrences(a, b) {
  * Contexte partagé par toutes les règles.
  * vuesOk(nom) : vues mesurées d'un nom ; vuesReference() : celles de la vue de référence (desktop, sinon mobile
  * pour l'audit d'une application mobile) ; principales() : une vue par page (desktop, sinon mobile) ;
- * element(vue, e) : description d'un élément cité.
+ * element(vue, e) : description d'un élément cité ; atteignable(vue) : la vue sans les composants et liens que Chrome
+ * écarte de l'arbre d'accessibilité (inert, aria-hidden : derrière une feuille ouverte, par exemple).
  */
 export function creerContexte({ dossierWeb, pages, vues, audit = {}, lexiques = {} }) {
   const ok = vues.filter((v) => v.etat?.statut === 'ok');
@@ -63,8 +64,15 @@ export function creerContexte({ dossierWeb, pages, vues, audit = {}, lexiques = 
     vuesReference: () => ok.filter((v) => v.vue === reference),
     principales: () => principales,
     element: (vue, e) => elements.get(`${vue.page}/${vue.vue}`)?.get(e) ?? null,
+    atteignable: (vue) => atteignable(vue, elements.get(`${vue.page}/${vue.vue}`)),
     memo: new Map(),
   };
+}
+
+/** Copie d'une vue sans les composants et liens hors de l'arbre d'accessibilité : l'utilisateur ne peut pas les atteindre. */
+export function atteignable(vue, elements) {
+  const garde = (x) => !elements?.get(x.e)?.horsArbre;
+  return { ...vue, composants: (vue.composants ?? []).filter(garde), liens: (vue.liens ?? []).filter(garde) };
 }
 
 /** Calcule une valeur une seule fois par agrégation. */

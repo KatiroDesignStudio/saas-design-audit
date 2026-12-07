@@ -91,6 +91,8 @@ function ecartsPage(page, origine, vus) {
   else if (origine && new URL(page.url).origin !== origine) ecarts.push(`${page.id} : url hors de l'origine ${origine}`);
   if (!estTexte(page.gabarit)) ecarts.push(`${page.id} : gabarit manquant`);
   if (typeof page.retenue !== 'boolean') ecarts.push(`${page.id} : retenue vaut true ou false`);
+  if (page.detail !== undefined && typeof page.detail !== 'boolean') ecarts.push(`${page.id} : detail vaut true ou false`);
+  if (page.detail === true && page.retenue === false) ecarts.push(`${page.id} : une page détaillée est retenue`);
   return ecarts;
 }
 

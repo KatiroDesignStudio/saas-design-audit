@@ -3,7 +3,7 @@
 // (recadrages) ou ctx.planches (premier écran flou à cadres).
 
 import { normaliserTexte, synonymes } from '../lexiques.mjs';
-import { blocsEtatsVides, cadreSansCoupure, champVoisin, titreVoisin, union } from './voisinage.mjs';
+import { blocsEtatsVides, cadreSansCoupure, champVoisin, rectTitreSection, titreVoisin, union } from './voisinage.mjs';
 
 export { hierRegard } from './regard.mjs';
 
@@ -20,15 +20,17 @@ const contenu = (a, b) => b[0] >= a[0] - 1 && b[1] >= a[1] - 1 && b[0] + b[2] <=
 
 /**
  * ERG-ETAT-VIDE : un candidat par bloc d'état vide (zones qui se touchent réunies : tableau vide et message dessous),
- * recadré sur le bloc entier, marge comprise, sans couper un texte ; Q3 (bouton ou lien dans le cadre) vérifiée par le script.
+ * recadré sur le bloc entier et le titre de sa section, marge comprise, sans couper un texte ; Q3 (bouton ou lien
+ * atteignable dans le cadre) vérifiée par le script.
  */
 export function etatsVides(ctx) {
   const candidats = [];
-  for (const v of ctx.principales()) {
+  for (const v of ctx.principales().map((x) => ctx.atteignable(x))) {
     for (const bloc of blocsEtatsVides(ctx, v)) {
       if (!v.captures?.brute || candidats.length >= MAX_CANDIDATS) continue;
-      const cadre = cadreSansCoupure(ctx, v, bloc.rect);
-      const actions = [...(v.composants ?? []).map((c) => c.e), ...(v.liens ?? []).map((l) => l.e)];
+      const titre = rectTitreSection(ctx, v, bloc.e);
+      const cadre = cadreSansCoupure(ctx, v, titre ? union(bloc.rect, titre) : bloc.rect);
+      const actions = [...v.composants.map((c) => c.e), ...v.liens.map((l) => l.e)];
       const q3 = actions.some((e) => { const r = ctx.element(v, e)?.rect; return r && contenu(cadre, r); });
       const image = `captures/a-juger/ERG-ETAT-VIDE-${v.page}-${v.vue}-${bloc.e}.png`;
       ctx.extraits.set(image, { rect: cadre, brute: v.captures.brute, maxL: 800, maxH: 600, marge: 0 });

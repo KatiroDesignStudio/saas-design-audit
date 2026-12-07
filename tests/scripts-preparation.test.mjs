@@ -8,10 +8,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { composerAudit, completerGitignore, dateDuJour, preparer } from '../plugins/saas-design-audit/scripts/preparer.mjs';
-import { choisir, depuisListe, dureeEstimee } from '../plugins/saas-design-audit/scripts/web/choisir.mjs';
+import { choisir, depuisListe, detailler, dureeEstimee } from '../plugins/saas-design-audit/scripts/web/choisir.mjs';
+import { apercus } from '../plugins/saas-design-audit/scripts/web/apercus.mjs';
 import { nettoyer } from '../plugins/saas-design-audit/scripts/nettoyer.mjs';
-import { primaireDuPortrait, vueReference, vuesDeLAudit } from '../plugins/saas-design-audit/scripts/lib/audit.mjs';
-import { controlerAudit } from '../plugins/saas-design-audit/scripts/lib/formats.mjs';
+import { estDetaillee, primaireDuPortrait, vueReference, vuesDeLAudit } from '../plugins/saas-design-audit/scripts/lib/audit.mjs';
+import { controlerAudit, controlerPages } from '../plugins/saas-design-audit/scripts/lib/formats.mjs';
 import { ecrireJson, sceller } from '../plugins/saas-design-audit/scripts/lib/commun.mjs';
 import { creerContexte } from '../plugins/saas-design-audit/scripts/web/agreger/contexte.mjs';
 import { actionPrincipaleProduit } from '../plugins/saas-design-audit/scripts/web/agreger/portrait.mjs';
@@ -102,12 +103,49 @@ function avecProposition() {
 test('choisir retire les pages nommées de la proposition et estime la durée', () => {
   const audit = avecProposition();
   const resume = choisir(audit, { retirer: 'P003' });
-  assert.deepEqual(resume, { ecrit: 'web/pages.json', retenues: 2, retirees: 1, dureeMinutes: 1 });
+  assert.deepEqual(resume, { ecrit: 'web/pages.json', retenues: 2, retirees: 1, detaillees: ['P001', 'P002'], coherence: 0, dureeMinutes: 1 });
   const pages = JSON.parse(readFileSync(join(audit, 'web', 'pages.json'), 'utf8')).pages;
   assert.deepEqual(pages.map((p) => p.retenue), [true, true, false]);
   assert.throws(() => choisir(audit, { retirer: 'P009' }), /P009/);
   assert.equal(dureeEstimee(0), 1);
   assert.equal(dureeEstimee(13), 3);
+});
+
+test('choisir --detail : les écrans détaillés parmi les retenus, les autres pour la cohérence', () => {
+  const audit = avecProposition();
+  const resume = choisir(audit, { retirer: 'P003', detail: 'P002' });
+  assert.deepEqual(resume.detaillees, ['P002']);
+  assert.equal(resume.coherence, 1);
+  assert.equal(resume.dureeMinutes, 1, 'toutes les pages retenues sont collectées');
+  const pages = JSON.parse(readFileSync(join(audit, 'web', 'pages.json'), 'utf8')).pages;
+  assert.deepEqual(pages.map((p) => [p.id, p.retenue, p.detail]), [['P001', true, false], ['P002', true, true], ['P003', false, undefined]]);
+  assert.deepEqual(pages.filter(estDetaillee).map((p) => p.id), ['P002']);
+  assert.throws(() => choisir(audit, { retirer: 'P003', detail: 'P003' }), /absent ou retiré : P003/);
+  assert.throws(() => detailler(PROPOSITION, []), /de 1 à 5/);
+  assert.throws(() => detailler(PROPOSITION, ['P001', 'P002', 'P003', 'P004', 'P005', 'P006']), /de 1 à 5/);
+});
+
+test('pages.json : detail est un booléen, et une page détaillée est retenue', () => {
+  const avec = (page) => JSON.stringify({ ...PROPOSITION, pages: [PROPOSITION.pages[0], { ...PROPOSITION.pages[1], ...page }] });
+  assert.equal(controlerPages(avec({ detail: true })), null);
+  assert.match(controlerPages(avec({ detail: 'oui' })), /detail vaut true ou false/);
+  assert.match(controlerPages(avec({ detail: true, retenue: false })), /une page détaillée est retenue/);
+  assert.equal(estDetaillee({ retenue: true }), true, 'sans détail marqué, toute page retenue est détaillée');
+  assert.equal(estDetaillee({ retenue: true, detail: false }), false);
+});
+
+test('apercus : les écrans détaillés et leur capture, sans rien écrire', () => {
+  const audit = avecProposition();
+  choisir(audit, { detail: 'P001,P003' });
+  mkdirSync(join(audit, 'web', 'pages', 'P001'), { recursive: true });
+  mkdirSync(join(audit, 'web', 'captures', 'ecrans'), { recursive: true });
+  writeFileSync(join(audit, 'web', 'captures', 'ecrans', 'P001-desktop.webp'), 'image');
+  ecrireJson(join(audit, 'web', 'pages', 'P001', 'desktop.json'), sceller({ version: 1, document: { titre: 'Accueil' }, captures: { rapport: 'captures/ecrans/P001-desktop.webp' } }));
+  const r = apercus(audit);
+  assert.equal(r.vue, 'desktop');
+  assert.equal(r.coherence, 1);
+  assert.deepEqual(r.ecrans.map((e) => [e.id, e.titre, e.capture?.endsWith('P001-desktop.webp') ?? null]), [['P001', 'Accueil', true], ['P003', null, null]]);
+  assert.deepEqual(r.manquants, ['P003']);
 });
 
 test('choisir --liste : même origine, hors liste interdite, identifiants dans l\'ordre octet', () => {

@@ -36,7 +36,7 @@ export function resumer(m, rendu, chemin) {
   const champs = {
     rapport: chemin, octets: Buffer.byteLength(rendu.html), images: rendu.images.emises, imagesLimitees: rendu.limite,
     perimetre: p.perimetre, portrait: p.portrait, vuesInstables: p.vuesInstables, ecrituresBloquees: p.ecrituresBloquees,
-    comptes: m.comptes, premiers,
+    comptes: m.comptes, premiers, sansCode: Boolean(p.perimetre && !m.code),
     comptesCode: m.code ? m.comptesCode : null, pile: p.pile, couts: p.couts, partReliee: p.partReliee,
     recopiesConfirmees: p.recopiesConfirmees, causesRetrouvees: p.causesRetrouvees, alertes: p.alertes,
     manquants: m.nonVerifie.manquants, reglesInconnues: m.inconnues.slice(0, 10),

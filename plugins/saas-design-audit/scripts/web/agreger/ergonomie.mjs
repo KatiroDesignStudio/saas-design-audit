@@ -117,7 +117,7 @@ export function interligne(ctx, regle) {
 // ---------- actions ----------
 
 const VUES_ACTION = ['desktop', 'mobile'];
-const vuesAction = (ctx) => VUES_ACTION.flatMap((n) => ctx.vuesOk(n));
+const vuesAction = (ctx) => VUES_ACTION.flatMap((n) => ctx.vuesOk(n)).map((v) => ctx.atteignable(v));
 
 /** ERG-ACTION-OCCULTEE : contrôle du premier écran couvert par un élément fixe ; 2 si c'est l'action principale. */
 export function actionOccultee(ctx) {

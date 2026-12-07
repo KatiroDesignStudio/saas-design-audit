@@ -86,7 +86,7 @@ export function cadresRegard(ctx, v) {
 /** ERG-HIER-REGARD : premier écran de la vue de référence flouté (8 px), réduit à 720 px au plus, cadres T, P, 1 à 4. */
 export function hierRegard(ctx) {
   const candidats = [];
-  for (const v of ctx.vuesReference()) {
+  for (const v of ctx.vuesReference().map((x) => ctx.atteignable(x))) {
     const cadres = cadresRegard(ctx, v);
     if (!cadres.some((c) => c.lettre === 'T' || c.lettre === 'P') || !v.captures?.brute) continue;
     const chemin = `captures/a-juger/ERG-HIER-REGARD-${v.page}-${v.vue}.webp`;

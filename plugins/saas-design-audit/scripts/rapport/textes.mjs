@@ -3,11 +3,12 @@
 //
 // Clés de referentiel/textes.json lues par Andon (toutes facultatives : une clé absente est omise
 // et listée dans la section Méthode) :
-//   rapport.titre ({site}), rapport.perimetre ({pages}, {vues}, {connexion})
+//   rapport.titre ({site}), rapport.perimetre ({pages}, {vues}, {connexion}),
+//   rapport.perimetreDetail ({detaillees}, {pages}, {vues}, {connexion}), avertissements.sansCode
 //   connexion.aucune, connexion.compte-test
 //   avertissements.accessibilite ({criteres}), avertissements.couts, avertissements.budgetImages ({images}),
 //   avertissements.fichierManquant ({fichier}), avertissements.regleInconnue ({id}), avertissements.aVerifier
-//   encarts.portrait, encarts.quasiDoublon, encarts.defautNavigateur, encarts.tokenUnique, encarts.alertes,
+//   encarts.portrait, encarts.composants, encarts.quasiDoublon, encarts.defautNavigateur, encarts.tokenUnique, encarts.alertes,
 //   encarts.fiabilite, encarts.ecrituresBloquees ({n}), encarts.nonVerifie, encarts.horsV1, encarts.aucunEcart, encarts.causeNonRetrouvee,
 //   plan.{chapeau,aucun,a-verifier,non-mesurable,indetermine,a-juger,non-repondu} (plan d'action)
 //   encarts.methode.{mesure,deduit,juge}, encarts.liens.{certain,probable,candidat}
@@ -41,7 +42,9 @@ export const LIBELLES = Object.freeze({
   horsEchelle: 'hors échelle', surBase: 'sur la base', base: 'Base', specimen: 'Aa',
   quasiDoublons: 'Couleurs presque pareilles', neutres: 'Neutres', teintes: 'Teintes',
   couleursDistinctes: 'couleurs', presquePareilles: 'presque pareilles', taillesTexte: 'tailles de texte',
-  variantesBouton: 'variantes de bouton', pagesAuditees: 'pages auditées',
+  variantesBouton: 'styles de bouton', pagesAuditees: 'pages auditées', ecransDetailles: 'écrans audités en détail',
+  pagesRelevees: 'pages relevées pour la cohérence',
+  naturePlein: 'plein', natureBordure: 'à bordure', natureFondClair: 'sur fond clair', natureTexte: 'texte', natureIcone: 'à icône seule', comme: 'comme',
   filtrer: 'Filtrer les constats', gravite: 'Gravité', domaine: 'Domaine', toutes: 'Toutes', tous: 'Tous',
   constatsAffiches: 'constats affichés', couts: "Coût d'un changement", fichiers: 'Fichiers concernés',
   autresCode: 'Autres constats du code', liens: 'Liens vers le code', alertes: 'Alertes',

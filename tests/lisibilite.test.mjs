@@ -7,7 +7,9 @@ import assert from 'node:assert/strict';
 import { planAction } from '../plugins/saas-design-audit/scripts/rapport/modele.mjs';
 import { conclusions, exempleLisible, regle } from '../plugins/saas-design-audit/scripts/rapport/html/portrait.mjs';
 import { creerTextes } from '../plugins/saas-design-audit/scripts/rapport/textes.mjs';
-import { valeurLisible } from '../plugins/saas-design-audit/scripts/web/agreger/composants.mjs';
+import { libelleFrequent, natureFamille, valeurLisible } from '../plugins/saas-design-audit/scripts/web/agreger/composants.mjs';
+import { nomFamille } from '../plugins/saas-design-audit/scripts/rapport/html/specimens.mjs';
+import { STYLE as CSS } from '../plugins/saas-design-audit/scripts/rapport/html/style.mjs';
 import { choisirVaries, familleDe, familleUrl, indiceSuivant, regrouper } from '../plugins/saas-design-audit/scripts/web/gabarits.mjs';
 import { rendrePage, URL_KATIRO, URL_PLUGIN } from '../plugins/saas-design-audit/scripts/rapport/html/page.mjs';
 
@@ -114,4 +116,37 @@ test('le sommaire porte un encart qui nomme le plugin, avec le lien GitHub et le
   assert.match(sommaire, /class="outil">Audit réalisé avec saas-design-audit, le plugin d(&#39;|')audit UX\/UI de Katiro Studio pour Claude Code\./);
   assert.ok(sommaire.includes(`href="${URL_PLUGIN}"`));
   assert.ok(sommaire.includes(`href="${URL_KATIRO}"`));
+});
+
+// ---------- test 3 : plan d'action, planches, familles de boutons ----------
+
+test('un constat ouvert depuis le plan d\'action n\'arrive pas sous la barre de filtres', () => {
+  assert.match(CSS, /\.constat\{[^}]*scroll-margin-top:var\(--hauteur-filtres/);
+  assert.match(CSS, /\.filtres\{[^}]*background:#fff/, 'barre opaque : le texte dessous ne transparaît pas');
+  const html = rendrePage({ titreDocument: 't', titreH1: 't', meta: '', sections: [], textes: creerTextes(TEXTES_RAPPORT) });
+  assert.match(html, /--hauteur-filtres/, 'le script donne la hauteur réelle de la barre');
+});
+
+test('les planches de spécimens passent à la ligne au lieu de cacher des styles hors de l\'écran', () => {
+  const regle = CSS.match(/\.planche\{[^}]*\}/)[0];
+  assert.match(regle, /flex-wrap:wrap/);
+  assert.doesNotMatch(regle, /overflow-x/);
+});
+
+test('une famille de boutons se nomme par sa forme et son libellé le plus fréquent', () => {
+  const plein = { bg: '0E6B50', bw: 0 };
+  assert.equal(natureFamille('bouton', plein, ['Continuer']), 'plein');
+  assert.equal(natureFamille('bouton', { bg: 'FFFFFF', bw: 1 }, ['Importer un fichier']), 'bordure');
+  assert.equal(natureFamille('bouton', { bg: 'F3F1E9', bw: 0 }, ['Filtres']), 'fond-clair');
+  assert.equal(natureFamille('bouton', { bg: null, bw: 0 }, ['Annuler']), 'texte');
+  assert.equal(natureFamille('bouton', plein, ['', '  ']), 'icone');
+  assert.equal(natureFamille('champ', plein, ['x']), null);
+  assert.equal(libelleFrequent(['Continuer', 'Valider', 'Continuer']), 'Continuer');
+  assert.equal(libelleFrequent(['']), null);
+  assert.ok(libelleFrequent(['Un libellé bien trop long pour tenir dans un titre']).length <= 30);
+  const m = { textes: creerTextes(TEXTES_RAPPORT) };
+  assert.equal(nomFamille({ type: 'bouton', nature: 'plein', exemple: 'Continuer' }, m), 'Bouton plein, comme « Continuer »');
+  assert.equal(nomFamille({ type: 'champ', nature: null, exemple: null }, m), 'Champ');
+  assert.match(m.textes.t('encarts.portrait'), /état des lieux/);
+  assert.ok(m.textes.t('encarts.composants'), 'le bloc Composants dit comment les familles sont rangées');
 });

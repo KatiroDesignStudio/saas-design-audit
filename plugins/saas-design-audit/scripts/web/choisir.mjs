@@ -2,8 +2,10 @@
 // saas-design-audit : écrit web/pages.json à partir de la proposition de la découverte (web/pages-proposees.json),
 // sans relancer le navigateur. Le modèle ne recopie plus la liste : il donne les numéros à retirer.
 //
-// Usage : node choisir.mjs --audit .audit [--retirer P003,P007]     (proposition, moins les pages retirées)
-//         node choisir.mjs --audit .audit --liste <url1>,<url2>     (liste donnée par l'utilisateur)
+// Usage : node choisir.mjs --audit .audit [--retirer P003,P007] [--detail P004,P009,P013]
+//           (proposition, moins les pages retirées ; --detail : les 1 à 5 écrans audités en détail, les autres
+//           retenus servent seulement à la cohérence entre écrans)
+//         node choisir.mjs --audit .audit --liste <url1>,<url2>     (liste donnée par l'utilisateur, toute détaillée)
 // Une adresse de la liste hors de l'origine, ou de la liste interdite, est écartée et nommée dans le résumé.
 // Sortie : résumé JSON (pages retenues, retirées, écartées, durée estimée de la collecte). Codes : 0, 1, 2.
 
@@ -21,6 +23,19 @@ import { chargerLexiques, listeNoire } from './lexiques.mjs';
 export const SECONDES_PAR_PAGE = 10;
 
 const separer = (texte) => String(texte).split(',').map((x) => x.trim()).filter(Boolean);
+
+/** Écrans audités en détail : 5 au plus (3 recommandés). */
+export const DETAIL_MAX = 5;
+
+/** Marque les pages détaillées parmi les retenues ; erreur d'usage si la liste est vide, trop longue ou fausse. */
+export function detailler(contenu, ids) {
+  if (ids.length === 0 || ids.length > DETAIL_MAX) throw erreurUsage(`--detail : de 1 à ${DETAIL_MAX} identifiants.`);
+  const retenues = new Set(contenu.pages.filter((p) => p.retenue).map((p) => p.id));
+  const horsListe = ids.filter((id) => !retenues.has(id));
+  if (horsListe.length) throw erreurUsage(`--detail : identifiant absent ou retiré : ${horsListe.join(', ')}.`);
+  const detail = new Set(ids);
+  return { ...contenu, pages: contenu.pages.map((p) => (p.retenue ? { ...p, detail: detail.has(p.id) } : p)) };
+}
 
 /** Durée estimée de la collecte : pages × 10 s, arrondie à la minute supérieure (1 au moins). */
 export const dureeEstimee = (pages) => Math.max(1, Math.ceil((pages * SECONDES_PAR_PAGE) / 60));
@@ -66,12 +81,14 @@ export function choisir(dossier, options, { referentiel = join(RACINE_PLUGIN, 'r
     const ids = typeof options.retirer === 'string' ? separer(options.retirer) : [];
     contenu = retirer(lireJson(fichierProposition), ids);
   }
+  if (typeof options.detail === 'string') contenu = detailler(contenu, separer(options.detail));
   const erreur = controlerPages(JSON.stringify(contenu));
   if (erreur) throw Object.assign(new Error(erreur), { ecartees });
   ecrireJson(join(dossier, 'web', 'pages.json'), contenu);
   const retenues = contenu.pages.filter((p) => p.retenue).length;
+  const detaillees = contenu.pages.filter((p) => p.retenue && p.detail !== false).map((p) => p.id);
   return {
-    ecrit: 'web/pages.json', retenues, retirees: contenu.pages.length - retenues,
+    ecrit: 'web/pages.json', retenues, retirees: contenu.pages.length - retenues, detaillees, coherence: retenues - detaillees.length,
     ...(ecartees.length ? { ecartees } : {}), dureeMinutes: dureeEstimee(retenues),
   };
 }

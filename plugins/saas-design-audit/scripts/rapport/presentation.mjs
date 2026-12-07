@@ -14,10 +14,10 @@ const nomVue = (v) => (typeof v === 'string' ? v : [v?.page, v?.vue].filter(Bool
 /** Vrai si l'audit web a tourné (portrait ou pages) ; faux pour un audit du code seul. */
 export const avecAuditWeb = (donnees) => Boolean(donnees.portrait || donnees.pages);
 
-/** Périmètre : pages auditées, vues, connexion ; null pour un audit du code seul. */
+/** Périmètre : pages relevées, écrans détaillés, vues, connexion ; null pour un audit du code seul. */
 function perimetre(donnees, pagesTotal) {
   if (!avecAuditWeb(donnees)) return null;
-  return { pages: pagesTotal, vues: donnees.portrait?.pages?.vues ?? ['desktop'], connexion: donnees.audit.connexion ?? 'aucune' };
+  return { pages: pagesTotal, detaillees: donnees.portrait?.pages?.detaillees ?? pagesTotal, vues: donnees.portrait?.pages?.vues ?? ['desktop'], connexion: donnees.audit.connexion ?? 'aucune' };
 }
 
 /** Portrait en chiffres ; null sans audit web. */
@@ -25,7 +25,7 @@ function portrait(p) {
   if (!p) return null;
   const boutons = (p.composants ?? []).filter((g) => g.type === 'bouton').reduce((n, g) => n + (g.classes?.length ?? 0), 0);
   return {
-    pagesAuditees: p.pages?.auditees ?? 0, couleurs: p.couleurs?.distinctes ?? 0, presquePareilles: p.couleurs?.presquePareilles ?? 0,
+    pagesAuditees: p.pages?.auditees ?? 0, ecransDetailles: p.pages?.detaillees ?? p.pages?.auditees ?? 0, couleurs: p.couleurs?.distinctes ?? 0, presquePareilles: p.couleurs?.presquePareilles ?? 0,
     taillesTexte: p.typo?.tailles?.length ?? 0, variantesBouton: boutons,
   };
 }

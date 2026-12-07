@@ -38,11 +38,14 @@ export function identifiantSite(site) {
   return sansAccent(site?.nom).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'site';
 }
 
+/** Périmètre en une phrase ; avec des écrans détaillés parmi les pages relevées, la phrase le dit. */
 function perimetre(donnees, textes) {
   if (!avecAuditWeb(donnees)) return null;
   const vues = donnees.portrait?.pages?.vues ?? ['desktop'];
-  return textes.t('rapport.perimetre', {
-    pages: donnees.portrait?.pages?.auditees ?? pagesRetenues(donnees.pages).length,
+  const pages = donnees.portrait?.pages?.auditees ?? pagesRetenues(donnees.pages).length;
+  const detaillees = donnees.portrait?.pages?.detaillees ?? pages;
+  return textes.t(detaillees < pages ? 'rapport.perimetreDetail' : 'rapport.perimetre', {
+    pages, detaillees,
     vues: listeFrancaise(vues.map((v) => textes.voc('vues', v))),
     connexion: textes.t(`connexion.${donnees.audit.connexion ?? 'aucune'}`) ?? '',
   });

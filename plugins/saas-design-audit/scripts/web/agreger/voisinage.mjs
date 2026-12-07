@@ -6,6 +6,7 @@ import { chevauche } from './regard.mjs';
 
 const ECART_ZONES = 24;
 const DISTANCE_CHAMP = 120;
+const DISTANCE_TITRE = 160;
 
 export const union = (a, b) => {
   const x = Math.min(a[0], b[0]);
@@ -66,19 +67,36 @@ const profondeurCommune = (a, b) => {
   return n;
 };
 
-/** Titre de section ou de carte d'un élément : titre placé au-dessus, du conteneur le plus proche, puis le plus proche. */
-export function titreVoisin(ctx, v, e) {
+/** Titres placés au-dessus d'un élément, du conteneur le plus proche, puis du plus proche : {texte, rect, rang, distance}. */
+function titresAuDessus(ctx, v, e) {
   const el = ctx.element(v, e);
-  if (!el?.rect) return null;
-  const candidats = (v.titres ?? []).filter((t) => !t.masque && t.e !== e).map((t) => ({ t, x: ctx.element(v, t.e) }))
+  if (!el?.rect) return [];
+  return (v.titres ?? []).filter((t) => !t.masque && t.e !== e).map((t) => ({ t, x: ctx.element(v, t.e) }))
     .filter(({ x }) => x?.rect && x.rect[1] <= el.rect[1])
     .map(({ t, x }) => {
       const conteneur = parent(x.sel);
       const englobe = conteneur && String(el.sel ?? '').startsWith(`${conteneur}>`);
-      return { texte: t.texte, rang: englobe ? profondeurCommune(conteneur, el.sel) : -1, distance: el.rect[1] - x.rect[1] };
-    });
-  const meilleur = candidats.sort((a, b) => b.rang - a.rang || a.distance - b.distance)[0];
-  return meilleur?.texte ?? null;
+      return { texte: t.texte, rect: x.rect, rang: englobe ? profondeurCommune(conteneur, el.sel) : -1, distance: el.rect[1] - x.rect[1] };
+    })
+    .sort((a, b) => b.rang - a.rang || a.distance - b.distance);
+}
+
+/** Titre de section ou de carte d'un élément : titre placé au-dessus, du conteneur le plus proche, puis le plus proche. */
+export function titreVoisin(ctx, v, e) {
+  return titresAuDessus(ctx, v, e)[0]?.texte ?? null;
+}
+
+/**
+ * Rectangle du titre de la section d'un élément, au plus 160 px au-dessus : celui du même conteneur, sinon (titre
+ * repéré par son seul identifiant, conteneur inconnu) le plus proche qui le surplombe ; null s'il n'y en a pas.
+ */
+export function rectTitreSection(ctx, v, e) {
+  const el = ctx.element(v, e);
+  const proches = titresAuDessus(ctx, v, e).filter((t) => t.distance <= DISTANCE_TITRE);
+  const surplombe = (r) => r[0] < el.rect[0] + el.rect[2] && el.rect[0] < r[0] + r[2];
+  const titre = proches.find((t) => t.rang >= 0)
+    ?? [...proches].sort((a, b) => a.distance - b.distance).find((t) => surplombe(t.rect));
+  return titre?.rect ?? null;
 }
 
 /** Libellé du champ le plus proche (120 px au plus entre les deux rectangles), ou null. */

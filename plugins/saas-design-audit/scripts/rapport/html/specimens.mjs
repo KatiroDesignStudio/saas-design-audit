@@ -35,19 +35,31 @@ function rangee(libelle, classes, groupe, m, img) {
 <div class="planche">${classes.map((c) => specimen(c, groupe, m, img)).join('\n')}</div></div>`;
 }
 
+const NATURES = Object.freeze({ plein: 'naturePlein', bordure: 'natureBordure', 'fond-clair': 'natureFondClair', texte: 'natureTexte', icone: 'natureIcone' });
+
+/** Nom d'une famille : « Bouton plein, comme « Continuer » », ou le type seul quand la nature est inconnue. */
+export function nomFamille(g, m) {
+  const type = String(g.type ?? g.groupe ?? '');
+  const nature = NATURES[g.nature] ? ` ${m.textes.lib(NATURES[g.nature])}` : '';
+  const exemple = g.exemple ? `, ${m.textes.lib('comme')} « ${g.exemple} »` : '';
+  return `${type.charAt(0).toUpperCase()}${type.slice(1)}${nature}${exemple}`;
+}
+
 function groupe(g, m, img) {
   const classes = trier(g.classes ?? []);
   const nom = String(g.type ?? g.groupe ?? '');
-  const entete = `${esc(nom.charAt(0).toUpperCase() + nom.slice(1))} : ${compte(classes.length, 'style')}`;
+  const entete = `${esc(nomFamille(g, m))} : ${compte(classes.length, 'style')}`;
   const contenu = rangee('variantesVoulues', classes.filter((c) => VOULUES.has(c.categorie)), g, m, img)
     + rangee('aFusionner', classes.filter((c) => c.categorie === 'presque-pareil'), g, m, img);
   const planche = !contenu.includes('<img') && g.planche ? img(g.planche, nom, { classe: 'capture planche-image' }) : '';
   return `<div class="groupe-composant">${titre(4, entete)}${contenu}${planche}</div>`;
 }
 
-/** Bloc « Composants » du portrait. */
+/** Bloc « Composants » du portrait : familles S1, S2… dans l'ordre de leur fréquence. */
 export function rendreSpecimens(m, img, conclusion = '') {
-  const groupes = [...(m.portrait?.composants ?? [])].sort((a, b) => comparerTexte(a.groupe, b.groupe));
+  const rang = (g) => Number(String(g.groupe ?? '').replace(/\D/g, '')) || 0;
+  const groupes = [...(m.portrait?.composants ?? [])].sort((a, b) => rang(a) - rang(b) || comparerTexte(a.groupe, b.groupe));
   if (!groupes.length && !conclusion) return '';
-  return `<div class="bloc-portrait">${titre(3, esc(m.textes.lib('composants')))}${conclusion}${groupes.map((g) => groupe(g, m, img)).join('\n')}</div>`;
+  const intro = m.textes.t('encarts.composants');
+  return `<div class="bloc-portrait">${titre(3, esc(m.textes.lib('composants')))}${intro ? `<p class="intro-composants">${esc(intro)}</p>` : ''}${conclusion}${groupes.map((g) => groupe(g, m, img)).join('\n')}</div>`;
 }

@@ -2,13 +2,15 @@
   "version": 1,
   "rapport": {
     "titre": "Relevé de l'interface de {site}",
-    "perimetre": "{pages} pages, {vues}, {connexion}"
+    "perimetre": "{pages} pages, {vues}, {connexion}",
+    "perimetreDetail": "{detaillees} écrans audités en détail, {pages} pages relevées pour la cohérence, {vues}, {connexion}"
   },
   "connexion": {
     "aucune": "sans connexion",
     "compte-test": "avec un compte de test"
   },
   "avertissements": {
+    "sansCode": "Cet audit lit l'interface dans un vrai navigateur, sans le dépôt du code. Il dit ce qui s'affiche, pas où le corriger : il ne voit ni les valeurs écrites en dur au lieu des variables du design system, ni les composants recopiés, ni le coût d'un changement de couleur ou de police, et comprend moins bien les états d'un prototype (feuilles, fenêtres). Avec l'accès au dépôt, l'audit du code ajoute ces réponses.",
     "accessibilite": "Ce document est un relevé automatisé d'indices d'accessibilité. Il n'est pas un audit de conformité au RGAA (référentiel général d'amélioration de l'accessibilité) et ne permet ni de déclarer ni de contester la conformité du site, quelle que soit la mention portée par sa déclaration d'accessibilité (totalement, partiellement ou non conforme). Seule une évaluation selon la méthode officielle du RGAA, menée sur un échantillon de pages et sur l'ensemble des critères, y compris par des tests manuels, peut fonder une déclaration d'accessibilité. Ce relevé examine tout ou partie de {criteres} critères sur 106 ; les autres ne sont pas vérifiables par script. L'absence d'écart relevé ne signifie pas que le critère est respecté.",
     "couts": "Estimation par lecture du texte du code, sans compilation. Les chiffres portent sur les fichiers atteints depuis un point d'entrée ; la liste permet de les vérifier à la main.",
     "budgetImages": "Le rapport dépasserait 15 Mo ou {images} images : seuls les 5 premiers exemples de chaque constat sont illustrés.",
@@ -18,7 +20,8 @@
     "compteReelRefuse": "Ce relevé a été fait sans compte réel : un compte réel aurait montré des données de clients dans un rapport fait pour circuler. Utilisez un compte de test pour voir l'espace connecté."
   },
   "encarts": {
-    "portrait": "L'inventaire de ce qui s'affiche réellement. Chaque famille dit d'abord si elle est en ordre, puis montre le détail : la base d'une comparaison honnête avant et après.",
+    "portrait": "Un état des lieux de ce qui s'affiche réellement, pas une liste de choses à faire. Chaque famille dit d'abord si elle est en ordre ; seuls les encarts marqués d'une gravité demandent une action, et ils renvoient au constat. Le détail sert de base pour comparer avant et après.",
+    "composants": "Les boutons sont rangés en familles selon leur forme et leur aspect (plein, à bordure, sur fond clair, texte, à icône seule), nommées par leur libellé le plus fréquent. Dans chaque famille, la référence est le style le plus fréquent ; sous les autres, seulement ce qui diffère d'elle. Des styles différents d'une famille à l'autre sont normaux : seuls ceux marqués « presque pareils » sont à regarder.",
     "quasiDoublon": "à l'œil, la même couleur",
     "defautNavigateur": "couleur par défaut du navigateur",
     "tokenUnique": "Avec une variable unique (un token), ce serait 1 fichier.",

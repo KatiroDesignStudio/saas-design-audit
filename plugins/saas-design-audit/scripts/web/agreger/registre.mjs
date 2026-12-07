@@ -10,6 +10,17 @@ import * as frm from './formulaires.mjs';
 import * as txt from './redaction.mjs';
 import * as juges from './juges.mjs';
 
+/**
+ * Règles qui comparent les écrans entre eux : mesurées sur toutes les pages retenues. Les autres ne regardent
+ * que les pages détaillées (les 3 à 5 écrans choisis).
+ */
+export const PORTEE_COHERENCE = Object.freeze(new Set([
+  'COH-COULEURS-PROCHES', 'COH-COULEURS-DISTINCTES', 'COH-ECHELLE-TYPO', 'COH-ECHELLE-ESPACEMENT', 'COH-RAYONS', 'COH-OMBRES',
+  'COH-VARIANTES-INCOHERENTES', 'ERG-COH-STYLE-BOUTON', 'ERG-COH-FRM', 'ERG-COH-ENTETE', 'ERG-COH-LIBELLES',
+  'TXT-REGISTRE-TU-VOUS', 'TXT-BOUTON-MODE', 'TXT-BOUTON-PERSONNE', 'TXT-CASSE-MIXTE', 'TXT-TYPO-APOSTROPHE',
+  'TXT-TERME-SYNONYMES', 'TXT-TERME-VARIANTE-ORTHO', 'TXT-TITRE-PAGE-UNIQUE',
+]));
+
 export const IMPLEMENTATIONS = Object.freeze({
   'COH-COULEURS-PROCHES': coherence.couleursProches,
   'COH-COULEURS-DISTINCTES': coherence.couleursDistinctes,

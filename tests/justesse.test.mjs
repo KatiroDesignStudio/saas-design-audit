@@ -19,6 +19,8 @@ import { lireNoeud } from '../plugins/saas-design-audit/scripts/web/collecte/ele
 import { actionsSansNom, champsSansNom } from '../plugins/saas-design-audit/scripts/web/agreger/accessibilite.mjs';
 import { verdictCandidat } from '../plugins/saas-design-audit/scripts/verdicts.mjs';
 import { composerAudit } from '../plugins/saas-design-audit/scripts/preparer.mjs';
+import { primaireUnique } from '../plugins/saas-design-audit/scripts/web/agreger/ergonomie.mjs';
+import { rectTitreSection } from '../plugins/saas-design-audit/scripts/web/agreger/voisinage.mjs';
 
 const ICI = fileURLToPath(new URL('.', import.meta.url));
 const REFERENTIEL = join(ICI, '..', 'plugins', 'saas-design-audit', 'referentiel');
@@ -218,4 +220,46 @@ test('la taille des titres, mesurée sur les niveaux HTML, ne s\'applique pas à
   const regle = REGLES.get('ERG-TITRES-TAILLE');
   assert.equal(conditionsRemplies(regle, { plateforme: 'native' }), false);
   assert.equal(regle.lecteur.titre, 'Des titres sont aussi petits que leurs sous-titres ou que le texte');
+});
+
+// ---------- test 3 : bouton derrière une feuille ouverte, choix pris pour une liste vide ----------
+
+test('un bouton qu\'une feuille ouverte rend inactif ne compte pas comme action principale', () => {
+  const bouton = (e, texte) => ({ e, type: 'bouton', texte, v: { bg: '0E6B50', bga: 1, c: 'FFFFFF', w: 326, h: 48 } });
+  const v = {
+    page: 'P001', vue: 'mobile', etat: { statut: 'ok' },
+    composants: [bouton('e1', 'Publier le projet'), bouton('e2', 'Confirmer')],
+    elements: [{ e: 'e1', r: 'button', horsArbre: true, rect: [32, 402, 326, 48] }, { e: 'e2', r: 'button', nom: 'Confirmer', rect: [16, 764, 358, 48] }],
+  };
+  const ctx = creerContexte({ dossierWeb: '/inexistant', pages: PAGES, vues: [v], audit: { vues: ['mobile'] }, lexiques });
+  assert.equal(primaireUnique(ctx).valeur, 1);
+  assert.deepEqual(ctx.atteignable(v).composants.map((c) => c.e), ['e2']);
+  assert.equal(v.composants.length, 2, 'la vue d\'origine reste intacte');
+});
+
+test('un choix à faire n\'est pas une liste vide : Q0 à NON écarte le candidat d\'état vide', () => {
+  const juge = REGLES.get('ERG-ETAT-VIDE').juge;
+  assert.equal(juge.questions[0].id, 'Q0');
+  const choix = { Q0: 'NON', Q1: 'SANS_OBJET', Q2: 'SANS_OBJET', Q3: 'OUI' };
+  assert.equal(verdictCandidat(juge, choix, choix).verdict, 'sans-ecart');
+  const vide = { Q0: 'OUI', Q1: 'OUI', Q2: 'OUI', Q3: 'NON' };
+  assert.deepEqual([verdictCandidat(juge, vide, vide).verdict, verdictCandidat(juge, vide, vide).gravite], ['ecart', 'mineur']);
+  assert.equal(verdictCandidat(juge, choix, { ...vide, Q3: 'OUI', Q2: 'NON' }).verdict, 'a-verifier', 'un désaccord sur Q0 est à vérifier');
+});
+
+test('un état vide est recadré avec le titre de sa section, même quand ce titre n\'est repéré que par son identifiant', () => {
+  const v = {
+    page: 'P001', vue: 'mobile', etat: { statut: 'ok' },
+    titres: [{ e: 'e1', niveau: 2, texte: 'Résumé' }, { e: 'e2', niveau: 2, texte: 'Historique des commandes' }],
+    elements: [
+      { e: 'e1', sel: '#resume', rect: [32, 469, 326, 24] },
+      { e: 'e2', sel: '#historique', rect: [32, 605, 326, 24] },
+      { e: 'e3', sel: '#screen>main>section:nth-of-type(3)>div', rect: [32, 629, 326, 20] },
+    ],
+  };
+  const ctx = creerContexte({ dossierWeb: '/inexistant', pages: PAGES, vues: [v], audit: { vues: ['mobile'] }, lexiques });
+  assert.deepEqual(rectTitreSection(ctx, v, 'e3'), [32, 605, 326, 24]);
+  const loin = { ...v, elements: v.elements.map((x) => (x.e === 'e3' ? { ...x, rect: [32, 900, 326, 20] } : x)) };
+  const ctxLoin = creerContexte({ dossierWeb: '/inexistant', pages: PAGES, vues: [loin], audit: { vues: ['mobile'] }, lexiques });
+  assert.equal(rectTitreSection(ctxLoin, loin, 'e3'), null, 'un titre à plus de 160 px n\'est pas celui de la section');
 });

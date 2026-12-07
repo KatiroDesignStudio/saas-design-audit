@@ -1113,28 +1113,39 @@
       "conditions": null,
       "seuils": null,
       "graviteMax": "majeur",
-      "mesure": "Le script repère les zones vides (tableau sans ligne, liste sans élément, texte « aucun », « vide », « no results »), réunit celles qui se touchent (tableau vide et message juste dessous) et fournit un recadrage de chaque bloc entier : étendu à tout texte qu'il couperait, avec une marge réduite pour ne montrer aucun texte voisin en partie. Il vérifie aussi lui-même Q3 (bouton ou lien dans le cadre). Règle conditionnelle : sans état vide visible, elle sort en non observé.",
+      "mesure": "Le script repère les zones vides (tableau sans ligne, liste sans élément, texte « aucun », « vide », « no results »), réunit celles qui se touchent (tableau vide et message juste dessous) et fournit un recadrage de chaque bloc entier, titre de sa section compris quand il est juste au-dessus : étendu à tout texte qu'il couperait, avec une marge réduite pour ne montrer aucun texte voisin en partie. Il vérifie aussi lui-même Q3 (bouton ou lien dans le cadre), sans compter les éléments qu'une feuille ouverte rend inactifs. Q0 écarte ce qui n'est pas un état vide (un choix à faire, un formulaire, un texte d'information). Règle conditionnelle : sans état vide visible, elle sort en non observé.",
       "juge": {
         "agent": "muri",
-        "entree": "Recadrage du bloc d'état vide entier (tableau vide et message qui le suit réunis), avec une marge, sans texte coupé.",
+        "entree": "Recadrage du bloc d'état vide entier (tableau vide et message qui le suit réunis, titre de la section compris quand il est juste au-dessus), avec une marge, sans texte coupé.",
         "consignes": [
-          "Juge l'écran tel qu'il est montré : un message, une illustration ou une action qui explique l'absence de données et ce qu'on peut faire."
+          "Juge l'écran tel qu'il est montré : un message, une illustration ou une action qui explique l'absence de données et ce qu'on peut faire.",
+          "Q0 vaut NON quand la zone n'est pas une liste ou un tableau privé de ses éléments : un choix à faire (boutons radio, cases à cocher), un formulaire, un contenu bien affiché, un texte d'information. Q1 et Q2 valent alors SANS_OBJET."
         ],
         "questions": [
           {
-            "id": "Q1",
-            "texte": "La zone contient-elle un texte autre que des en-têtes de colonnes ?",
+            "id": "Q0",
+            "texte": "Cette zone devrait-elle montrer des éléments (une liste, un tableau, un historique) et n'en montre-t-elle aucun ?",
             "reponses": [
               "OUI",
               "NON"
             ]
           },
           {
-            "id": "Q2",
-            "texte": "Un texte nomme-t-il ce qui manque (par exemple « Aucun projet ») ?",
+            "id": "Q1",
+            "texte": "La zone contient-elle un texte autre que des en-têtes de colonnes ? Répondez SANS_OBJET si Q0 vaut NON.",
             "reponses": [
               "OUI",
-              "NON"
+              "NON",
+              "SANS_OBJET"
+            ]
+          },
+          {
+            "id": "Q2",
+            "texte": "Un texte nomme-t-il ce qui manque (par exemple « Aucun projet ») ? Répondez SANS_OBJET si Q0 vaut NON.",
+            "reponses": [
+              "OUI",
+              "NON",
+              "SANS_OBJET"
             ]
           },
           {
@@ -1147,6 +1158,7 @@
           }
         ],
         "decisives": [
+          "Q0",
           "Q1",
           "Q2",
           "Q3"
@@ -1157,18 +1169,21 @@
         "verdict": [
           {
             "si": {
+              "Q0": "OUI",
               "Q1": "NON"
             },
             "gravite": "majeur"
           },
           {
             "si": {
+              "Q0": "OUI",
               "Q2": "NON"
             },
             "gravite": "mineur"
           },
           {
             "si": {
+              "Q0": "OUI",
               "Q3": "NON"
             },
             "gravite": "mineur"
@@ -1193,7 +1208,7 @@
       ],
       "rgaa": null,
       "wcag": null,
-      "fauxPositifs": "Résultats de filtre vides où le filtre actif est rappelé juste au dessus."
+      "fauxPositifs": "Résultats de filtre vides où le filtre actif est rappelé juste au dessus. Choix à faire ou formulaire pris pour une liste vide (écarté par Q0)."
     },
     {
       "id": "ERG-SIGN-ICONE-CONVENTION",

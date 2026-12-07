@@ -33,7 +33,8 @@ function portraitChiffres(m) {
     chiffre(p.presquePareilles, m.textes.lib('presquePareilles')),
     chiffre(p.taillesTexte, m.textes.lib('taillesTexte')),
     chiffre(p.variantesBouton, m.textes.lib('variantesBouton')),
-    chiffre(p.pagesAuditees, m.textes.lib('pagesAuditees')),
+    ...(p.ecransDetailles < p.pagesAuditees ? [chiffre(p.ecransDetailles, m.textes.lib('ecransDetailles'))] : []),
+    chiffre(p.pagesAuditees, m.textes.lib(p.ecransDetailles < p.pagesAuditees ? 'pagesRelevees' : 'pagesAuditees')),
   ].join('') : '';
   const gravites = [...GRAVITES].reverse().map((g) => chiffre(m.comptes[g], m.textes.voc('gravites', g), `g-${g}`)).join('')
     + chiffre(m.comptes.aVerifier, m.textes.voc('statuts', 'a-verifier'), 's-a-verifier');
@@ -45,7 +46,9 @@ ${inventaire ? `<dl class="chiffres">${inventaire}</dl>` : ''}
 /** Contenu de la section « L'essentiel ». */
 export function rendreEssentiel(m, img, noteBudget) {
   const cartes = m.premiers3.map((c, i) => carte(c, i + 1, m, img)).join('\n');
-  return `${noteBudget}
+  // Audit de l'interface sans le dépôt : ce qu'on perd est dit d'emblée.
+  const sansCode = m.presentation.perimetre && !m.code ? paragraphe(m.textes.t('avertissements.sansCode'), 'encart encart-sans-code') : '';
+  return `${noteBudget}${sansCode}
 ${m.premiers3.length ? `${titre(3, esc(m.textes.lib('premiersTrois')))}<ol class="cartes">${cartes}</ol>` : paragraphe(m.textes.t('encarts.aucunEcart'), 'encart')}
 ${portraitChiffres(m)}`;
 }

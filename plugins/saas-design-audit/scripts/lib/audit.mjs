@@ -41,6 +41,12 @@ export function pagesRetenues(pagesJson, filtre = null) {
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
+/**
+ * Page détaillée : auditée règle par règle. Une page retenue avec detail à false sert seulement aux règles de
+ * cohérence entre écrans. Sans drapeau (pages.json d'avant la v0.5), toute page retenue est détaillée.
+ */
+export const estDetaillee = (p) => p.retenue !== false && p.detail !== false;
+
 /** Fond de l'action principale relevé par l'audit web (web/portrait.json scellé), en RRGGBB, ou null. */
 export function primaireDuPortrait(dossier) {
   const chemin = join(dossier, 'web', 'portrait.json');

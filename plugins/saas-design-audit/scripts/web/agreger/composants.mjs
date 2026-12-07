@@ -138,12 +138,39 @@ function preparerImages(ctx, groupes) {
   }
 }
 
+const ACTIONS = new Set(['bouton', 'lien-bouton']);
+const LONGUEUR_EXEMPLE = 30;
+const aBordure = (bw) => (Array.isArray(bw) ? bw.some((x) => x > 0) : bw > 0);
+
+/**
+ * Nature d'une famille d'actions, d'après le style de sa référence : plein (fond coloré), bordure, fond clair
+ * (fond neutre sans bordure), texte (ni fond ni bordure), icone (aucun libellé). Null pour les autres composants.
+ */
+export function natureFamille(type, vecteur, textes) {
+  if (!ACTIONS.has(type)) return null;
+  if (!textes.some((t) => String(t ?? '').trim())) return 'icone';
+  if (vecteur.bg && !estNeutre(vecteur.bg)) return 'plein';
+  if (aBordure(vecteur.bw)) return 'bordure';
+  return vecteur.bg ? 'fond-clair' : 'texte';
+}
+
+/** Libellé le plus fréquent d'une classe, coupé à 30 caractères ; null sans libellé. */
+export function libelleFrequent(textes) {
+  const comptes = new Map();
+  for (const t of textes.map((x) => String(x ?? '').replace(/\s+/g, ' ').trim()).filter(Boolean)) comptes.set(t, (comptes.get(t) ?? 0) + 1);
+  const [texte] = [...comptes.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0] ?? [];
+  if (!texte) return null;
+  return texte.length > LONGUEUR_EXEMPLE ? `${texte.slice(0, LONGUEUR_EXEMPLE - 1).trimEnd()}…` : texte;
+}
+
 /** Inventaire du portrait. */
 export function inventaireComposants(ctx) {
   const groupes = groupesComposants(ctx);
   preparerImages(ctx, groupes);
   return groupes.map((g) => ({
     type: g.type, groupe: g.id, planche: g.classes.length > 1 ? `captures/planches/${g.id}.webp` : null,
+    nature: natureFamille(g.type, g.classes[0].vecteur, g.classes[0].textes),
+    exemple: libelleFrequent(g.classes[0].textes),
     classes: g.classes.map((c) => ({
       id: c.id, occurrences: c.occurrences, pages: c.pages.size, categorie: c.categorie,
       differences: c.differences.map((d) => ({ propriete: NOMS_PROPRIETES[d.propriete], valeur: d.valeur, reference: d.reference })),
@@ -211,7 +238,7 @@ export function styleBoutonPrimaire(ctx) {
   const { representant } = couleurs(ctx);
   const rep = (h) => (h ? representant.get(h) ?? h : null);
   const styles = new Map();
-  for (const v of vuesInventaire(ctx)) {
+  for (const v of vuesInventaire(ctx).map((x) => ctx.atteignable(x))) {
     const c = actionPrincipale(v, destructeurs(ctx));
     if (!c) continue;
     const cle = jsonCanonique([rep(c.v.bg), rep(c.v.c), c.v.rad, c.v.bw, rep(c.v.bc), c.v.fw]);

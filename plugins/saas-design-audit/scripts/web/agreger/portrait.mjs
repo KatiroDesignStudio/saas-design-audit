@@ -93,12 +93,15 @@ export function actionPrincipaleProduit(ctx) {
   return fond ? { fond: `#${fond}`, pages } : null;
 }
 
-/** Portrait scellé. composants : liste préparée par composants.mjs. */
-export function portrait(ctx, { composants = [] } = {}) {
+/**
+ * Portrait scellé, sur toutes les pages retenues. composants : liste préparée par composants.mjs ; detaillees :
+ * nombre de pages auditées en détail (toutes par défaut).
+ */
+export function portrait(ctx, { composants = [], detaillees = ctx.pagesTotal } = {}) {
   const e = espacements(ctx);
   return sceller({
     version: 1,
-    pages: { auditees: ctx.pagesTotal, vues: [...new Set(ctx.vues.map((v) => v.vue))] },
+    pages: { auditees: ctx.pagesTotal, detaillees, vues: [...new Set(ctx.vues.map((v) => v.vue))] },
     couleurs: couleursPortrait(ctx),
     typo: typoPortrait(ctx),
     espacements: { base: e.base, valeurs: e.valeurs.map((x) => ({ px: x.px, occurrences: x.occurrences, horsEchelle: x.horsEchelle })) },

@@ -10,12 +10,12 @@ import { chargerReferentiel } from '../lib/regles.mjs';
 import { chargerLexiques } from './lexiques.mjs';
 import { chargerVues, creerContexte } from './agreger/contexte.mjs';
 import { NON_IMPLEMENTEE, resultatRegle } from './agreger/resultat.mjs';
-import { IMPLEMENTATIONS } from './agreger/registre.mjs';
+import { IMPLEMENTATIONS, PORTEE_COHERENCE } from './agreger/registre.mjs';
 import { fiabiliteMachine, portrait } from './agreger/portrait.mjs';
 import { inventaireComposants } from './agreger/composants.mjs';
 import { ecrireExtraits } from './agreger/preuves.mjs';
 import { fichiersAJuger } from './agreger/ajuger.mjs';
-import { lireAudit, pagesRetenues, vuesDeLAudit } from '../lib/audit.mjs';
+import { estDetaillee, lireAudit, pagesRetenues, vuesDeLAudit } from '../lib/audit.mjs';
 import { produirePlanches } from './planches.mjs';
 
 const DOMAINES_WEB = new Set(['coherence', 'composants', 'redaction', 'ergonomie', 'accessibilite']);
@@ -48,20 +48,25 @@ export async function agreger(dossier, { referentiel = join(RACINE_PLUGIN, 'refe
   const { vues, invalides, manquantes } = chargerVues(dossierWeb, pages, vuesDeLAudit(audit));
   const ref = chargerReferentiel(referentiel);
   const lex = chargerLexiques(referentiel);
-  const ctx = { ...creerContexte({ dossierWeb, pages, vues, audit, lexiques: lex.lexiques }), extraits: new Map(), planches: [], candidats: new Map(), erreurs: [] };
+  // Deux portées, mêmes images et mêmes candidats : toutes les pages pour la cohérence, les pages détaillées pour le reste.
+  const partage = { extraits: new Map(), planches: [], candidats: new Map(), erreurs: [] };
+  const detaillees = pages.filter(estDetaillee);
+  const ctx = { ...creerContexte({ dossierWeb, pages, vues, audit, lexiques: lex.lexiques }), ...partage };
+  const ctxDetail = { ...creerContexte({ dossierWeb, pages: detaillees, vues: vues.filter((v) => detaillees.some((p) => p.id === v.page)), audit, lexiques: lex.lexiques }), ...partage };
+  const portee = (r) => (PORTEE_COHERENCE.has(r.id) ? ctx : ctxDetail);
   const regles = [...ref.regles.values()].filter((r) => DOMAINES_WEB.has(r.domaine)).sort((a, b) => (a.id < b.id ? -1 : 1));
-  const resultats = regles.map((r) => resultatRegle(ctx, r, mesurer(ctx, r)));
+  const resultats = regles.map((r) => resultatRegle(portee(r), r, mesurer(portee(r), r)));
   const empreinte = fnv1a(`${ref.empreinte}|${lex.empreinte}`);
   ecrireJson(join(dossierWeb, 'regles.json'), sceller({ version: 1, mode: 'web', referentiel: empreinte, regles: resultats }));
   const composants = inventaireComposants(ctx);
-  ecrireJson(join(dossierWeb, 'portrait.json'), portrait(ctx, { composants }));
+  ecrireJson(join(dossierWeb, 'portrait.json'), portrait(ctx, { composants, detaillees: detaillees.length }));
   ecrireJson(join(dossierWeb, 'portrait.diag.json'), fiabiliteMachine(ctx, navigateur));
   mkdirSync(join(dossierWeb, 'captures'), { recursive: true });
   // Extraits d'abord : un candidat dont une image est vide n'est pas envoyé aux agents.
   const { ecrits: extraits, vides } = ecrireExtraits(dossierWeb, ctx.extraits);
   const aJuger = fichiersAJuger(ctx, regles, resultats, vides);
   const planchesFaites = planches && ctx.planches.length ? await produirePlanches(dossier, ctx.planches) : { faites: 0, echecs: [] };
-  return { resultats, invalides, manquantes, aJuger, extraits, planches: planchesFaites, planchesDemandees: ctx.planches, erreurs: ctx.erreurs, pages: pages.length, vues: vues.length };
+  return { resultats, invalides, manquantes, aJuger, extraits, planches: planchesFaites, planchesDemandees: ctx.planches, erreurs: ctx.erreurs, pages: pages.length, detaillees: detaillees.length, vues: vues.length };
 }
 
 /** Fichiers à juger par agent (chemins relatifs à .audit/) : le skill lance les agents sans ouvrir un seul fichier. */
@@ -87,7 +92,7 @@ function resume(r) {
     .map((s) => [s, compter((x) => x.statut === s)]));
   const gravites = Object.fromEntries(['bloquant', 'majeur', 'mineur', 'conseil'].map((g) => [g, compter((x) => x.gravite === g)]));
   return {
-    pages: r.pages, vues: r.vues, regles: r.resultats.length, statuts, gravites,
+    pages: r.pages, detaillees: r.detaillees, vues: r.vues, regles: r.resultats.length, statuts, gravites,
     nonImplementees: r.resultats.filter((x) => x.details === 'non implémentée').map((x) => x.id).slice(0, 20),
     aJuger: aJugerParAgent(r.aJuger), extraits: r.extraits, planches: r.planches.faites, planchesEchouees: r.planches.echecs.slice(0, 5),
     vuesInvalides: r.invalides, vuesManquantes: r.manquantes.length, erreurs: r.erreurs.slice(0, 10),

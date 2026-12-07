@@ -5,11 +5,16 @@ import { createHash } from 'node:crypto';
 import { esc } from '../format.mjs';
 import { STYLE } from './style.mjs';
 
-/** Script des filtres ; ouvre aussi les blocs repliés avant l'impression. Le libellé du compte est passé. */
+/**
+ * Script des filtres ; la hauteur de la barre devient la marge d'arrivée des constats, pour qu'un lien du plan d'action
+ * ne les cache pas sous elle. Ouvre aussi les blocs repliés avant l'impression. Le libellé du compte est passé.
+ */
 function script(libelleCompte) {
   return `(function(){
 var barre=document.getElementById('filtres');
 if(barre){barre.hidden=false;var etat={gravite:'toutes',domaine:'tous'};
+var marge=function(){document.documentElement.style.setProperty('--hauteur-filtres',(barre.offsetHeight+16)+'px');};
+marge();window.addEventListener('resize',marge);
 var compte=document.getElementById('filtres-compte');
 var appliquer=function(){var n=0;document.querySelectorAll('article.constat').forEach(function(a){
 var ok=(etat.gravite==='toutes'||(' '+a.dataset.gravite+' ').indexOf(' '+etat.gravite+' ')>=0)&&(etat.domaine==='tous'||a.dataset.domaine===etat.domaine);

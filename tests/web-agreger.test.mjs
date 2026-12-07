@@ -73,6 +73,25 @@ test('agrégation synthétique : statuts, sceaux, règle non implémentée, aucu
   }
 });
 
+test('deux portées : la cohérence sur toutes les pages retenues, le reste sur les écrans détaillés', async () => {
+  const dossier = auditSynthetique();
+  try {
+    const fichier = join(dossier, 'web', 'pages.json');
+    const pages = JSON.parse(readFileSync(fichier, 'utf8'));
+    ecrire(fichier, { ...pages, pages: pages.pages.map((p) => (p.retenue ? { ...p, detail: p.id === 'P001' } : p)) });
+    const r = await agreger(dossier, { referentiel: REFERENTIEL, planches: false });
+    assert.equal(r.pages, 2);
+    assert.equal(r.detaillees, 1);
+    const parId = Object.fromEntries(lire(dossier, 'regles.json').regles.map((x) => [x.id, x]));
+    assert.equal(parId['TXT-TITRE-PAGE-UNIQUE'].statut, 'ecart', 'cohérence : le titre en double de P002 compte');
+    assert.notEqual(parId['RGAA-8.3'].statut, 'ecart', 'P002, relevée pour la cohérence seulement, n\'est pas auditée en détail');
+    assert.deepEqual(lire(dossier, 'portrait.json').pages.detaillees, 1);
+    assert.equal(lire(dossier, 'portrait.json').pages.auditees, 2);
+  } finally {
+    rmSync(dossier, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  }
+});
+
 test('conditions de l\'audit et candidats à juger', async () => {
   const dossier = auditSynthetique({ publicDeveloppeur: 'non', typeProduit: 'grand-public' });
   try {

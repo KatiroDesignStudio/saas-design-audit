@@ -18,7 +18,7 @@ import { placerEtiquettes } from '../plugins/saas-design-audit/scripts/web/planc
 import { decoderPng } from '../plugins/saas-design-audit/scripts/web/images.mjs';
 import { creerContexte } from '../plugins/saas-design-audit/scripts/web/agreger/contexte.mjs';
 import { chevauche } from '../plugins/saas-design-audit/scripts/web/agreger/regard.mjs';
-import { blocsEtatsVides, cadreSansCoupure } from '../plugins/saas-design-audit/scripts/web/agreger/voisinage.mjs';
+import { blocsEtatsVides, cadreSansCoupure, rectTitreSection, union } from '../plugins/saas-design-audit/scripts/web/agreger/voisinage.mjs';
 
 const RACINE = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const AGENTS = join(RACINE, 'plugins', 'saas-design-audit', 'agents');
@@ -111,7 +111,7 @@ test('TXT-ERREUR-CAUSE-SOLUTION : seuls les textes affichés comme messages sont
   assert.ok(fichier.grille.consignes.some((c) => /Q3 vaut SANS_OBJET/.test(c)), 'la consigne voyage dans la grille, pour Muri comme pour Jidoka');
 });
 
-test('ERG-ETAT-VIDE : un candidat par bloc entier, recadré sans couper de texte', { skip: sauter }, () => {
+test('ERG-ETAT-VIDE : un candidat par bloc entier, titre de sa section compris, recadré sans couper de texte', { skip: sauter }, () => {
   const candidats = aJuger('ERG-ETAT-VIDE').candidats.filter((c) => c.page === 'P010');
   assert.deepEqual(candidats.map((c) => [c.contexte.motif, c.contexte.Q3]), [['tableau', 'NON'], ['texte', 'OUI']]);
   const vue = lire('pages/P010/desktop.json');
@@ -119,8 +119,12 @@ test('ERG-ETAT-VIDE : un candidat par bloc entier, recadré sans couper de texte
   const rect = (e) => ctx.element(vue, e).rect;
   const blocs = blocsEtatsVides(ctx, vue);
   assert.equal(blocs.length, 2);
+  const cadreDe = (bloc) => {
+    const titre = rectTitreSection(ctx, vue, bloc.e);
+    return cadreSansCoupure(ctx, vue, titre ? union(bloc.rect, titre) : bloc.rect);
+  };
   for (const [i, bloc] of blocs.entries()) {
-    const cadre = cadreSansCoupure(ctx, vue, bloc.rect);
+    const cadre = cadreDe(bloc);
     for (const t of vue.textes) {
       const r = rect(t.e);
       const dedans = r[0] >= cadre[0] && r[1] >= cadre[1] && r[0] + r[2] <= cadre[0] + cadre[2] && r[1] + r[3] <= cadre[1] + cadre[3];
@@ -130,9 +134,12 @@ test('ERG-ETAT-VIDE : un candidat par bloc entier, recadré sans couper de texte
     assert.ok(Math.abs(image.largeur / image.hauteur - cadre[2] / cadre[3]) < 0.1, 'image du cadre entier');
   }
   const message = vue.textes.find((t) => t.texte === 'Aucun projet pour le moment.');
-  const cadreTableau = cadreSansCoupure(ctx, vue, blocs[0].rect);
+  const cadreTableau = cadreDe(blocs[0]);
   assert.ok(chevauche(rect(message.e), cadreTableau), 'le message de l\'état vide est dans le cadre du tableau');
-  assert.ok(!vue.textes.some((t) => t.texte === 'Sous-titre plus grand' && chevauche(rect(t.e), cadreTableau)), 'titre voisin exclu');
+  const dans = (r) => r[0] >= cadreTableau[0] && r[1] >= cadreTableau[1] && r[0] + r[2] <= cadreTableau[0] + cadreTableau[2] && r[1] + r[3] <= cadreTableau[1] + cadreTableau[3];
+  const texte = (x) => vue.textes.find((t) => t.texte === x);
+  assert.ok(dans(rect(texte('Sous-titre plus grand').e)), 'le titre de la section, juste au-dessus du tableau, est dans le cadre');
+  assert.ok(!chevauche(rect(texte('Petit titre').e), cadreTableau), 'le titre d\'avant reste hors du cadre');
 });
 
 test('fiches des agents : candidat sans réponse possible et question qui dépend d\'une autre', () => {

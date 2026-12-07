@@ -51,6 +51,7 @@ main{min-width:0}
 .sous-etiquette{margin:1.6rem 0 .7rem}
 .compte{color:var(--doux);font-weight:500;font-variant-numeric:tabular-nums}
 .encart{background:var(--papier);border-left:4px solid var(--accent);padding:1.1rem 1.3rem;margin:1.5rem 0;border-radius:0 8px 8px 0}
+.encart-sans-code{border-left-color:var(--g-mineur)}
 .encart p:last-child{margin-bottom:0}
 .encart-legal{font-size:.95rem}
 .badge{display:inline-flex;align-items:center;gap:.45em;font-size:.8rem;font-weight:700;padding:.18em .62em;border-radius:5px;border:1px solid currentColor;line-height:1.4;white-space:nowrap}
@@ -111,7 +112,7 @@ const CONSTATS = `
 .liste-premiers .portee{font-size:.88rem;color:var(--doux)}
 .domaine{margin-top:3rem}
 .domaine>h3{font-size:1.5rem;padding-bottom:.6rem;border-bottom:2px solid var(--encre)}
-.constat{padding:2.2rem 0;border-bottom:1px solid var(--filet)}
+.constat{padding:2.2rem 0;border-bottom:1px solid var(--filet);scroll-margin-top:var(--hauteur-filtres,0px)}
 .constat h3,.constat h4{font-size:1.32rem;max-width:40ch}
 .constat-a-verifier{border-left:3px dashed var(--s-neutre);padding-left:1.2rem}
 .preuve{margin:1.2rem 0 1.4rem;max-width:640px}
@@ -142,7 +143,7 @@ const CONSTATS = `
 .pied-constat{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:1.2rem;font-size:.84rem;color:var(--doux)}
 .pied-constat p{margin:0}
 .identifiant code{font-size:.78rem}
-.filtres{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97);border-bottom:1px solid var(--filet);padding:.8rem 0;margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:center}
+.filtres{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--filet);padding:.8rem 0;margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:center}
 .groupe-filtre{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
 .groupe-filtre .etiquette{margin-right:.3rem}
 .filtres button{font:inherit;font-size:.82rem;padding:.25rem .75rem;border-radius:999px;border:1px solid #BDBBB4;background:#fff;color:var(--texte);cursor:pointer}
@@ -198,8 +199,9 @@ const PORTRAIT = `
 .formes code{font-size:.74rem}
 .groupe-composant{margin:2rem 0 3rem}
 .rangee{margin:1rem 0 1.8rem}
-.planche{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-rows:auto auto;column-gap:2.4rem;row-gap:.7rem;padding:1.6rem;background:var(--papier);border-radius:12px;overflow-x:auto}
-.specimen{margin:0;grid-row:span 2;display:grid;grid-template-rows:subgrid;max-width:280px}
+.planche{display:flex;flex-wrap:wrap;align-items:flex-start;gap:1.6rem 2.4rem;padding:1.6rem;background:var(--papier);border-radius:12px}
+.specimen{margin:0;display:flex;flex-direction:column;gap:.7rem;max-width:280px}
+.intro-composants{color:var(--doux);max-width:65ch}
 .specimen-cadre{align-self:end;justify-self:start;display:flex;line-height:0}
 .specimen-image{max-width:100%}
 .a-fusionner .specimen-cadre{outline:2px dashed var(--g-mineur);outline-offset:6px;border-radius:4px}
