@@ -809,34 +809,45 @@
       "conditions": null,
       "seuils": null,
       "graviteMax": "majeur",
-      "mesure": "Le script retient comme message d'erreur un texte affiché comme message : rôle alert ou status, aria-live, description d'un champ marqué aria-invalid (aria-describedby, aria-errormessage), classe ou couleur d'erreur, jamais un bouton, un lien ni un libellé de champ. Il fournit à Muri le texte exact, le nom du champ concerné (null s'il n'y en a pas) et un recadrage. Muri répond à la grille ; le verdict suit la grille. Règle conditionnelle : sans message d'erreur visible, elle sort en non observé.",
+      "mesure": "Le script retient comme message d'erreur un texte affiché comme message d'erreur : rôle alert, description d'un champ marqué aria-invalid (aria-describedby, aria-errormessage), classe ou couleur d'erreur, jamais un bouton, un lien ni un libellé de champ. Un message d'état seul (rôle status, aria-live) n'est pas retenu. Muri dit d'abord si le texte signale une erreur : sinon, le candidat est écarté. Il fournit à Muri le texte exact, le nom du champ concerné (null s'il n'y en a pas) et un recadrage. Muri répond à la grille ; le verdict suit la grille. Règle conditionnelle : sans message d'erreur visible, elle sort en non observé.",
       "juge": {
         "agent": "muri",
         "entree": "Texte exact du message fourni par le script (pas lu sur l'image), nom du champ ou de l'action concernés, recadrage du champ et du message.",
         "consignes": [
           "Le texte exact du message est dans le contexte : c'est lui qui fait foi, pas ce que tu lis sur l'image.",
+          "Q0 vaut NON pour un message d'état, de progression, d'information ou une consigne (« Enregistrement en cours », « Échéance dans 3 jours », « Placez le document dans le cadre ») : Q1, Q2 et Q3 valent alors SANS_OBJET.",
           "Q3 vaut SANS_OBJET quand aucun champ ni aucune action n'est concerné (champ null dans le contexte)."
         ],
         "questions": [
           {
-            "id": "Q1",
-            "texte": "Le message dit-il ce qui ne va pas, au-delà de « erreur », « invalide » ou « incorrect » seuls ?",
+            "id": "Q0",
+            "texte": "Ce texte signale-t-il une erreur ou un problème que l'utilisateur doit corriger ?",
             "reponses": [
               "OUI",
               "NON"
+            ]
+          },
+          {
+            "id": "Q1",
+            "texte": "Le message dit-il ce qui ne va pas, au-delà de « erreur », « invalide » ou « incorrect » seuls ? Répondez SANS_OBJET si Q0 vaut NON.",
+            "reponses": [
+              "OUI",
+              "NON",
+              "SANS_OBJET"
             ]
           },
           {
             "id": "Q2",
-            "texte": "Le message contient-il un verbe de correction (saisir, choisir, vérifier, réessayer), un exemple, un format ou une plage de valeurs ?",
+            "texte": "Le message contient-il un verbe de correction (saisir, choisir, vérifier, réessayer), un exemple, un format ou une plage de valeurs ? Répondez SANS_OBJET si Q0 vaut NON.",
             "reponses": [
               "OUI",
-              "NON"
+              "NON",
+              "SANS_OBJET"
             ]
           },
           {
             "id": "Q3",
-            "texte": "Le message nomme-t-il le champ ou l'action concernés ? Répondez SANS_OBJET si aucun champ ni aucune action n'est concerné (champ null dans le contexte).",
+            "texte": "Le message nomme-t-il le champ ou l'action concernés ? Répondez SANS_OBJET si aucun champ ni aucune action n'est concerné (champ null dans le contexte), ou si Q0 vaut NON.",
             "reponses": [
               "OUI",
               "NON",
@@ -845,6 +856,7 @@
           }
         ],
         "decisives": [
+          "Q0",
           "Q1",
           "Q2"
         ],
@@ -852,6 +864,7 @@
           {
             "texte": "Ce champ est obligatoire",
             "reponses": {
+              "Q0": "OUI",
               "Q1": "OUI",
               "Q2": "OUI"
             }
@@ -859,6 +872,7 @@
           {
             "texte": "Identifiant ou mot de passe incorrect",
             "reponses": {
+              "Q0": "OUI",
               "Q1": "OUI"
             }
           }
@@ -866,6 +880,7 @@
         "verdict": [
           {
             "si": {
+              "Q0": "OUI",
               "Q1": "NON",
               "Q2": "NON"
             },
@@ -873,12 +888,14 @@
           },
           {
             "si": {
+              "Q0": "OUI",
               "Q1": "NON"
             },
             "gravite": "mineur"
           },
           {
             "si": {
+              "Q0": "OUI",
               "Q2": "NON"
             },
             "gravite": "mineur"

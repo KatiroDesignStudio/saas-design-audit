@@ -56,7 +56,8 @@ export async function completerElements(onglet, mesures, recouvrements) {
   const completes = elements.map((x) => {
     const n = noms.get(indice(x.e));
     const d = decl.get(indice(x.e));
-    return { ...x, ...(n ? { nom: n.nom, nomSource: n.source } : {}), ...(d ? { decl: d } : {}) };
+    const nom = !n ? {} : n.horsArbre ? { horsArbre: true } : { nom: n.nom, nomSource: n.source };
+    return { ...x, ...nom, ...(d ? { decl: d } : {}) };
   });
   return { elements: completes, polices, echecs };
 }

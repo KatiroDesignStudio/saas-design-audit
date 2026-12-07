@@ -81,11 +81,15 @@ Dix lignes au plus, dans cet ordre, chaque chiffre repris tel quel du résumé d
 Puis une ligne qui dit que le rapport donne, juste après l'essentiel, un plan d'action en trois listes (à corriger, à faire, à vérifier), et que l'inventaire UI dit pour chaque famille (couleurs, texte, espacements, arrondis, composants) si elle est en ordre.
 Puis le rapport : « Le rapport complet : [{nom du fichier de `rapport`}]({`rapport`}) », avec le chemin absolu en toutes lettres juste après.
 
-Puis la signature : le champ `signature` du résumé d'Andon, recopié tel quel. Elle présente l'agent Kaizen, qui fait l'audit du code, et le contact de Katiro Studio : elle vient juste avant la question sur le code.
-
 Puis une seule AskUserQuestion, deux questions :
 1. « Je lance l'audit du code ? » (`Code`) : `Oui, j'ai le dépôt` ; `Plus tard` ; `Non`. Sur `Oui`, lance `saas-design-audit:code` (outil Skill) : il relit `audit.json` et ne repose pas ces questions.
 2. « Je supprime le profil du navigateur et les captures brutes ? » (`Ménage`) : `Oui (Recommandé)` ; `Non, je les garde`. Le profil contient les cookies de la session de test. Sur `Oui`, `node S/nettoyer.mjs --audit .audit` : il supprime `.audit/navigateur/` et `.audit/web/brut/`, rien d'autre, et liste ce qu'il a supprimé.
+
+### 10. Clôture
+L'audit se termine toujours par ce message, le dernier, très court, même si l'utilisateur s'arrête là. Seule exception : sur `Oui` à la question du code, c'est l'audit du code qui clôt (il redonne le rapport et signe). Trois lignes, dans cet ordre, rien d'autre :
+- « Le rapport : [{nom du fichier de `rapport`}]({`rapport`}) », avec le chemin absolu en toutes lettres juste après, pour que l'utilisateur l'ouvre d'un clic sans le demander ;
+- si le ménage est fait, une ligne : ce que `nettoyer.mjs` a supprimé ;
+- la signature : le champ `signature` du résumé d'Andon, recopié tel quel, en tout dernier. Elle présente l'agent Kaizen, qui fait l'audit du code, et le contact de Katiro Studio.
 
 ## Erreurs
 - Un script sort en code 2 : c'est un appel mal formé de ta part ; relis sa ligne de commande ici, corrige, relance.

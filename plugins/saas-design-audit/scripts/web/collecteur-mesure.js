@@ -100,8 +100,9 @@
   };
 
   // ---------- erreurs, états vides, icônes seules ----------
-  // Un message est un texte affiché comme tel : rôle alert ou status, aria-live, description d'un champ invalide,
-  // ou classe ou couleur d'erreur. Jamais un bouton, un lien ni un libellé de champ (le libellé d'un bouton rouge
+  // Un message d'erreur est un texte affiché comme tel : rôle alert, description d'un champ invalide, ou classe ou
+  // couleur d'erreur. Un rôle status ou une zone aria-live seuls annoncent aussi des messages d'état (« Enregistrement
+  // en cours ») : ils ne suffisent pas. Jamais un bouton, un lien ni un libellé de champ (le libellé d'un bouton rouge
   // « Supprimer » n'est pas un message d'erreur).
   const ERREUR_CLASSE = /(^|[-_\s])(error|erreur|invalid|invalide|danger)([-_\s]|$)/i;
   const PAS_UN_MESSAGE = 'button, a[href], [role=button], [role=link], [role=tab], [role=menuitem], label, legend, summary, option, input, select, textarea';
@@ -113,8 +114,7 @@
   };
   const decritChampInvalide = (el) => Boolean(el.id) && Boolean(document.querySelector(
     `[aria-invalid=true][aria-describedby~="${CSS.escape(el.id)}"], [aria-errormessage="${CSS.escape(el.id)}"]`));
-  const estMessage = (el) => ['alert', 'status'].includes(el.getAttribute('role'))
-    || (el.hasAttribute('aria-live') && el.getAttribute('aria-live') !== 'off') || decritChampInvalide(el)
+  const estMessage = (el) => el.getAttribute('role') === 'alert' || decritChampInvalide(el)
     || ERREUR_CLASSE.test(typeof el.className === 'string' ? el.className : '') || enRouge(el);
   O.erreurs = (liste) => liste.filter((el) => O.textesDirects(el).length && !el.closest(PAS_UN_MESSAGE) && estMessage(el))
     .slice(0, 30).map((el) => {

@@ -73,6 +73,78 @@
       "forme": "trois points",
       "sens": "plus d'actions",
       "extensionSaas": true
+    },
+    {
+      "reponse": "AIDE",
+      "forme": "point d'interrogation",
+      "sens": "aide",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "INFORMATION",
+      "forme": "i dans un cercle",
+      "sens": "information",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "CHEVRON",
+      "forme": "chevron ou flèche vers la droite, le haut ou le bas",
+      "sens": "ouvrir, déplier, passer à la suite",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "PARTAGE",
+      "forme": "partage (carré et flèche vers le haut, ou trois points reliés)",
+      "sens": "partager",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "TELECHARGEMENT",
+      "forme": "flèche vers une barre",
+      "sens": "télécharger",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "CALENDRIER",
+      "forme": "calendrier",
+      "sens": "choisir une date",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "PROFIL",
+      "forme": "silhouette",
+      "sens": "compte, profil",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "MICRO",
+      "forme": "micro",
+      "sens": "dicter, enregistrer la voix",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "APPAREIL_PHOTO",
+      "forme": "appareil photo",
+      "sens": "prendre une photo",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "FLASH",
+      "forme": "éclair, sur un écran d'appareil photo",
+      "sens": "flash",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "DECLENCHEUR",
+      "forme": "grand disque ou cercle, sur un écran d'appareil photo",
+      "sens": "prendre la photo",
+      "extensionSaas": true
+    },
+    {
+      "reponse": "OEIL",
+      "forme": "œil, barré ou non",
+      "sens": "afficher ou masquer",
+      "extensionSaas": true
     }
   ]
 }

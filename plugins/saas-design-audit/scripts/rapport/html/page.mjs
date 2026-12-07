@@ -23,9 +23,17 @@ window.addEventListener('afterprint',function(){document.querySelectorAll('detai
 })();`;
 }
 
+export const URL_KATIRO = 'https://www.katiro.studio/';
+export const URL_PLUGIN = 'https://github.com/KatiroDesignStudio/saas-design-audit';
+
+/** Encart sous le sommaire : l'outil qui a produit l'audit, avec ses liens. */
+function outil(textes) {
+  return `<p class="outil">${esc(textes.t('signature.outil') ?? '')}. <a href="${URL_PLUGIN}">${esc(textes.lib('lienGithub'))}</a> · <a href="${URL_KATIRO}">www.katiro.studio</a></p>`;
+}
+
 function sommaire(sections, textes) {
   const liens = sections.map((s) => `<li><a href="#${s.id}">${esc(s.libelle)}</a></li>`).join('');
-  return `<div class="sommaire"><nav aria-labelledby="sommaire-titre"><h2 id="sommaire-titre">${esc(textes.lib('sommaire'))}</h2><ol>${liens}</ol></nav></div>`;
+  return `<div class="sommaire"><nav aria-labelledby="sommaire-titre"><h2 id="sommaire-titre">${esc(textes.lib('sommaire'))}</h2><ol>${liens}</ol>${outil(textes)}</nav></div>`;
 }
 
 /**
@@ -71,7 +79,7 @@ ${sommaire(sections, textes)}
 ${sections.map((s) => s.html).join('\n')}
 </main>
 </div>
-<footer class="pied"><p>${esc(textes.t(cleSignature) ?? '')}. <a href="https://www.katiro.studio/">www.katiro.studio</a></p></footer>
+<footer class="pied"><p>${esc(textes.t(cleSignature) ?? '')}. <a href="${URL_KATIRO}">www.katiro.studio</a></p></footer>
 <script>${code}</script>
 </body>
 </html>

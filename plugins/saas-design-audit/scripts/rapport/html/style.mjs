@@ -38,6 +38,9 @@ p{margin:0 0 1em;max-width:70ch}
 .sommaire a{display:block;padding:.3rem 0;color:var(--texte);text-decoration:none;font-size:.92rem;line-height:1.35}
 .sommaire a::before{content:counter(s,decimal-leading-zero);color:var(--doux);font-size:.78rem;margin-right:.6rem;font-variant-numeric:tabular-nums}
 .sommaire a:hover{color:var(--accent);text-decoration:underline}
+.sommaire .outil{margin:1.4rem 0 0;padding-top:1rem;border-top:1px solid var(--filet);font-size:.8rem;line-height:1.45;color:var(--doux)}
+.sommaire .outil a{display:inline;padding:0;font-size:inherit;color:var(--accent);text-decoration:underline}
+.sommaire .outil a::before{content:none}
 main{min-width:0}
 .section{padding:4.5rem 0 1rem;border-bottom:1px solid var(--filet)}
 .section:last-child{border-bottom:0}

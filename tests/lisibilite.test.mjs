@@ -2,12 +2,16 @@
 // trois listes, inventaire UI qui conclut, valeurs lisibles, démonstration rapide variée. Aucun navigateur.
 
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { planAction } from '../plugins/saas-design-audit/scripts/rapport/modele.mjs';
 import { conclusions, exempleLisible, regle } from '../plugins/saas-design-audit/scripts/rapport/html/portrait.mjs';
 import { creerTextes } from '../plugins/saas-design-audit/scripts/rapport/textes.mjs';
 import { valeurLisible } from '../plugins/saas-design-audit/scripts/web/agreger/composants.mjs';
-import { choisirVaries, familleDe, regrouper } from '../plugins/saas-design-audit/scripts/web/gabarits.mjs';
+import { choisirVaries, familleDe, familleUrl, indiceSuivant, regrouper } from '../plugins/saas-design-audit/scripts/web/gabarits.mjs';
+import { rendrePage, URL_KATIRO, URL_PLUGIN } from '../plugins/saas-design-audit/scripts/rapport/html/page.mjs';
+
+const TEXTES_RAPPORT = JSON.parse(readFileSync(new URL('../plugins/saas-design-audit/referentiel/textes.json', import.meta.url), 'utf8'));
 
 const constat = (id, statut, gravite = null, extra = {}) => ({
   id, statut, gravite, origine: 'web', domaine: 'coherence', titre: id, portee: { pages: 1, occurrences: 1 }, candidats: [], lecteur: {}, ...extra,
@@ -78,4 +82,36 @@ test('la démonstration rapide varie les familles d\'écrans au lieu de prendre 
   const gabarits = ['ce-02', 'ce-03', 'ce-04', 'ce-05', 'sv-01', 'sv-02', 'tr-00', 'tr-01'].map((e) => `/ecrans#/${e}`);
   assert.deepEqual([...choisirVaries(gabarits, 4)], ['/ecrans#/ce-02', '/ecrans#/sv-01', '/ecrans#/tr-00', '/ecrans#/ce-03']);
   assert.equal(choisirVaries(gabarits, 20).size, 8);
+});
+
+// ---------- test 2 : découverte qui épuise ses visites sur les premières familles ----------
+
+test('la découverte visite les familles à tour de rôle, au même niveau de profondeur', () => {
+  const base = 'https://x.test/ecrans#/';
+  const file = [
+    ...['ce-01', 'ce-02', 'ce-03', 'dt-01', 'dt-02', 'sv-01', 'tr-01', 'tr-02'].map((r) => ({ url: base + r, profondeur: 1 })),
+    { url: base + 'zz-01', profondeur: 2 },
+  ];
+  const visites = new Map();
+  const ordre = [];
+  const reste = [...file];
+  for (let i = 0; i < 8; i += 1) {
+    const [suivante] = reste.splice(indiceSuivant(reste, visites), 1);
+    const f = familleUrl(suivante.url);
+    visites.set(f, (visites.get(f) ?? 0) + 1);
+    ordre.push(suivante.url.split('#/')[1]);
+  }
+  assert.deepEqual(ordre, ['ce-01', 'dt-01', 'sv-01', 'tr-01', 'ce-02', 'dt-02', 'tr-02', 'ce-03']);
+  assert.equal(reste[0].url, base + 'zz-01', 'le niveau 2 attend la fin du niveau 1');
+  assert.equal(indiceSuivant([], visites), -1);
+});
+
+// ---------- test 2 : le plugin nommé sous le sommaire ----------
+
+test('le sommaire porte un encart qui nomme le plugin, avec le lien GitHub et le site de Katiro Studio', () => {
+  const html = rendrePage({ titreDocument: 't', titreH1: 't', meta: '', sections: [{ id: 'essentiel', libelle: "L'essentiel", html: '' }], textes: creerTextes(TEXTES_RAPPORT) });
+  const sommaire = html.slice(html.indexOf('class="sommaire"'), html.indexOf('<main'));
+  assert.match(sommaire, /class="outil">Audit réalisé avec saas-design-audit, le plugin d(&#39;|')audit UX\/UI de Katiro Studio pour Claude Code\./);
+  assert.ok(sommaire.includes(`href="${URL_PLUGIN}"`));
+  assert.ok(sommaire.includes(`href="${URL_KATIRO}"`));
 });

@@ -118,6 +118,7 @@
   "signature": {
     "rapport": "Rapport produit par l'équipe d'agents de Katiro Studio : Genchi (UX/UI Audit Lead), Mura, Muri et Jidoka, avec les scripts Gemba, Pokayoke et Andon",
     "rapportCode": "Rapport produit par l'équipe d'agents de Katiro Studio : Genchi (UX/UI Audit Lead), Kaizen (Front-end Audit Lead), Mura, Muri, Muda et Jidoka, avec les scripts Gemba, Pokayoke et Andon",
+    "outil": "Audit réalisé avec saas-design-audit, le plugin d'audit UX/UI de Katiro Studio pour Claude Code",
     "rapportCodeSeul": "Rapport produit par l'équipe d'agents de Katiro Studio : Kaizen (Front-end Audit Lead), Muda et Jidoka, avec le script Andon",
     "web": "Cet audit a été produit par l'équipe d'agents de Katiro Studio. Ce que l'écran ne montre pas (couleurs et espacements écrits en dur, composants recopiés, coût d'un changement de couleur ou de police), notre agent Kaizen (Front-end Audit Lead) de Katiro Studio peut le mesurer dans le code. Si vous avez besoin d'aller plus loin (corriger ces écarts, poser un design system), n'hésitez pas à contacter [Olivier de Katiro Studio](https://www.linkedin.com/in/olivierparant/) de ma part :)",
     "code": "Cet audit a été produit par l'équipe d'agents de Katiro Studio. Si vous avez besoin d'aller plus loin (réduire ces coûts, poser un design system), n'hésitez pas à contacter [Olivier de Katiro Studio](https://www.linkedin.com/in/olivierparant/) de ma part :)"

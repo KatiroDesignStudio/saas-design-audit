@@ -3,6 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { creerContexte } from '../plugins/saas-design-audit/scripts/web/agreger/contexte.mjs';
@@ -14,6 +15,9 @@ import { aPointsAVerifier } from '../plugins/saas-design-audit/scripts/rapport/c
 import { chargerLexiques } from '../plugins/saas-design-audit/scripts/web/lexiques.mjs';
 import { chargerReferentiel, conditionsRemplies, evaluer } from '../plugins/saas-design-audit/scripts/lib/regles.mjs';
 import { controlerAudit } from '../plugins/saas-design-audit/scripts/lib/formats.mjs';
+import { lireNoeud } from '../plugins/saas-design-audit/scripts/web/collecte/elements-cdp.mjs';
+import { actionsSansNom, champsSansNom } from '../plugins/saas-design-audit/scripts/web/agreger/accessibilite.mjs';
+import { verdictCandidat } from '../plugins/saas-design-audit/scripts/verdicts.mjs';
 import { composerAudit } from '../plugins/saas-design-audit/scripts/preparer.mjs';
 
 const ICI = fileURLToPath(new URL('.', import.meta.url));
@@ -30,7 +34,7 @@ function contexte(textes, audit = {}) {
 
 // ---------- application native ----------
 
-const REGLES_WEB = ['TXT-TITRE-PAGE-UNIQUE', 'RGAA-10.7', 'RGAA-12.7', 'RGAA-10.11', 'ERG-H1-PRESENT', 'ERG-FRM-SOUMISSION'];
+const REGLES_WEB = ['TXT-TITRE-PAGE-UNIQUE', 'RGAA-10.7', 'RGAA-12.7', 'RGAA-10.11', 'ERG-H1-PRESENT', 'ERG-FRM-SOUMISSION', 'ERG-TITRES-TAILLE'];
 
 test('application native : les règles propres au web sortent en non-applicable', () => {
   for (const id of REGLES_WEB) {
@@ -164,4 +168,54 @@ test('un candidat dont une image est vide n\'est pas envoyé aux agents, et un f
   });
   assert.deepEqual(bilan.parAgent, { muri: ['web/a-juger/ERG-ETAT-VIDE.json'] });
   assert.deepEqual(bilan.vides, { 'ERG-SIGN-ICONE-CONVENTION': 3 });
+});
+
+// ---------- test 2 : éléments hors de l'arbre d'accessibilité ----------
+
+test('un élément que Chrome ignore (aria-hidden, inert derrière une feuille ouverte) est hors de l\'arbre, pas « sans nom »', () => {
+  assert.deepEqual(lireNoeud([{ ignored: true, name: { value: '' } }]), { horsArbre: true });
+  assert.deepEqual(lireNoeud([]), { horsArbre: true });
+  assert.equal(lireNoeud([{ ignored: false, name: { value: 'Voir mes  commandes' } }]).nom, 'Voir mes commandes');
+  assert.equal(lireNoeud([{ ignored: false }]).nom, '');
+  const v = (el) => ({ page: 'P001', vue: 'mobile', etat: { statut: 'ok' }, document: { lang: 'fr-CA' }, elements: [el], icones: [], champs: [] });
+  const ctx = (el) => creerContexte({ dossierWeb: '/inexistant', pages: PAGES, vues: [v(el)], audit: { vues: ['mobile'] }, lexiques });
+  assert.equal(actionsSansNom(ctx({ e: 'e1', r: 'button', horsArbre: true, a: { balise: 'button' } })).valeur, 0);
+  assert.equal(champsSansNom(ctx({ e: 'e1', r: 'textbox', horsArbre: true, a: { balise: 'input' } })).valeur, 0);
+  assert.equal(actionsSansNom(ctx({ e: 'e1', r: 'button', nom: '', a: { balise: 'button' } })).valeur, 1, 'un vrai bouton sans nom reste relevé');
+});
+
+// ---------- test 2 : messages d'état pris pour des erreurs ----------
+
+test('un message d\'état (« Enregistrement en cours ») n\'est pas une erreur : Q0 à NON écarte le candidat', () => {
+  const juge = REGLES.get('TXT-ERREUR-CAUSE-SOLUTION').juge;
+  assert.equal(juge.questions[0].id, 'Q0');
+  const etat = { Q0: 'NON', Q1: 'SANS_OBJET', Q2: 'SANS_OBJET', Q3: 'SANS_OBJET' };
+  assert.equal(verdictCandidat(juge, etat, etat).verdict, 'sans-ecart');
+  const erreur = { Q0: 'OUI', Q1: 'NON', Q2: 'NON', Q3: 'SANS_OBJET' };
+  assert.deepEqual([verdictCandidat(juge, erreur, erreur).verdict, verdictCandidat(juge, erreur, erreur).gravite], ['ecart', 'majeur']);
+  assert.equal(verdictCandidat(juge, etat, erreur).verdict, 'a-verifier', 'un désaccord sur Q0 est à vérifier');
+});
+
+test('le collecteur ne prend plus un rôle status ou une zone aria-live seuls pour un message d\'erreur', () => {
+  const source = readFileSync(join(ICI, '..', 'plugins', 'saas-design-audit', 'scripts', 'web', 'collecteur-mesure.js'), 'utf8');
+  const ligne = source.slice(source.indexOf('const estMessage'), source.indexOf('O.erreurs ='));
+  assert.doesNotMatch(ligne, /status|aria-live/);
+  assert.match(ligne, /alert/);
+});
+
+// ---------- test 2 : icônes connues de tous ----------
+
+test('le point d\'interrogation, le flash et le déclencheur d\'un appareil photo sont des icônes conventionnelles', () => {
+  const juge = REGLES.get('ERG-SIGN-ICONE-CONVENTION').juge;
+  for (const icone of ['AIDE', 'FLASH', 'DECLENCHEUR', 'CHEVRON', 'INFORMATION']) {
+    assert.ok(juge.questions[0].reponses.includes(icone), icone);
+    assert.equal(verdictCandidat(juge, { Q1: icone }, { Q1: icone }).verdict, 'sans-ecart', icone);
+  }
+  assert.equal(verdictCandidat(juge, { Q1: 'AUTRE' }, { Q1: 'AUTRE' }).verdict, 'ecart');
+});
+
+test('la taille des titres, mesurée sur les niveaux HTML, ne s\'applique pas à une application native et se dit clairement', () => {
+  const regle = REGLES.get('ERG-TITRES-TAILLE');
+  assert.equal(conditionsRemplies(regle, { plateforme: 'native' }), false);
+  assert.equal(regle.lecteur.titre, 'Des titres sont aussi petits que leurs sous-titres ou que le texte');
 });

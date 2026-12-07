@@ -8,7 +8,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { comparerOctets, dossierAudit, ecrireJson, erreurUsage, lireArguments, lireJson, pause, RACINE_PLUGIN, sceller, terminer, verifierNode } from '../lib/commun.mjs';
-import { attribuerIds, choisirVaries, dansPerimetre, normaliserUrl, regrouper } from './gabarits.mjs';
+import { attribuerIds, choisirVaries, dansPerimetre, familleUrl, indiceSuivant, normaliserUrl, regrouper } from './gabarits.mjs';
 import { chargerLexiques, listeNoire, motifsCreation } from './lexiques.mjs';
 import { lireAudit } from '../lib/audit.mjs';
 import { aller, estCreation, estInterdite, evaluer, ouvrirNavigateur, ouvrirOnglet, preparerVue, stabiliser, VUES } from './navigation.mjs';
@@ -140,20 +140,25 @@ async function visiter(onglet, url, origine) {
   return { statut: 'visitee', http: nav.http, ...lu, redirigee: finale !== url ? finale : null };
 }
 
-/** Parcours en largeur, même origine, profondeur et nombre de visites plafonnés. */
+/**
+ * Parcours en largeur, même origine, profondeur et nombre de visites plafonnés. Tant que le plafond n'est pas
+ * atteint, les familles d'URL sont visitées à tour de rôle (indiceSuivant).
+ */
 async function parcourir(onglet, opts, regles, sitemap) {
   const fiches = new Map();
   const file = [{ url: opts.depart, profondeur: 0 }];
   for (const u of sitemap) file.push({ url: u, profondeur: 1 });
+  const parFamille = new Map();
   let visites = 0;
   while (file.length) {
-    const { url, profondeur } = file.shift();
+    const [{ url, profondeur }] = file.splice(visites < opts.plafond ? indiceSuivant(file, parFamille) : 0, 1);
     const n = normaliserUrl(url);
     if (!n || fiches.has(n) || !dansPerimetre(n, opts.origine, opts.prefixe)) continue;
     if (opts.exclure.some((m) => n.includes(m))) continue;
     if (estInterdite(n, regles.noire)) { fiches.set(n, { url: n, profondeur, statut: 'refusee' }); continue; }
     if (estCreation(n, regles.creation) || visites >= opts.plafond) { fiches.set(n, { url: n, profondeur, statut: estCreation(n, regles.creation) ? 'creation' : 'trouvee' }); continue; }
     visites += 1;
+    parFamille.set(familleUrl(n), (parFamille.get(familleUrl(n)) ?? 0) + 1);
     const r = await visiter(onglet, n, opts.origine);
     fiches.set(n, { url: n, profondeur, statut: r.statut, http: r.http ?? null, titre: r.titre ?? null, structure: r.structure ?? null, redirigee: r.redirigee ?? null });
     if (profondeur < opts.profondeur) for (const lien of r.liens ?? []) file.push({ url: lien, profondeur: profondeur + 1 });

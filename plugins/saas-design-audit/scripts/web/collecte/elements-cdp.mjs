@@ -32,7 +32,18 @@ function sourceDuNom(nom) {
 }
 
 /**
- * Nom accessible calculé par Chrome : {noms: Map indice -> {nom, source}, echecs}.
+ * Nom d'un élément d'après ses nœuds d'accessibilité : {nom, source}, ou {horsArbre: true} quand Chrome l'ignore
+ * (aria-hidden, inert derrière une fenêtre ouverte, caché) : un lecteur d'écran ne l'atteint pas, il n'a pas à être nommé.
+ */
+export function lireNoeud(nodes) {
+  const noeud = (nodes ?? []).find((n) => !n.ignored);
+  if (!noeud) return { horsArbre: true };
+  const nom = noeud.name;
+  return { nom: nom?.value ? String(nom.value).normalize('NFC').replace(/\s+/g, ' ').trim() : '', source: nom ? sourceDuNom(nom) : null };
+}
+
+/**
+ * Nom accessible calculé par Chrome : {noms: Map indice -> {nom, source} ou {horsArbre}, echecs}.
  * Un échec de CDP laisse l'élément sans nom de Chrome ; il est compté (diagnostic de la vue).
  */
 export async function nomsAccessibles(onglet, objets) {
@@ -41,9 +52,7 @@ export async function nomsAccessibles(onglet, objets) {
   for (const [indice, objectId] of objets) {
     try {
       const { nodes } = await onglet.envoyer('Accessibility.getPartialAXTree', { objectId, fetchRelatives: false });
-      const noeud = nodes.find((n) => !n.ignored) ?? nodes[0];
-      const nom = noeud?.name;
-      noms.set(indice, { nom: nom?.value ? String(nom.value).normalize('NFC').replace(/\s+/g, ' ').trim() : '', source: nom ? sourceDuNom(nom) : null });
+      noms.set(indice, lireNoeud(nodes));
     } catch {
       echecs += 1;
     }

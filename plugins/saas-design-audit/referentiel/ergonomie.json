@@ -480,7 +480,7 @@
       "stabilite": "styles",
       "actif": true,
       "calibre": false,
-      "conditions": null,
+      "conditions": {"plateforme": ["web"]},
       "seuils": {
         "unite": "occurrences",
         "sens": "plus-est-pire",
@@ -493,7 +493,7 @@
       "mesure": "Une occurrence est un titre plus petit (taille calculée), ou de même taille et de même graisse, qu'un titre de niveau inférieur sur la même page, ou qu'un texte courant.",
       "juge": null,
       "lecteur": {
-        "titre": "Des titres ne sont pas plus grands que ce qu'ils introduisent",
+        "titre": "Des titres sont aussi petits que leurs sous-titres ou que le texte",
         "valeur": "{occurrences} titres trop petits pour leur niveau, sur {pages} pages",
         "pourquoi": "Un titre de section plus petit que son sous-titre, ou pareil au texte, brouille l'ordre de lecture.",
         "queFaire": "Associez une taille à chaque niveau de titre, décroissante du niveau 1 au niveau 4."
@@ -1205,17 +1205,18 @@
       "conditions": null,
       "seuils": null,
       "graviteMax": "mineur",
-      "mesure": "Le script recadre chaque contrôle sans texte visible ni infobulle au survol, à 48 sur 48 pixels agrandi deux fois. Muri reconnaît l'icône dans la liste fermée des icônes conventionnelles ; les cinq dernières entrées (cloche, crayon, corbeille, plus, trois points) sont une extension à confirmer aux essais.",
+      "mesure": "Le script recadre chaque contrôle sans texte visible ni infobulle au survol, à 48 sur 48 pixels agrandi deux fois. Muri reconnaît l'icône dans la liste fermée des icônes conventionnelles ; les entrées après l'engrenage (cloche, crayon, corbeille, plus, trois points, puis aide, information, chevron, partage, téléchargement, calendrier, profil, micro, appareil photo, flash, déclencheur, œil, ajoutées après le test d'une application mobile) sont une extension à confirmer aux essais.",
       "juge": {
         "agent": "muri",
         "entree": "Icône seule recadrée et agrandie, sans le texte qui l'entoure.",
         "consignes": [
-          "Choisis dans la liste fermée ; si l'icône n'est clairement aucune de la liste, AUTRE. Pas de « presque »."
+          "Choisis dans la liste fermée ; si l'icône n'est clairement aucune de la liste, AUTRE. Pas de « presque ».",
+          "Une croix dans un cercle est une CROIX ; un point d'interrogation dans un cercle est AIDE. FLASH et DECLENCHEUR ne valent que sur un écran d'appareil photo."
         ],
         "questions": [
           {
             "id": "Q1",
-            "texte": "Cette icône est-elle : loupe, croix, trois traits horizontaux, panier, maison, flèche gauche, engrenage, cloche, crayon, corbeille, plus, trois points, ou autre chose ?",
+            "texte": "Cette icône est-elle : loupe, croix, trois traits horizontaux, panier, maison, flèche gauche, engrenage, cloche, crayon, corbeille, plus, trois points, point d'interrogation, i dans un cercle, chevron, partage, téléchargement, calendrier, silhouette, micro, appareil photo, éclair de flash, déclencheur d'appareil photo, œil, ou autre chose ?",
             "reponses": [
               "LOUPE",
               "CROIX",
@@ -1229,6 +1230,18 @@
               "CORBEILLE",
               "PLUS",
               "TROIS_POINTS",
+              "AIDE",
+              "INFORMATION",
+              "CHEVRON",
+              "PARTAGE",
+              "TELECHARGEMENT",
+              "CALENDRIER",
+              "PROFIL",
+              "MICRO",
+              "APPAREIL_PHOTO",
+              "FLASH",
+              "DECLENCHEUR",
+              "OEIL",
               "AUTRE"
             ]
           }

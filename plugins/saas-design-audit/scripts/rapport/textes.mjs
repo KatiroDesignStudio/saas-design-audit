@@ -25,7 +25,7 @@ import { nombre } from './format.mjs';
 
 /** Étiquettes de structure (pas des phrases) ; textes.json peut les remplacer par « libelles ». */
 export const LIBELLES = Object.freeze({
-  sommaire: 'Sommaire', allerContenu: 'Aller au contenu',
+  sommaire: 'Sommaire', allerContenu: 'Aller au contenu', lienGithub: 'Le plugin sur GitHub',
   essentiel: "L'essentiel", portrait: 'Inventaire UI', plan: "Plan d'action",
   aCorriger: 'À corriger', aFaire: 'À faire', aVerifier: 'À vérifier', enOrdre: 'En ordre', queFaireCourt: 'Que faire :',
   parDomaine: 'Les constats par domaine', accessibilite: 'Accessibilité', code: 'Le code',

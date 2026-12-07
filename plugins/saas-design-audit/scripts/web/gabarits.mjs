@@ -99,6 +99,33 @@ export function familleDe(gabarit) {
   return `/${chemin.split('/').filter(Boolean)[0] ?? ''}`;
 }
 
+/** Famille d'une URL de la file de découverte ('' si elle n'est pas une page). */
+export function familleUrl(url) {
+  const n = normaliserUrl(url);
+  return n ? familleDe(gabaritDe(n)) : '';
+}
+
+/**
+ * Indice de la prochaine URL à visiter : au premier niveau de profondeur de la file (parcours en largeur), la première
+ * de la famille la moins visitée. Le plafond de visites se partage ainsi entre les familles au lieu de s'épuiser sur
+ * les premières par ordre alphabétique. visitesParFamille : Map famille -> visites déjà faites.
+ */
+export function indiceSuivant(file, visitesParFamille) {
+  if (file.length === 0) return -1;
+  const niveau = file[0].profondeur;
+  let meilleur = 0;
+  let moins = Infinity;
+  for (let i = 0; i < file.length && file[i].profondeur === niveau; i += 1) {
+    const visites = visitesParFamille.get(familleUrl(file[i].url)) ?? 0;
+    if (visites < moins) {
+      moins = visites;
+      meilleur = i;
+      if (visites === 0) break;
+    }
+  }
+  return meilleur;
+}
+
 const profondeur = (gabarit) => String(gabarit).split(/[/#]/).filter(Boolean).length;
 
 /**

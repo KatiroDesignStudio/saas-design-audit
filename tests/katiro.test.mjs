@@ -45,6 +45,16 @@ test('Genchi et Kaizen se présentent avec leur étiquette en entier et annoncen
   assert.match(web, /suivi\.mjs/);
 });
 
+test('l\'audit web se clôt par un message court : le lien du rapport, puis la signature en tout dernier', () => {
+  const web = readFileSync(join(PLUGIN, 'skills', 'web', 'SKILL.md'), 'utf8');
+  const question = web.indexOf('« Je lance l\'audit du code ? »');
+  const cloture = web.indexOf('### 10. Clôture');
+  assert.ok(question > 0 && cloture > question, 'la clôture vient après la question sur le code');
+  const fin = web.slice(cloture, web.indexOf('## Erreurs'));
+  assert.ok(fin.indexOf('« Le rapport : [') < fin.indexOf('champ `signature`'), 'le lien du rapport, puis la signature');
+  assert.equal(web.slice(0, cloture).includes('champ `signature`'), false, 'pas de signature avant la clôture');
+});
+
 // ---------- suivi de la collecte ----------
 
 const T0 = 1_000_000;
